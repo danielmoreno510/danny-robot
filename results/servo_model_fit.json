@@ -1,0 +1,85 @@
+{
+  "date": "3 de diciembre de 2026",
+  "label": "A",
+  "start": "xgoduck_1910_m6_parameters.json",
+  "fixed": [
+    "error_gain_ratio",
+    "R",
+    "kt",
+    "max_velocity",
+    "q_offset",
+    "command_delay"
+  ],
+  "constants": "servo_constants.json",
+  "evaluations": 2064,
+  "mean_mae_deg": {
+    "start": 0.566,
+    "fitted": 0.344
+  },
+  "changes": {
+    "error_gain_ratio": {
+      "xgoduck": 1.321738701681577,
+      "fitted": 0.9826807228915662
+    },
+    "R": {
+      "xgoduck": 4.910191564179625,
+      "fitted": 5.98
+    },
+    "armature": {
+      "xgoduck": 0.0017819049974475338,
+      "fitted": 0.001629956242272366
+    },
+    "q_offset": {
+      "xgoduck": 0.032748109622048015,
+      "fitted": 0.0
+    },
+    "command_delay": {
+      "xgoduck": 0.006005265953265889,
+      "fitted": 0.0
+    },
+    "friction_base": {
+      "xgoduck": 0.015803365327573492,
+      "fitted": 0.010744926008501349
+    },
+    "friction_stribeck": {
+      "xgoduck": 0.009590058942953754,
+      "fitted": 7.218985620954629e-05
+    },
+    "load_friction_motor": {
+      "xgoduck": 0.06851344455161522,
+      "fitted": 3.3053480675948036e-05
+    },
+    "load_friction_external": {
+      "xgoduck": 0.15822186020023804,
+      "fitted": 0.24699223729368222
+    },
+    "load_friction_motor_stribeck": {
+      "xgoduck": 0.12202539397513879,
+      "fitted": 0.017732638653660975
+    },
+    "load_friction_external_stribeck": {
+      "xgoduck": 0.07862542939514451,
+      "fitted": 0.31614859810231594
+    },
+    "load_friction_motor_quad": {
+      "xgoduck": 0.001967982142115035,
+      "fitted": 0.009999338930386481
+    },
+    "load_friction_external_quad": {
+      "xgoduck": 0.0008854091803780388,
+      "fitted": 6.610696135189608e-07
+    },
+    "dtheta_stribeck": {
+      "xgoduck": 0.946465692532126,
+      "fitted": 0.19386210127187736
+    },
+    "alpha": {
+      "xgoduck": 1.5220506664931566,
+      "fitted": 9.916052379252648
+    },
+    "friction_viscous": {
+      "xgoduck": 0.0003101648214055195,
+      "fitted": 0.0027928607671037255
+    }
+  }
+}

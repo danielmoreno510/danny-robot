@@ -1,0 +1,26 @@
+# Entorno virtual de Python (se recrea con requirements.txt)
+.venv/
+
+# Caché de Python
+__pycache__/
+*.pyc
+
+# Log que MuJoCo escribe al fallar
+MUJOCO_LOG.TXT
+
+# Archivos de intercambio con Fusion
+cad/fusion/bridge_*
+
+# Entrenamiento: los registros y puntos de control no van al repositorio
+training/logs/
+training/wandb/
+training/.venv/
+
+# macOS
+.DS_Store
+
+# Caché de pytest
+.pytest_cache/
+
+# Código y datos de terceros (GMR, 100STYLE, CMU): se descargan, no van al repositorio
+external/

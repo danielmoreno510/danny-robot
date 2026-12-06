@@ -1,0 +1,54 @@
+# Plan del proyecto
+
+Fuente de verdad del estado de cada etapa. Una etapa termina con implementación, validación reproducible, documentación y una
+auditoría independiente. **Nada se compra sin aprobación del dueño.**
+
+## Etapa 1: requisitos
+
+| Paso | Trabajo | Estado |
+|---|---|---|
+| 1.1 | Requisitos y criterios | Hecho: aprobados el 6 de diciembre de 2026 ([requirements.md](documentation/requirements.md)) |
+| 1.2 | Servo medido en el banco | Hecho ([servo-hd1910.md](documentation/servo-hd1910.md)) |
+| 1.3 | Estimación con un modelo de cajas: marcha y levantarse | Hecho el 6 de diciembre: M1 cumple, y M2 es posible boca abajo, sin robustez (E) |
+
+## Etapa 2: diseño en Autodesk Fusion (actual)
+
+| Paso | Trabajo | Estado |
+|---|---|---|
+| 2.1 | Arquitectura: medidas, masas, piezas, electrónica, cableado y presupuesto, con números para cada articulación | Pendiente |
+| 2.2 | CAD por scripts (complemento DannyBridge y `analysis/run_fusion_script.py`), con barrido de rangos sin choques | Pendiente |
+| 2.3 | Exportar a MJCF | Pendiente |
+
+**Puerta:** robot completo sin choques y montable, con tornillos y cables comprobados, y masa estimada de 0,9 kg o menos (objetivo 0,8).
+
+## Etapa 3: modelo en MuJoCo
+
+| Paso | Trabajo | Estado |
+|---|---|---|
+| 3.1 | Modelo desde el CAD, con colisiones entre eslabones y el servo medido (`analysis/hd1910.py`) | Pendiente |
+| 3.2 | Comprobar M1, y que M2 a M5 son posibles con los rangos y pares | Pendiente |
+| 3.3 | Modelo de entrenamiento para mjlab | Pendiente |
+
+**Puerta:** M1 cumple en el modelo del CAD, y M2 a M5 son posibles.
+
+## Etapa 4: aprendizaje por refuerzo (el amigo, en paralelo con la etapa 5)
+
+| Paso | Trabajo | Estado |
+|---|---|---|
+| 4.1 | Preparar la RTX 3080 Ti con mjlab ([training-setup.md](documentation/training-setup.md)) | Pendiente |
+| 4.2 | Caminar en todas direcciones (M1) | Pendiente |
+| 4.3 | Levantarse (M2) | Pendiente |
+| 4.4 | Sentarse, agacharse, patada, empujones, señalar y mirar (M3 a M5) | Pendiente |
+| 4.5 | Afinar con las masas y medidas del robot montado | Pendiente |
+
+**Puerta:** políticas robustas a la aleatorización de dominio: tensión de 6 a 8,4 V, masa ±10 % y rozamiento.
+
+## Etapa 5: robot físico (el dueño, mientras se entrena)
+
+| Paso | Trabajo | Estado |
+|---|---|---|
+| 5.1 | Imprimir y montar; pesar cada sección y pasarla al modelo | Pendiente |
+| 5.2 | Programa del robot: bucle de 50 Hz, ONNX, paro de seguridad y batería | Pendiente |
+| 5.3 | De sujeto a libre: postura, marcha y levantarse | Pendiente |
+| 5.4 | Visión a bordo (R3) y conversación (R4) | Pendiente |
+| 5.5 | Comprobar todos los requisitos | Pendiente |

@@ -1,0 +1,307 @@
+{
+  "label": "A",
+  "dt_s": 0.005,
+  "applied_kp": 32,
+  "criteria": {
+    "max_mean_mae_deg": 0.5,
+    "max_log_mae_deg": 1.0,
+    "fixed": "14 de noviembre de 2026, tras ver 97 g y antes de grabar con más carga",
+    "max_gain_error": 0.05,
+    "max_sag_error_deg": 1.0,
+    "added": "3 de diciembre de 2026, antes de reajustar el modelo"
+  },
+  "loads_recorded_g": [
+    97
+  ],
+  "verdicts": {
+    "training_hd1910_m6": {
+      "loads": {
+        "97 g": {
+          "criteria": {
+            "mean_mae": {
+              "value": 0.344,
+              "limit": 0.5,
+              "passes": true
+            },
+            "worst_log": {
+              "value": 0.482,
+              "limit": 1.0,
+              "passes": true
+            },
+            "beats_trivial": {
+              "value": 16,
+              "of": 16,
+              "passes": true
+            }
+          },
+          "passes": true
+        }
+      },
+      "gain": {
+        "value": 5.22,
+        "measured": 5.22,
+        "limit": 0.05,
+        "passes": true
+      },
+      "heat_sag": {
+        "value": {
+          "A": 7.99,
+          "B": 7.87
+        },
+        "real": {
+          "A": 7.93,
+          "B": 7.58
+        },
+        "limit": 1.0,
+        "passes": true
+      },
+      "passes": true
+    },
+    "xgoduck_hd1910_m6": {
+      "loads": {
+        "97 g": {
+          "criteria": {
+            "mean_mae": {
+              "value": 0.217,
+              "limit": 0.5,
+              "passes": true
+            },
+            "worst_log": {
+              "value": 0.495,
+              "limit": 1.0,
+              "passes": true
+            },
+            "beats_trivial": {
+              "value": 16,
+              "of": 16,
+              "passes": true
+            }
+          },
+          "passes": true
+        }
+      },
+      "gain": {
+        "value": 7.021,
+        "measured": 5.22,
+        "limit": 0.05,
+        "passes": false
+      },
+      "heat_sag": {
+        "value": {
+          "A": 4.93,
+          "B": 4.85
+        },
+        "real": {
+          "A": 7.93,
+          "B": 7.58
+        },
+        "limit": 1.0,
+        "passes": false
+      },
+      "passes": false
+    },
+    "rhoban_sts3215_m6": {
+      "loads": {
+        "97 g": {
+          "criteria": {
+            "mean_mae": {
+              "value": 2.463,
+              "limit": 0.5,
+              "passes": false
+            },
+            "worst_log": {
+              "value": 4.892,
+              "limit": 1.0,
+              "passes": false
+            },
+            "beats_trivial": {
+              "value": 8,
+              "of": 16,
+              "passes": false
+            }
+          },
+          "passes": false
+        }
+      },
+      "passes": false
+    }
+  },
+  "logs": [
+    {
+      "file": "97g_kp16_lift_and_drop.json",
+      "mass_kg": 0.097,
+      "length_m": 0.1,
+      "trajectory": "lift_and_drop",
+      "recorded_kp": 16,
+      "trivial_deg": 0.621,
+      "training_hd1910_m6": 0.278,
+      "xgoduck_hd1910_m6": 0.285,
+      "rhoban_sts3215_m6": 4.753
+    },
+    {
+      "file": "97g_kp16_sin_sin.json",
+      "mass_kg": 0.097,
+      "length_m": 0.1,
+      "trajectory": "sin_sin",
+      "recorded_kp": 16,
+      "trivial_deg": 0.851,
+      "training_hd1910_m6": 0.368,
+      "xgoduck_hd1910_m6": 0.151,
+      "rhoban_sts3215_m6": 0.602
+    },
+    {
+      "file": "97g_kp16_sin_time_square.json",
+      "mass_kg": 0.097,
+      "length_m": 0.1,
+      "trajectory": "sin_time_square",
+      "recorded_kp": 16,
+      "trivial_deg": 2.903,
+      "training_hd1910_m6": 0.46,
+      "xgoduck_hd1910_m6": 0.199,
+      "rhoban_sts3215_m6": 4.03
+    },
+    {
+      "file": "97g_kp16_up_and_down.json",
+      "mass_kg": 0.097,
+      "length_m": 0.1,
+      "trajectory": "up_and_down",
+      "recorded_kp": 16,
+      "trivial_deg": 0.799,
+      "training_hd1910_m6": 0.259,
+      "xgoduck_hd1910_m6": 0.147,
+      "rhoban_sts3215_m6": 0.428
+    },
+    {
+      "file": "97g_kp32_lift_and_drop.json",
+      "mass_kg": 0.097,
+      "length_m": 0.1,
+      "trajectory": "lift_and_drop",
+      "recorded_kp": 32,
+      "trivial_deg": 0.619,
+      "training_hd1910_m6": 0.256,
+      "xgoduck_hd1910_m6": 0.29,
+      "rhoban_sts3215_m6": 4.717
+    },
+    {
+      "file": "97g_kp32_sin_sin.json",
+      "mass_kg": 0.097,
+      "length_m": 0.1,
+      "trajectory": "sin_sin",
+      "recorded_kp": 32,
+      "trivial_deg": 0.855,
+      "training_hd1910_m6": 0.36,
+      "xgoduck_hd1910_m6": 0.141,
+      "rhoban_sts3215_m6": 0.603
+    },
+    {
+      "file": "97g_kp32_sin_time_square.json",
+      "mass_kg": 0.097,
+      "length_m": 0.1,
+      "trajectory": "sin_time_square",
+      "recorded_kp": 32,
+      "trivial_deg": 2.893,
+      "training_hd1910_m6": 0.459,
+      "xgoduck_hd1910_m6": 0.198,
+      "rhoban_sts3215_m6": 4.04
+    },
+    {
+      "file": "97g_kp32_up_and_down.json",
+      "mass_kg": 0.097,
+      "length_m": 0.1,
+      "trajectory": "up_and_down",
+      "recorded_kp": 32,
+      "trivial_deg": 0.8,
+      "training_hd1910_m6": 0.259,
+      "xgoduck_hd1910_m6": 0.15,
+      "rhoban_sts3215_m6": 0.431
+    },
+    {
+      "file": "97g_kp4_lift_and_drop.json",
+      "mass_kg": 0.097,
+      "length_m": 0.1,
+      "trajectory": "lift_and_drop",
+      "recorded_kp": 4,
+      "trivial_deg": 0.621,
+      "training_hd1910_m6": 0.311,
+      "xgoduck_hd1910_m6": 0.495,
+      "rhoban_sts3215_m6": 4.892
+    },
+    {
+      "file": "97g_kp4_sin_sin.json",
+      "mass_kg": 0.097,
+      "length_m": 0.1,
+      "trajectory": "sin_sin",
+      "recorded_kp": 4,
+      "trivial_deg": 0.852,
+      "training_hd1910_m6": 0.372,
+      "xgoduck_hd1910_m6": 0.143,
+      "rhoban_sts3215_m6": 0.59
+    },
+    {
+      "file": "97g_kp4_sin_time_square.json",
+      "mass_kg": 0.097,
+      "length_m": 0.1,
+      "trajectory": "sin_time_square",
+      "recorded_kp": 4,
+      "trivial_deg": 2.916,
+      "training_hd1910_m6": 0.482,
+      "xgoduck_hd1910_m6": 0.221,
+      "rhoban_sts3215_m6": 4.019
+    },
+    {
+      "file": "97g_kp4_up_and_down.json",
+      "mass_kg": 0.097,
+      "length_m": 0.1,
+      "trajectory": "up_and_down",
+      "recorded_kp": 4,
+      "trivial_deg": 0.787,
+      "training_hd1910_m6": 0.27,
+      "xgoduck_hd1910_m6": 0.152,
+      "rhoban_sts3215_m6": 0.419
+    },
+    {
+      "file": "97g_kp8_lift_and_drop.json",
+      "mass_kg": 0.097,
+      "length_m": 0.1,
+      "trajectory": "lift_and_drop",
+      "recorded_kp": 8,
+      "trivial_deg": 0.622,
+      "training_hd1910_m6": 0.277,
+      "xgoduck_hd1910_m6": 0.398,
+      "rhoban_sts3215_m6": 4.822
+    },
+    {
+      "file": "97g_kp8_sin_sin.json",
+      "mass_kg": 0.097,
+      "length_m": 0.1,
+      "trajectory": "sin_sin",
+      "recorded_kp": 8,
+      "trivial_deg": 0.851,
+      "training_hd1910_m6": 0.365,
+      "xgoduck_hd1910_m6": 0.142,
+      "rhoban_sts3215_m6": 0.595
+    },
+    {
+      "file": "97g_kp8_sin_time_square.json",
+      "mass_kg": 0.097,
+      "length_m": 0.1,
+      "trajectory": "sin_time_square",
+      "recorded_kp": 8,
+      "trivial_deg": 2.905,
+      "training_hd1910_m6": 0.469,
+      "xgoduck_hd1910_m6": 0.207,
+      "rhoban_sts3215_m6": 4.041
+    },
+    {
+      "file": "97g_kp8_up_and_down.json",
+      "mass_kg": 0.097,
+      "length_m": 0.1,
+      "trajectory": "up_and_down",
+      "recorded_kp": 8,
+      "trivial_deg": 0.794,
+      "training_hd1910_m6": 0.265,
+      "xgoduck_hd1910_m6": 0.148,
+      "rhoban_sts3215_m6": 0.425
+    }
+  ]
+}

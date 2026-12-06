@@ -1,0 +1,133 @@
+{
+  "date": "medido con las grabaciones del 14 de noviembre y del 3 de diciembre de 2026",
+  "duty_per_rad": 5.22,
+  "spread": [
+    5.037,
+    5.484
+  ],
+  "firmware_duty_per_rad": 5.215,
+  "xgoduck_duty_per_rad": 7.021,
+  "resistance_ohm": 5.98,
+  "idle_current_ma": 17.7,
+  "resistance_samples": 11484,
+  "resistance_max_volts": 2.74,
+  "xgoduck_resistance_ohm": 4.910191564179625,
+  "leg_trace": "bench_left_leg_move.json",
+  "sources": {
+    "recordings_97g": {
+      "97g_kp16_lift_and_drop.json": {
+        "duty_per_rad": 5.171,
+        "samples": 837
+      },
+      "97g_kp16_sin_sin.json": {
+        "duty_per_rad": 5.215,
+        "samples": 1580
+      },
+      "97g_kp16_sin_time_square.json": {
+        "duty_per_rad": 5.044,
+        "samples": 2459
+      },
+      "97g_kp16_up_and_down.json": {
+        "duty_per_rad": 5.267,
+        "samples": 1293
+      },
+      "97g_kp32_lift_and_drop.json": {
+        "duty_per_rad": 5.19,
+        "samples": 842
+      },
+      "97g_kp32_sin_sin.json": {
+        "duty_per_rad": 5.225,
+        "samples": 1567
+      },
+      "97g_kp32_sin_time_square.json": {
+        "duty_per_rad": 5.051,
+        "samples": 2450
+      },
+      "97g_kp32_up_and_down.json": {
+        "duty_per_rad": 5.253,
+        "samples": 1295
+      },
+      "97g_kp4_lift_and_drop.json": {
+        "duty_per_rad": 5.188,
+        "samples": 836
+      },
+      "97g_kp4_sin_sin.json": {
+        "duty_per_rad": 5.208,
+        "samples": 1560
+      },
+      "97g_kp4_sin_time_square.json": {
+        "duty_per_rad": 5.037,
+        "samples": 2443
+      },
+      "97g_kp4_up_and_down.json": {
+        "duty_per_rad": 5.246,
+        "samples": 1295
+      },
+      "97g_kp8_lift_and_drop.json": {
+        "duty_per_rad": 5.177,
+        "samples": 839
+      },
+      "97g_kp8_sin_sin.json": {
+        "duty_per_rad": 5.21,
+        "samples": 1543
+      },
+      "97g_kp8_sin_time_square.json": {
+        "duty_per_rad": 5.041,
+        "samples": 2458
+      },
+      "97g_kp8_up_and_down.json": {
+        "duty_per_rad": 5.266,
+        "samples": 1290
+      }
+    },
+    "heat_tests": {
+      "A": {
+        "duty_per_rad": 5.231,
+        "samples": 123,
+        "sag_deg": 7.93,
+        "cold_resistance_ohm": 6.12,
+        "current_ma": [
+          800,
+          569
+        ],
+        "temperature_c": [
+          37,
+          70
+        ]
+      },
+      "B": {
+        "duty_per_rad": 5.231,
+        "samples": 158,
+        "sag_deg": 7.58,
+        "cold_resistance_ohm": 5.91,
+        "current_ma": [
+          807,
+          543
+        ],
+        "temperature_c": [
+          28,
+          70
+        ]
+      }
+    },
+    "leg_holds": {
+      "hip_roll": {
+        "duty_per_rad": 5.484,
+        "samples": 75
+      },
+      "hip_pitch": {
+        "duty_per_rad": 5.343,
+        "samples": 150
+      },
+      "knee": {
+        "duty_per_rad": 5.469,
+        "samples": 500
+      },
+      "ankle_pitch": {
+        "duty_per_rad": 5.256,
+        "samples": 50
+      }
+    }
+  },
+  "note": "PWM por radián de error: registro de carga (0,1 % del PWM) entre el error, mediana de las muestras con más de 0.01 rad de error"
+}
