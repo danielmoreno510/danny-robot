@@ -1,0 +1,475 @@
+{
+  "criterio": {
+    "7.4 V": 0.66,
+    "6.0 V": 0.9
+  },
+  "masa_g": 813.5,
+  "bateria_g": 60.0,
+  "ordenes": {
+    "adelante": {
+      "velocidad": [
+        0.117,
+        0.0,
+        0.0
+      ],
+      "masa x1.0": {
+        "margen_cop_minimo_mm": 12.4,
+        "fuera_de_rango_rad": {},
+        "7.4 V": {
+          "peor": "left_ankle_pitch",
+          "uso": 0.637,
+          "por_articulacion": {
+            "left_hip_yaw": 0.049,
+            "left_hip_roll": 0.463,
+            "left_hip_pitch": 0.443,
+            "left_knee": 0.602,
+            "left_ankle_pitch": 0.637,
+            "left_ankle_roll": 0.125,
+            "right_hip_yaw": 0.049,
+            "right_hip_roll": 0.463,
+            "right_hip_pitch": 0.443,
+            "right_knee": 0.602,
+            "right_ankle_pitch": 0.637,
+            "right_ankle_roll": 0.125
+          }
+        },
+        "6.0 V": {
+          "peor": "left_ankle_pitch",
+          "uso": 0.786,
+          "por_articulacion": {
+            "left_hip_yaw": 0.061,
+            "left_hip_roll": 0.573,
+            "left_hip_pitch": 0.598,
+            "left_knee": 0.743,
+            "left_ankle_pitch": 0.786,
+            "left_ankle_roll": 0.164,
+            "right_hip_yaw": 0.061,
+            "right_hip_roll": 0.573,
+            "right_hip_pitch": 0.598,
+            "right_knee": 0.743,
+            "right_ankle_pitch": 0.786,
+            "right_ankle_roll": 0.164
+          }
+        },
+        "par_maximo_Nm": {
+          "left_hip_yaw": 0.016,
+          "left_hip_roll": 0.214,
+          "left_hip_pitch": 0.203,
+          "left_knee": 0.276,
+          "left_ankle_pitch": 0.293,
+          "left_ankle_roll": 0.052,
+          "right_hip_yaw": 0.016,
+          "right_hip_roll": 0.214,
+          "right_hip_pitch": 0.203,
+          "right_knee": 0.276,
+          "right_ankle_pitch": 0.293,
+          "right_ankle_roll": 0.052
+        },
+        "potencia_servos_W_7.4V": 6.19
+      },
+      "masa x1.25": {
+        "margen_cop_minimo_mm": 12.4,
+        "fuera_de_rango_rad": {},
+        "7.4 V": {
+          "peor": "right_ankle_pitch",
+          "uso": 0.775,
+          "por_articulacion": {
+            "left_hip_yaw": 0.058,
+            "left_hip_roll": 0.568,
+            "left_hip_pitch": 0.446,
+            "left_knee": 0.654,
+            "left_ankle_pitch": 0.775,
+            "left_ankle_roll": 0.134,
+            "right_hip_yaw": 0.058,
+            "right_hip_roll": 0.568,
+            "right_hip_pitch": 0.446,
+            "right_knee": 0.654,
+            "right_ankle_pitch": 0.775,
+            "right_ankle_roll": 0.134
+          }
+        },
+        "6.0 V": {
+          "peor": "right_ankle_pitch",
+          "uso": 0.957,
+          "por_articulacion": {
+            "left_hip_yaw": 0.071,
+            "left_hip_roll": 0.702,
+            "left_hip_pitch": 0.602,
+            "left_knee": 0.808,
+            "left_ankle_pitch": 0.957,
+            "left_ankle_roll": 0.176,
+            "right_hip_yaw": 0.071,
+            "right_hip_roll": 0.702,
+            "right_hip_pitch": 0.602,
+            "right_knee": 0.808,
+            "right_ankle_pitch": 0.957,
+            "right_ankle_roll": 0.176
+          }
+        },
+        "par_maximo_Nm": {
+          "left_hip_yaw": 0.021,
+          "left_hip_roll": 0.263,
+          "left_hip_pitch": 0.204,
+          "left_knee": 0.3,
+          "left_ankle_pitch": 0.358,
+          "left_ankle_roll": 0.056,
+          "right_hip_yaw": 0.021,
+          "right_hip_roll": 0.263,
+          "right_hip_pitch": 0.204,
+          "right_knee": 0.3,
+          "right_ankle_pitch": 0.358,
+          "right_ankle_roll": 0.056
+        }
+      }
+    },
+    "atras": {
+      "velocidad": [
+        -0.078,
+        0.0,
+        0.0
+      ],
+      "masa x1.0": {
+        "margen_cop_minimo_mm": 12.5,
+        "fuera_de_rango_rad": {},
+        "7.4 V": {
+          "peor": "right_hip_roll",
+          "uso": 0.462,
+          "por_articulacion": {
+            "left_hip_yaw": 0.039,
+            "left_hip_roll": 0.462,
+            "left_hip_pitch": 0.293,
+            "left_knee": 0.405,
+            "left_ankle_pitch": 0.417,
+            "left_ankle_roll": 0.124,
+            "right_hip_yaw": 0.039,
+            "right_hip_roll": 0.462,
+            "right_hip_pitch": 0.293,
+            "right_knee": 0.405,
+            "right_ankle_pitch": 0.417,
+            "right_ankle_roll": 0.124
+          }
+        },
+        "6.0 V": {
+          "peor": "right_hip_roll",
+          "uso": 0.574,
+          "por_articulacion": {
+            "left_hip_yaw": 0.048,
+            "left_hip_roll": 0.574,
+            "left_hip_pitch": 0.362,
+            "left_knee": 0.503,
+            "left_ankle_pitch": 0.518,
+            "left_ankle_roll": 0.163,
+            "right_hip_yaw": 0.048,
+            "right_hip_roll": 0.574,
+            "right_hip_pitch": 0.362,
+            "right_knee": 0.503,
+            "right_ankle_pitch": 0.518,
+            "right_ankle_roll": 0.163
+          }
+        },
+        "par_maximo_Nm": {
+          "left_hip_yaw": 0.012,
+          "left_hip_roll": 0.214,
+          "left_hip_pitch": 0.134,
+          "left_knee": 0.226,
+          "left_ankle_pitch": 0.234,
+          "left_ankle_roll": 0.051,
+          "right_hip_yaw": 0.012,
+          "right_hip_roll": 0.214,
+          "right_hip_pitch": 0.134,
+          "right_knee": 0.226,
+          "right_ankle_pitch": 0.234,
+          "right_ankle_roll": 0.051
+        },
+        "potencia_servos_W_7.4V": 5.45
+      },
+      "masa x1.25": {
+        "margen_cop_minimo_mm": 12.5,
+        "fuera_de_rango_rad": {},
+        "7.4 V": {
+          "peor": "left_hip_roll",
+          "uso": 0.566,
+          "por_articulacion": {
+            "left_hip_yaw": 0.046,
+            "left_hip_roll": 0.566,
+            "left_hip_pitch": 0.295,
+            "left_knee": 0.486,
+            "left_ankle_pitch": 0.509,
+            "left_ankle_roll": 0.133,
+            "right_hip_yaw": 0.046,
+            "right_hip_roll": 0.566,
+            "right_hip_pitch": 0.295,
+            "right_knee": 0.486,
+            "right_ankle_pitch": 0.509,
+            "right_ankle_roll": 0.133
+          }
+        },
+        "6.0 V": {
+          "peor": "left_hip_roll",
+          "uso": 0.699,
+          "por_articulacion": {
+            "left_hip_yaw": 0.056,
+            "left_hip_roll": 0.699,
+            "left_hip_pitch": 0.364,
+            "left_knee": 0.604,
+            "left_ankle_pitch": 0.633,
+            "left_ankle_roll": 0.174,
+            "right_hip_yaw": 0.056,
+            "right_hip_roll": 0.699,
+            "right_hip_pitch": 0.364,
+            "right_knee": 0.604,
+            "right_ankle_pitch": 0.633,
+            "right_ankle_roll": 0.174
+          }
+        },
+        "par_maximo_Nm": {
+          "left_hip_yaw": 0.015,
+          "left_hip_roll": 0.262,
+          "left_hip_pitch": 0.135,
+          "left_knee": 0.273,
+          "left_ankle_pitch": 0.287,
+          "left_ankle_roll": 0.055,
+          "right_hip_yaw": 0.015,
+          "right_hip_roll": 0.262,
+          "right_hip_pitch": 0.135,
+          "right_knee": 0.273,
+          "right_ankle_pitch": 0.287,
+          "right_ankle_roll": 0.055
+        }
+      }
+    },
+    "lado": {
+      "velocidad": [
+        0.0,
+        0.03,
+        0.0
+      ],
+      "masa x1.0": {
+        "margen_cop_minimo_mm": 8.7,
+        "fuera_de_rango_rad": {},
+        "7.4 V": {
+          "peor": "left_hip_roll",
+          "uso": 0.464,
+          "por_articulacion": {
+            "left_hip_yaw": 0.024,
+            "left_hip_roll": 0.464,
+            "left_hip_pitch": 0.122,
+            "left_knee": 0.417,
+            "left_ankle_pitch": 0.334,
+            "left_ankle_roll": 0.178,
+            "right_hip_yaw": 0.024,
+            "right_hip_roll": 0.464,
+            "right_hip_pitch": 0.122,
+            "right_knee": 0.417,
+            "right_ankle_pitch": 0.334,
+            "right_ankle_roll": 0.178
+          }
+        },
+        "6.0 V": {
+          "peor": "left_hip_roll",
+          "uso": 0.587,
+          "por_articulacion": {
+            "left_hip_yaw": 0.03,
+            "left_hip_roll": 0.587,
+            "left_hip_pitch": 0.151,
+            "left_knee": 0.516,
+            "left_ankle_pitch": 0.414,
+            "left_ankle_roll": 0.23,
+            "right_hip_yaw": 0.03,
+            "right_hip_roll": 0.587,
+            "right_hip_pitch": 0.151,
+            "right_knee": 0.516,
+            "right_ankle_pitch": 0.414,
+            "right_ankle_roll": 0.23
+          }
+        },
+        "par_maximo_Nm": {
+          "left_hip_yaw": 0.005,
+          "left_hip_roll": 0.214,
+          "left_hip_pitch": 0.052,
+          "left_knee": 0.202,
+          "left_ankle_pitch": 0.153,
+          "left_ankle_roll": 0.08,
+          "right_hip_yaw": 0.005,
+          "right_hip_roll": 0.214,
+          "right_hip_pitch": 0.052,
+          "right_knee": 0.202,
+          "right_ankle_pitch": 0.153,
+          "right_ankle_roll": 0.08
+        },
+        "potencia_servos_W_7.4V": 5.15
+      },
+      "masa x1.25": {
+        "margen_cop_minimo_mm": 8.7,
+        "fuera_de_rango_rad": {},
+        "7.4 V": {
+          "peor": "left_hip_roll",
+          "uso": 0.569,
+          "por_articulacion": {
+            "left_hip_yaw": 0.027,
+            "left_hip_roll": 0.569,
+            "left_hip_pitch": 0.124,
+            "left_knee": 0.497,
+            "left_ankle_pitch": 0.402,
+            "left_ankle_roll": 0.201,
+            "right_hip_yaw": 0.027,
+            "right_hip_roll": 0.569,
+            "right_hip_pitch": 0.124,
+            "right_knee": 0.497,
+            "right_ankle_pitch": 0.402,
+            "right_ankle_roll": 0.201
+          }
+        },
+        "6.0 V": {
+          "peor": "left_hip_roll",
+          "uso": 0.709,
+          "por_articulacion": {
+            "left_hip_yaw": 0.033,
+            "left_hip_roll": 0.709,
+            "left_hip_pitch": 0.153,
+            "left_knee": 0.614,
+            "left_ankle_pitch": 0.497,
+            "left_ankle_roll": 0.26,
+            "right_hip_yaw": 0.033,
+            "right_hip_roll": 0.709,
+            "right_hip_pitch": 0.153,
+            "right_knee": 0.614,
+            "right_ankle_pitch": 0.497,
+            "right_ankle_roll": 0.26
+          }
+        },
+        "par_maximo_Nm": {
+          "left_hip_yaw": 0.006,
+          "left_hip_roll": 0.263,
+          "left_hip_pitch": 0.052,
+          "left_knee": 0.239,
+          "left_ankle_pitch": 0.184,
+          "left_ankle_roll": 0.092,
+          "right_hip_yaw": 0.006,
+          "right_hip_roll": 0.263,
+          "right_hip_pitch": 0.052,
+          "right_knee": 0.239,
+          "right_ankle_pitch": 0.184,
+          "right_ankle_roll": 0.092
+        }
+      }
+    },
+    "giro": {
+      "velocidad": [
+        0.0,
+        0.0,
+        0.5
+      ],
+      "masa x1.0": {
+        "margen_cop_minimo_mm": 11.9,
+        "fuera_de_rango_rad": {},
+        "7.4 V": {
+          "peor": "right_hip_roll",
+          "uso": 0.461,
+          "por_articulacion": {
+            "left_hip_yaw": 0.07,
+            "left_hip_roll": 0.461,
+            "left_hip_pitch": 0.113,
+            "left_knee": 0.451,
+            "left_ankle_pitch": 0.441,
+            "left_ankle_roll": 0.133,
+            "right_hip_yaw": 0.07,
+            "right_hip_roll": 0.461,
+            "right_hip_pitch": 0.113,
+            "right_knee": 0.451,
+            "right_ankle_pitch": 0.441,
+            "right_ankle_roll": 0.133
+          }
+        },
+        "6.0 V": {
+          "peor": "right_hip_roll",
+          "uso": 0.571,
+          "por_articulacion": {
+            "left_hip_yaw": 0.087,
+            "left_hip_roll": 0.571,
+            "left_hip_pitch": 0.14,
+            "left_knee": 0.558,
+            "left_ankle_pitch": 0.545,
+            "left_ankle_roll": 0.174,
+            "right_hip_yaw": 0.087,
+            "right_hip_roll": 0.571,
+            "right_hip_pitch": 0.14,
+            "right_knee": 0.558,
+            "right_ankle_pitch": 0.545,
+            "right_ankle_roll": 0.174
+          }
+        },
+        "par_maximo_Nm": {
+          "left_hip_yaw": 0.027,
+          "left_hip_roll": 0.214,
+          "left_hip_pitch": 0.056,
+          "left_knee": 0.209,
+          "left_ankle_pitch": 0.2,
+          "left_ankle_roll": 0.056,
+          "right_hip_yaw": 0.027,
+          "right_hip_roll": 0.214,
+          "right_hip_pitch": 0.056,
+          "right_knee": 0.209,
+          "right_ankle_pitch": 0.2,
+          "right_ankle_roll": 0.056
+        },
+        "potencia_servos_W_7.4V": 5.16
+      },
+      "masa x1.25": {
+        "margen_cop_minimo_mm": 11.9,
+        "fuera_de_rango_rad": {},
+        "7.4 V": {
+          "peor": "right_hip_roll",
+          "uso": 0.565,
+          "por_articulacion": {
+            "left_hip_yaw": 0.072,
+            "left_hip_roll": 0.565,
+            "left_hip_pitch": 0.114,
+            "left_knee": 0.542,
+            "left_ankle_pitch": 0.534,
+            "left_ankle_roll": 0.144,
+            "right_hip_yaw": 0.072,
+            "right_hip_roll": 0.565,
+            "right_hip_pitch": 0.114,
+            "right_knee": 0.542,
+            "right_ankle_pitch": 0.534,
+            "right_ankle_roll": 0.144
+          }
+        },
+        "6.0 V": {
+          "peor": "right_hip_roll",
+          "uso": 0.699,
+          "por_articulacion": {
+            "left_hip_yaw": 0.089,
+            "left_hip_roll": 0.699,
+            "left_hip_pitch": 0.141,
+            "left_knee": 0.671,
+            "left_ankle_pitch": 0.66,
+            "left_ankle_roll": 0.188,
+            "right_hip_yaw": 0.089,
+            "right_hip_roll": 0.699,
+            "right_hip_pitch": 0.141,
+            "right_knee": 0.671,
+            "right_ankle_pitch": 0.66,
+            "right_ankle_roll": 0.188
+          }
+        },
+        "par_maximo_Nm": {
+          "left_hip_yaw": 0.028,
+          "left_hip_roll": 0.263,
+          "left_hip_pitch": 0.056,
+          "left_knee": 0.253,
+          "left_ankle_pitch": 0.244,
+          "left_ankle_roll": 0.062,
+          "right_hip_yaw": 0.028,
+          "right_hip_roll": 0.263,
+          "right_hip_pitch": 0.056,
+          "right_knee": 0.253,
+          "right_ankle_pitch": 0.244,
+          "right_ankle_roll": 0.062
+        }
+      }
+    }
+  },
+  "cumple_M1": true
+}

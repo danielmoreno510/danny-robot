@@ -1,11 +1,11 @@
 # Robot Danny
 
-Humanoide pequeño y autónomo, impreso en 3D: unos 29 cm, 0,8 kg de objetivo y 17 servos HD-1910 sin engranajes. Camina en todas
+Humanoide pequeño y autónomo, impreso en 3D: unos 30 cm, 0,8 kg de objetivo y 17 servos HD-1910 sin engranajes. Camina en todas
 direcciones, se levanta solo, señala con los brazos, reconoce objetos y caras con una cámara en la cabeza y habla con una IA
 local o por internet. Aprende a moverse en simulación (MuJoCo y
 mjlab), como el Microduck y el XGO-Duck, de los que toma el servo y el método, no la forma.
 
-**Estado:** requisitos aprobados el 6 de diciembre de 2026; diseño en Fusion, sin empezar. Empieza por
+**Estado:** arquitectura aprobada el 6 de diciembre de 2026, servos colocados sin choques, y las piezas de la pierna, el tronco y el brazo dibujadas y comprobadas, y el modelo de MuJoCo sacado del CAD; sigue la cabeza en Fusion. Empieza por
 [PROJECT_HANDOFF.md](PROJECT_HANDOFF.md).
 
 ## Plan
