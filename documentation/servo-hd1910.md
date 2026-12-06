@@ -46,18 +46,26 @@ Medidas el 10 de noviembre de 2026 con un calibrador de 0,1 mm y una báscula de
 | Cota | Medido | Plano oficial |
 |---|---|---|
 | Caja | 33,9 × 19,9 × 22,8 mm (22,8 entre caras de bocina) | 34 × 20 × 23 |
-| Sobre las dos bocinas | 29,6 y 28,5 mm: cada bocina sobresale unos 2,85 mm (lectura de fotos, sin confirmar) | 29 |
-| Bocina | Ø16 (plano); agujeros en un círculo de Ø12 | Ø16, agujeros Ø1,6 |
-| Fijación del cuerpo | — | 30 × 16 |
+| De bocina a bocina | 27,9 mm (6 de diciembre, sin tocar los tornillos centrales): cada bocina sobresale 2,55 mm de la caja | 29 |
+| Sobre los tornillos centrales | 28,5 con uno y 29,6 con los dos: sus cabezas sobresalen 0,6 y 1,1 mm de la bocina | — |
+| Entrada del cable | 11,7 mm de la entrada del cable al borde de la bocina | — |
+| Bocina | Ø16 (plano); agujeros en un círculo de Ø12 | Ø15,99, ocho agujeros de Ø1,6 cada 45° en un círculo de Ø12 |
+| Fijación del cuerpo | — | Cuatro agujeros de Ø1,6 en las esquinas de la cara de la bocina, a 30 × 16 entre centros y centrados en la caja (el eje está 7,5 mm fuera del centro) |
+| Eje de salida | — | A 24,5 mm del extremo largo y 9,5 del corto, en el centro del ancho |
 | Masa | 23 g, más 1 g del cable | 21-22,5 g |
-| Cable | 8 cm (el plano decía 15) | 15 cm |
-| Conector | AMP 2.0 de 3 pines a 2 mm de paso, en una muesca de una cara ancha | — |
+| Cables | Sueltos, con conector en los dos extremos: los hay de 8 y de 15 cm (dueño, 6 de diciembre) | 15 cm |
+| Conector | Dos tomas AMP 2.0 de 3 pines a 2 mm de paso, para encadenar (dueño, 6 de diciembre): una en cada cara ancha, las dos en una muesca junto a la cara de la bocina libre, entre la bocina y el extremo largo. La clavija entra paralela al eje desde la cara de la bocina y queda a ras; el cable sale a lo largo del eje, hacia fuera (fotos del 6 de diciembre). Distancias al eje, sin medir | — |
 
 - **Una sola bocina motriz.** La muesca del conector da a la cara de la bocina libre.
 - **Tornillos de bocina:** en montaje entraron **M2** sin forzar, aunque el plano diga Ø1,6. Los de la bolsa son M1,6 con 4 mm
   bajo la cabeza, demasiado cortos para atravesar una pieza y llegar a la bocina.
 - **Tornillo central de la bocina:** M2,5 × 6 según la tienda, sin medir.
-- **Sin medir:** fondo de los agujeros de la bocina y si son pasantes, medidas de la clavija y la cota de fijación en los tres servos.
+- **Fijación de la caja:** cuatro agujeros en cada cara de bocina (dato del dueño, 6 de diciembre); hay tornillos de cabeza plana de
+  muchos largos.
+- **Tornillo central de la bocina:** su cabeza mide Ø5 (robot anterior) y sobresale 0,6 o 1,1 mm según el lado (tabla).
+- **Sin identificar:** de las fotos del 6 de diciembre, 14,3, 15,3, 15,7 y 4,9 mm, sin saber entre qué puntos.
+- **Sin medir:** fondo de los agujeros de bocina y de fijación (decide el largo de los tornillos, se mira al montar) y medidas de la
+  clavija.
 
 ## Banco
 

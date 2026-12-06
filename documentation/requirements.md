@@ -1,6 +1,6 @@
 # Requisitos y criterios
 
-Aprobados por el dueño el 6 de diciembre de 2026; masa, voz y caras actualizadas el mismo día. Se comprueban primero en simulación y después en el robot real. Pueden cambiar con
+Aprobados por el dueño el 6 de diciembre de 2026; masa, voz, caras, largo de brazo y altura actualizados el mismo día. Se comprueban primero en simulación y después en el robot real. Pueden cambiar con
 justificación escrita, y cada cambio se anota aquí con su fecha.
 
 **Etiquetas:** **V**, dato del fabricante o medido. **E**, estimación. **?**, desconocido.
@@ -17,10 +17,10 @@ velocidad, se sienta y se levanta, se agacha, da una patada, recupera empujones 
 
 | Tema | Criterio |
 |---|---|
-| Altura | Unos 29 cm (E) |
+| Altura | Unos 30 cm: 299,5 mm con los servos colocados (6 de diciembre) |
 | Masa | Lo menos posible: objetivo 0,8 kg, límite 0,9 kg, medida |
 | Piernas | 6 servos por pierna (cadera yaw, roll y pitch, rodilla, tobillo pitch y roll), sin engranajes |
-| Brazos | 2 servos por brazo (hombro pitch y roll), unos 17 cm de largo |
+| Brazos | 2 servos por brazo (hombro pitch y roll), unos 13 cm de largo: la mano no llega al suelo (dueño, 6 de diciembre) |
 | Cabeza | Cámara en la cabeza, sobre un servo de cuello (yaw); micrófono y altavoz |
 | Servos | 17 HD-1910. Hay 13 ([materials.md](materials.md)): faltan 4, que **no se compran sin aprobación** |
 
@@ -46,7 +46,8 @@ con la raíz de la longitud de pierna.
 ## Punto de partida estimado (E)
 
 Antes de diseñar, el 6 de diciembre se probó un modelo de cajas con estas medidas, masas estimadas y el servo medido. Sirve de guía
-para la arquitectura; las cifras que cuentan saldrán del modelo del CAD.
+para la arquitectura, que lo rehace con la masa de cada pieza ([architecture.md](architecture.md)); las cifras que cuentan saldrán del
+modelo del CAD.
 
 - **Medidas:** cadera pitch a 125 mm del suelo, rodilla a 75 y tobillo a 25. Caderas a ±22 mm. Pie de 65 × 36 mm. Tronco de 170 a
   260 mm. Hombros a 240 mm de altura y ±50 mm. Cabeza de 40 × 44 × 36 mm. Masa de 0,859 kg, dentro del límite de 0,9 y 59 g por encima
@@ -56,4 +57,5 @@ para la arquitectura; las cifras que cuentan saldrán del modelo del CAD.
   de lado no llega.
 - **M2 es posible boca abajo.** Una búsqueda sin realimentación lo levanta, y aguanta 6 V, rozamiento 1,2 y +10 % de masa. Cae con
   rozamiento 0,5 y con −10 % de masa. Con brazos de 11 o 14 cm no se levantaba: en la sentadilla más profunda (rodilla 2,4 rad,
-  tobillo −0,9) las manos tienen que llegar cerca del suelo. Boca arriba no se encontró. La prueba que cuenta es la política.
+  tobillo −0,9) las manos tenían que llegar cerca del suelo; el dueño prefirió brazos de 13 cm, y M2 se comprueba con la política.
+  Boca arriba no se encontró. La prueba que cuenta es la política.

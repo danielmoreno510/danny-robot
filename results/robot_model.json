@@ -1,0 +1,50 @@
+{
+ "masa": {
+  "por_cuerpo_g": {
+   "torso": 346.1,
+   "left_hip_roll": 58.44,
+   "right_hip_roll": 58.44,
+   "left_thigh": 30.34,
+   "right_thigh": 30.34,
+   "left_ankle": 58.03,
+   "right_ankle": 58.03,
+   "left_shoulder": 29.5,
+   "right_shoulder": 29.5,
+   "left_hip_yaw": 6.41,
+   "right_hip_yaw": 6.41,
+   "left_shin": 8.12,
+   "right_shin": 8.12,
+   "left_foot": 14.37,
+   "right_foot": 14.37,
+   "left_arm": 14.63,
+   "right_arm": 14.63,
+   "head": 28.0
+  },
+  "total_g": 813.8,
+  "presupuesto_g": 813.5,
+  "cumple": true
+ },
+ "mallas_en_su_sitio": {
+  "peor_mm": 0.0,
+  "cumple": true
+ },
+ "de_pie": {
+  "bajada_mm": 0.32,
+  "inclinacion_rad": 0.021,
+  "cumple": true
+ },
+ "contactos_de_pie": {
+  "pares": [
+   [
+    "choque left_planta",
+    "suelo"
+   ],
+   [
+    "choque right_planta",
+    "suelo"
+   ]
+  ],
+  "cumple": true
+ },
+ "cumple": true
+}

@@ -3,8 +3,8 @@
 Para el amigo del dueño, que entrena el robot con aprendizaje por refuerzo en su computadora con GPU NVIDIA (RTX 3080 Ti), y para su
 Claude.
 
-**Estado:** el robot aún no tiene modelo. Mientras tanto se deja lista la computadora. Cuando exista el modelo de MuJoCo (etapa 3 del
-[ROADMAP](../ROADMAP.md)), esta guía se amplía con las tareas, en el orden de los [requisitos](requirements.md): caminar (M1),
+**Estado:** ya hay un modelo de MuJoCo sacado del CAD, `model/danny.xml` ([robot-model.md](robot-model.md)), con la cabeza aún como
+una caja. Mientras se comprueba en la etapa 3 del [ROADMAP](../ROADMAP.md), se deja lista la computadora; después, esta guía se amplía con las tareas, en el orden de los [requisitos](requirements.md): caminar (M1),
 levantarse (M2) y lo demás (M3 a M5). El entrenamiento va en paralelo con el montaje.
 
 ## Preparar
@@ -55,7 +55,7 @@ Son las de [CLAUDE.md](../CLAUDE.md). Las más importantes:
 ## Devolver el resultado
 
 Por GitHub, en una rama `entrenamiento`, nunca en `main`, que está protegida: el trabajo entra por pull request aprobado por el
-dueño. Antes, el dueño tiene que añadir a la persona como colaborador.
+dueño. El amigo (`hgomezcoron`) está invitado como colaborador con permiso de escritura: tiene que aceptar la invitación en GitHub.
 
 | Qué | Dónde |
 |---|---|

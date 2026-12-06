@@ -1,5 +1,6 @@
 better-actuator-models @ git+https://github.com/Rhoban/bam@b9e11118e17fe8ec803d430202f6fcf31d57901e
 colorama==0.4.6
+manifold3d==3.5.4
 mujoco==3.17.0
 numpy==2.5.4
 pyflakes==4.1.0

@@ -1,6 +1,6 @@
 # Robot Danny — instrucciones para Claude
 
-Humanoide pequeño y autónomo: unos 29 cm, 17 servos HD-1910 sin engranajes. Hace lo que el Microduck, y además señala con los
+Humanoide pequeño y autónomo: unos 30 cm, 17 servos HD-1910 sin engranajes. Hace lo que el Microduck, y además señala con los
 brazos, reconoce objetos y caras y habla con una IA local o por internet. El usuario escribe en español: responde en español. **Empieza por
 [PROJECT_HANDOFF.md](PROJECT_HANDOFF.md)**, y sigue con los [requisitos](documentation/requirements.md). El plan y el estado
 están en [ROADMAP.md](ROADMAP.md): es la fuente de verdad y debe estar al día.
@@ -40,6 +40,7 @@ estabilidad ni viabilidad de motores, y no inviertas en animaciones a mano que s
 
 ## Estado actual
 
-Requisitos aprobados el 6 de diciembre de 2026; etapa 2, diseño en Fusion, sin empezar. El entrenamiento, etapa 4, lo hace un
+Arquitectura aprobada el 6 de diciembre de 2026 y servos colocados sin choques ([architecture.md](documentation/architecture.md)); etapa
+2.2, CAD de cada pieza en Fusion: piezas de la pierna, el tronco y el brazo hechas ([printed-parts.md](documentation/printed-parts.md)), y modelo de MuJoCo exportado ([robot-model.md](documentation/robot-model.md)). El entrenamiento, etapa 4, lo hace un
 amigo del dueño en su computadora mientras el dueño monta: ver `documentation/training-setup.md`. Pautas de diseño en
 `documentation/design-guidelines.md`.
