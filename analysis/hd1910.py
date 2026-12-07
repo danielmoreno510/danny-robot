@@ -82,10 +82,10 @@ class Servos:
         duty = np.clip((target - position) * self.gain, -SERVO["max_pwm"], SERVO["max_pwm"])
         torque = SERVO["kt"] * (self.volts * duty - SERVO["kt"] * speed) / SERVO["R"]
         friction_force = np.zeros(self.model.nv)
-        for index in range(data.nefc):
-            if data.efc_type[index] == FRICTION_CONSTRAINT:
-                friction_force[data.efc_id[index]] += data.efc_force[index]
+        rows = data.efc_type[:data.nefc] == FRICTION_CONSTRAINT
+        np.add.at(friction_force, data.efc_id[:data.nefc][rows], data.efc_force[:data.nefc][rows])
         external = (data.qfrc_constraint - friction_force - data.qfrc_bias)[self.dof_start:]
+        self.external = external  # par de carga en cada articulación, para medir el uso
         motor = data.qfrc_actuator[self.dof_start:]
         self.model.dof_frictionloss[self.dof_start:] = friction_budget(external, motor, speed)
         data.ctrl[:] = torque

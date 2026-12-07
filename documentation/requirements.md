@@ -58,4 +58,18 @@ modelo del CAD.
 - **M2 es posible boca abajo.** Una búsqueda sin realimentación lo levanta, y aguanta 6 V, rozamiento 1,2 y +10 % de masa. Cae con
   rozamiento 0,5 y con −10 % de masa. Con brazos de 11 o 14 cm no se levantaba: en la sentadilla más profunda (rodilla 2,4 rad,
   tobillo −0,9) las manos tenían que llegar cerca del suelo; el dueño prefirió brazos de 13 cm, y M2 se comprueba con la política.
-  Boca arriba no se encontró. La prueba que cuenta es la política.
+  Boca arriba no se encontró. La prueba que cuenta es la política. Era el modelo de cajas: el del CAD lo rehace abajo, y no confirma
+  que esa secuencia aguante 6 V.
+
+## En el modelo del CAD
+
+- **M2 es posible** con brazos de 13 cm ([robot-model.md](robot-model.md#levantarse-m2)): secuencias fijas lo levantan boca abajo y lo
+  giran de boca arriba a boca abajo desde cuatro caídas, a 7,4 V y, buscadas aparte, a 6 V. El margen sin realimentación es pequeño:
+  levantarse boca abajo cumple en 4 de 20 intentos con error al azar en los servos (6 de 20 a 6 V), y girarse y levantarse seguidos, en
+  2 de 4 caídas (también a 6 V), sin llegar a su criterio de 4 de 4. Incorporarse boca arriba sin girarse no se encontró. Aguantarlo todo a la vez es
+  de la política.
+- **M3 a M5 son posibles** ([robot-model.md](robot-model.md#sentarse-agacharse-patada-empujón-señalar-y-mirar-m3-a-m5)): agacharse,
+  sentarse en cuclillas, la patada, señalar con cada brazo y mirar cumplen a 7,4 V y a 6 V. En las posturas que se mantienen ningún
+  servo pasa del 31 % a 7,4 V ni del 38 % a 6 V (la cadera roll con el peso sobre un pie); en el golpe de la patada, esa cadera llega
+  al 60 % y al 75 %. De pie
+  y sin realimentación aguanta un empujón de 0,11 N·s hacia atrás y 0,22 hacia delante; recuperarse dando un paso es de la política.

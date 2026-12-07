@@ -2,7 +2,7 @@
 
 Punto de entrada para seguir el proyecto desde otro chat u otra computadora. Solo el estado actual y lo siguiente.
 
-**Fecha:** 6 de diciembre de 2026. **Etapa:** 2.2, CAD en Fusion: arquitectura aprobada, servos colocados sin choques y piezas de la pierna, el tronco y el brazo dibujadas; modelo de MuJoCo exportado del CAD (2.3).
+**Fecha:** 7 de diciembre de 2026. **Etapa:** 2.2, CAD en Fusion: arquitectura aprobada, servos colocados sin choques y piezas de la pierna, el tronco y el brazo dibujadas; modelo de MuJoCo exportado del CAD (2.3). Etapa 3.2 hecha: M2 a M5 son posibles en el modelo del CAD.
 
 ## Qué es
 
@@ -47,11 +47,14 @@ batería, dónde van la IMU, el regulador, el adaptador del bus y el interruptor
 pieza nueva se añade a `analysis/printed_parts.py` con las dos formas de unión (brazo sobre bocina y placa de sujeción) y se comprueba
 con `check_printed_parts.py`, que ya recorre la pierna y el brazo. Si cambia
 una medida o una masa, se cambia en `analysis/robot_design.py` y se repiten los cálculos, y el modelo se regenera con
-`export_robot_model.py`. Las salidas de cable de las tomas ya tienen hueco en las piezas, con la posición de la toma estimada (E,
-provisional por decisión del dueño): falta medir, desde el centro del tornillo de la bocina, a cuánto empieza y acaba la toma, y
-cambiar `SOCKET_U` en `robot_design.py`. Después, el recorrido de cada cable entre servos y si llegan los de 8 y 15 cm.
+`export_robot_model.py`. Las salidas de cable de las tomas tienen hueco en las piezas, con la toma medida a lo largo (`SOCKET_U` en
+`robot_design.py`, 7 de diciembre); el doblez del cable fuera de la caja sigue estimado (E). Lo siguiente: el recorrido de cada cable
+entre servos y si llegan los de 8 y 15 cm.
 
-Riesgos abiertos: levantarse con brazos de 13 cm (M2, etapa 3.2); la masa, 814 g para un objetivo de 800; la batería, que da 21 minutos para los 20 pedidos (E); y el tobillo
+En la etapa 3 falta la 3.3, el modelo de entrenamiento para mjlab, que hará el amigo al registrar `model/danny.xml`.
+
+Riesgos abiertos: levantarse con brazos de 13 cm lo consiguen secuencias fijas, cada una en su condición y con poco margen (girarse y
+levantarse seguidos, 2 de 4 caídas), y aguantarlo todo es de la política (M2, [robot-model.md](documentation/robot-model.md#levantarse-m2)); la masa, 815 g para un objetivo de 800; la batería, que da 21 minutos para los 20 pedidos (E); y el tobillo
 al caminar hacia delante, al 64 % para un 66 % ([architecture.md](documentation/architecture.md)).
 
 ## Poner en marcha
@@ -98,6 +101,44 @@ Para exportar el modelo de MuJoCo y verlo de pie en el visor:
 
 ```bash
 .venv/bin/python -m mujoco.viewer --mjcf=model/danny.xml
+```
+
+Para volver a evaluar las secuencias de levantarse guardadas (M2), sin buscar: escribe `results/get_up_*.json` y acaba con error
+porque boca arriba no se levanta y la cadena no llega a 4 de 4 caídas:
+
+```bash
+.venv/bin/python analysis/search_get_up.py --evaluate
+```
+
+```bash
+.venv/bin/python analysis/search_get_up.py roll prone --evaluate --volts 6
+```
+
+Para repetir las búsquedas: girarse y levantarse boca abajo (unos 25 minutos en 10 núcleos), lo mismo a 6 V (unos 5) y boca arriba
+(unos 13):
+
+```bash
+.venv/bin/python analysis/search_get_up.py roll prone
+```
+
+```bash
+.venv/bin/python analysis/search_get_up.py roll prone --volts 6
+```
+
+```bash
+.venv/bin/python analysis/search_get_up.py supine --seeds 2 --generations 40
+```
+
+Para comprobar sentarse, agacharse, la patada, el empujón, señalar y mirar (M3 a M5, unos 15 s):
+
+```bash
+.venv/bin/python analysis/check_motions.py
+```
+
+Para ver la secuencia boca abajo en el visor (en macOS, con mjpython; `roll` para girarse):
+
+```bash
+.venv/bin/mjpython analysis/search_get_up.py prone --show
 ```
 
 Para ver la colocación de servos en Fusion (abre un documento nuevo):

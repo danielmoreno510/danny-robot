@@ -1,0 +1,374 @@
+{
+ "tarea": "levantarse boca arriba",
+ "criterio": {
+  "inclinacion_max_rad": 0.2,
+  "altura_min": 0.95,
+  "contactos": "solo las plantas",
+  "condicion": "buscada a 7.4 V, masa ×1 y rozamiento 0,8; en cada condición cambia una sola cosa"
+ },
+ "secuencia": {
+  "vuelta_a_cero_s": 0.8,
+  "espera_s": 1.5
+ },
+ "cumple": false,
+ "posturas": [
+  {
+   "hip_pitch": -1.7351216575473938,
+   "knee": 2.4,
+   "ankle_pitch": -1.05,
+   "shoulder_pitch": 1.0,
+   "shoulder_roll": 1.3731600964749289,
+   "s": 0.40871975223091495
+  },
+  {
+   "hip_pitch": -1.7511712803436468,
+   "knee": 0.3249553969025208,
+   "ankle_pitch": -1.05,
+   "shoulder_pitch": 1.0,
+   "shoulder_roll": -0.1,
+   "s": 0.5222565919704742
+  },
+  {
+   "hip_pitch": -1.8,
+   "knee": 2.4,
+   "ankle_pitch": -1.05,
+   "shoulder_pitch": 0.1385019092710362,
+   "shoulder_roll": 0.1368486510987714,
+   "s": 0.5813585639739376
+  },
+  {
+   "hip_pitch": -0.3196624773393779,
+   "knee": 1.8941970574338705,
+   "ankle_pitch": -1.05,
+   "shoulder_pitch": -0.1274555216573236,
+   "shoulder_roll": 0.34741830341467744,
+   "s": 0.38915329236176605
+  },
+  {
+   "hip_pitch": -0.2704171510578598,
+   "knee": 0.31750504249194234,
+   "ankle_pitch": -0.73087186712772,
+   "shoulder_pitch": 1.0,
+   "shoulder_roll": 0.1248248848334409,
+   "s": 0.4682505237938154
+  }
+ ],
+ "puntuacion": {
+  "mejor": 0.542,
+  "por_semilla": [
+   0.54,
+   0.542
+  ]
+ },
+ "condiciones": {
+  "nominal": {
+   "cumple": false,
+   "caidas": [
+    {
+     "cumple": false,
+     "angulo_a_la_meta_rad": 1.572,
+     "altura": 0.243,
+     "otros_contactos": [
+      "choque left_hip_roll brazo-",
+      "choque left_hip_roll travesaño",
+      "choque right_hip_roll brazo-",
+      "choque right_hip_roll travesaño"
+     ]
+    },
+    {
+     "cumple": false,
+     "angulo_a_la_meta_rad": 1.572,
+     "altura": 0.243,
+     "otros_contactos": [
+      "choque left_hip_roll brazo-",
+      "choque left_hip_roll travesaño",
+      "choque right_hip_roll brazo-",
+      "choque right_hip_roll travesaño"
+     ]
+    },
+    {
+     "cumple": false,
+     "angulo_a_la_meta_rad": 1.572,
+     "altura": 0.243,
+     "otros_contactos": [
+      "choque left_hip_roll brazo-",
+      "choque left_hip_roll travesaño",
+      "choque right_hip_roll brazo-",
+      "choque right_hip_roll travesaño"
+     ]
+    },
+    {
+     "cumple": false,
+     "angulo_a_la_meta_rad": 1.572,
+     "altura": 0.243,
+     "otros_contactos": [
+      "choque left_hip_roll brazo-",
+      "choque left_hip_roll travesaño",
+      "choque right_hip_roll brazo-",
+      "choque right_hip_roll travesaño"
+     ]
+    }
+   ]
+  },
+  "6 V": {
+   "cumple": false,
+   "caidas": [
+    {
+     "cumple": false,
+     "angulo_a_la_meta_rad": 1.792,
+     "altura": 0.182,
+     "otros_contactos": [
+      "choque carcasa",
+      "choque left_hip_roll brazo-",
+      "choque left_hip_roll travesaño",
+      "choque right_hip_roll brazo-",
+      "choque right_hip_roll travesaño"
+     ]
+    },
+    {
+     "cumple": false,
+     "angulo_a_la_meta_rad": 1.792,
+     "altura": 0.182,
+     "otros_contactos": [
+      "choque carcasa",
+      "choque left_hip_roll brazo-",
+      "choque left_hip_roll travesaño",
+      "choque right_hip_roll brazo-",
+      "choque right_hip_roll travesaño"
+     ]
+    },
+    {
+     "cumple": false,
+     "angulo_a_la_meta_rad": 1.792,
+     "altura": 0.182,
+     "otros_contactos": [
+      "choque carcasa",
+      "choque left_hip_roll brazo-",
+      "choque left_hip_roll travesaño",
+      "choque right_hip_roll brazo-",
+      "choque right_hip_roll travesaño"
+     ]
+    },
+    {
+     "cumple": false,
+     "angulo_a_la_meta_rad": 1.792,
+     "altura": 0.182,
+     "otros_contactos": [
+      "choque carcasa",
+      "choque left_hip_roll brazo-",
+      "choque left_hip_roll travesaño",
+      "choque right_hip_roll brazo-",
+      "choque right_hip_roll travesaño"
+     ]
+    }
+   ]
+  },
+  "masa +10 %": {
+   "cumple": false,
+   "caidas": [
+    {
+     "cumple": false,
+     "angulo_a_la_meta_rad": 1.792,
+     "altura": 0.182,
+     "otros_contactos": [
+      "choque carcasa",
+      "choque left_hip_roll brazo-",
+      "choque left_hip_roll travesaño",
+      "choque right_hip_roll brazo-",
+      "choque right_hip_roll travesaño"
+     ]
+    },
+    {
+     "cumple": false,
+     "angulo_a_la_meta_rad": 1.792,
+     "altura": 0.182,
+     "otros_contactos": [
+      "choque carcasa",
+      "choque left_hip_roll brazo-",
+      "choque left_hip_roll travesaño",
+      "choque right_hip_roll brazo-",
+      "choque right_hip_roll travesaño"
+     ]
+    },
+    {
+     "cumple": false,
+     "angulo_a_la_meta_rad": 1.792,
+     "altura": 0.182,
+     "otros_contactos": [
+      "choque carcasa",
+      "choque left_hip_roll brazo-",
+      "choque left_hip_roll travesaño",
+      "choque right_hip_roll brazo-",
+      "choque right_hip_roll travesaño"
+     ]
+    },
+    {
+     "cumple": false,
+     "angulo_a_la_meta_rad": 1.792,
+     "altura": 0.182,
+     "otros_contactos": [
+      "choque carcasa",
+      "choque left_hip_roll brazo-",
+      "choque left_hip_roll travesaño",
+      "choque right_hip_roll brazo-",
+      "choque right_hip_roll travesaño"
+     ]
+    }
+   ]
+  },
+  "masa −10 %": {
+   "cumple": false,
+   "caidas": [
+    {
+     "cumple": false,
+     "angulo_a_la_meta_rad": 1.572,
+     "altura": 0.243,
+     "otros_contactos": [
+      "choque left_hip_roll brazo-",
+      "choque left_hip_roll travesaño",
+      "choque right_hip_roll brazo-",
+      "choque right_hip_roll travesaño"
+     ]
+    },
+    {
+     "cumple": false,
+     "angulo_a_la_meta_rad": 1.572,
+     "altura": 0.243,
+     "otros_contactos": [
+      "choque left_hip_roll brazo-",
+      "choque left_hip_roll travesaño",
+      "choque right_hip_roll brazo-",
+      "choque right_hip_roll travesaño"
+     ]
+    },
+    {
+     "cumple": false,
+     "angulo_a_la_meta_rad": 1.572,
+     "altura": 0.243,
+     "otros_contactos": [
+      "choque left_hip_roll brazo-",
+      "choque left_hip_roll travesaño",
+      "choque right_hip_roll brazo-",
+      "choque right_hip_roll travesaño"
+     ]
+    },
+    {
+     "cumple": false,
+     "angulo_a_la_meta_rad": 1.572,
+     "altura": 0.243,
+     "otros_contactos": [
+      "choque left_hip_roll brazo-",
+      "choque left_hip_roll travesaño",
+      "choque right_hip_roll brazo-",
+      "choque right_hip_roll travesaño"
+     ]
+    }
+   ]
+  },
+  "rozamiento 0,5": {
+   "cumple": false,
+   "caidas": [
+    {
+     "cumple": false,
+     "angulo_a_la_meta_rad": 1.571,
+     "altura": 0.243,
+     "otros_contactos": [
+      "choque left_hip_roll brazo-",
+      "choque left_hip_roll travesaño",
+      "choque right_hip_roll brazo-",
+      "choque right_hip_roll travesaño"
+     ]
+    },
+    {
+     "cumple": false,
+     "angulo_a_la_meta_rad": 1.792,
+     "altura": 0.182,
+     "otros_contactos": [
+      "choque carcasa",
+      "choque left_hip_roll brazo-",
+      "choque left_hip_roll travesaño",
+      "choque right_hip_roll brazo-",
+      "choque right_hip_roll travesaño"
+     ]
+    },
+    {
+     "cumple": false,
+     "angulo_a_la_meta_rad": 1.571,
+     "altura": 0.243,
+     "otros_contactos": [
+      "choque left_hip_roll brazo-",
+      "choque left_hip_roll travesaño",
+      "choque right_hip_roll brazo-",
+      "choque right_hip_roll travesaño"
+     ]
+    },
+    {
+     "cumple": false,
+     "angulo_a_la_meta_rad": 1.571,
+     "altura": 0.243,
+     "otros_contactos": [
+      "choque left_hip_roll brazo-",
+      "choque left_hip_roll travesaño",
+      "choque right_hip_roll brazo-",
+      "choque right_hip_roll travesaño"
+     ]
+    }
+   ]
+  },
+  "rozamiento 1,2": {
+   "cumple": false,
+   "caidas": [
+    {
+     "cumple": false,
+     "angulo_a_la_meta_rad": 1.574,
+     "altura": 0.242,
+     "otros_contactos": [
+      "choque left_hip_roll brazo-",
+      "choque left_hip_roll travesaño",
+      "choque right_hip_roll brazo-",
+      "choque right_hip_roll travesaño"
+     ]
+    },
+    {
+     "cumple": false,
+     "angulo_a_la_meta_rad": 1.574,
+     "altura": 0.242,
+     "otros_contactos": [
+      "choque left_hip_roll brazo-",
+      "choque left_hip_roll travesaño",
+      "choque right_hip_roll brazo-",
+      "choque right_hip_roll travesaño"
+     ]
+    },
+    {
+     "cumple": false,
+     "angulo_a_la_meta_rad": 1.574,
+     "altura": 0.242,
+     "otros_contactos": [
+      "choque left_hip_roll brazo-",
+      "choque left_hip_roll travesaño",
+      "choque right_hip_roll brazo-",
+      "choque right_hip_roll travesaño"
+     ]
+    },
+    {
+     "cumple": false,
+     "angulo_a_la_meta_rad": 1.791,
+     "altura": 0.182,
+     "otros_contactos": [
+      "choque carcasa",
+      "choque left_hip_roll brazo-",
+      "choque left_hip_roll travesaño",
+      "choque right_hip_roll brazo-",
+      "choque right_hip_roll travesaño"
+     ]
+    }
+   ]
+  }
+ },
+ "error_al_azar_por_servo": {
+  "desviacion_rad": 0.02,
+  "intentos": 20,
+  "cumple_en": 0
+ }
+}

@@ -38,9 +38,15 @@ nvidia-smi
 - **Control:** 50 Hz. En el robot, la política solo tendrá la IMU del torso y la posición y la velocidad de cada servo.
 - **Batería:** 2S, de 8,4 V a unos 6 V bajo carga. Se entrena con la tensión variando en ese rango.
 - **mjlab, no Isaac Lab.**
+- **Simetría:** en el lado derecho, roll y yaw giran con el eje al revés, así que el mismo ángulo es el mismo movimiento en espejo y
+  los rangos valen para los dos lados. Para reflejar una observación o una acción, en las articulaciones basta con intercambiar izquierda y derecha;
+  el cuello cambia de signo, y la IMU se refleja aparte.
+- **Levantarse:** boca arriba, el robot no se incorpora: se gira y se levanta boca abajo. `analysis/search_get_up.py` tiene
+  secuencias fijas que lo hacen en el modelo ([robot-model.md](robot-model.md#levantarse-m2)); sirven de referencia o de postura de
+  partida, no de política.
 
 **Terminado cuando:** un entrenamiento corto de `xgoduck_rl` con su propio robot corre sin errores en la GPU y se ve con `play`.
-Así, cuando llegue el modelo, solo falta registrarlo.
+Después se registra `model/danny.xml`.
 
 ## Reglas
 

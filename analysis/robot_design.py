@@ -31,14 +31,15 @@ HORN_TOP = CASE_FACE + 0.00255  # cara exterior de la bocina: 27,9 mm de bocina 
 HORN_RADIUS = 0.008
 WALL = 0.0025  # pared de los soportes impresos (E)
 # Tomas del bus: una en cada cara ancha, en una muesca junto a la cara de la bocina libre; la clavija entra paralela al eje y queda a ras
-# (fotos del 6 de diciembre). Posición y tamaño estimados (E, sin medir): la toma empieza donde acaba la bocina y mide 8 mm a lo largo.
-# La salida del cable es la toma más el cable doblado hacia el borde, hasta 2,5 mm fuera de la cara, y bajando por la cara ancha.
-SOCKET_U = (0.008, 0.016)  # a lo largo, desde el eje hacia el extremo largo (E)
+# (fotos del 6 de diciembre). La muesca empieza donde acaba la bocina (foto del 7 de diciembre), acaba a 11,7 mm del extremo largo y
+# baja 7,5 mm desde la cara de la bocina (22,8 − 15,3, medido el 7 de diciembre). La salida del cable es la toma más el cable doblado
+# hacia el borde, hasta 2,5 mm fuera de la cara, y bajando por la cara ancha.
+SOCKET_U = (HORN_RADIUS, SERVO_LONG_END - 0.0117)  # a lo largo, desde el eje hacia el extremo largo
 SOCKET_DEPTH = 0.0045  # desde la cara ancha hacia dentro (E)
 CABLE_EXIT_HEIGHT = 0.0025  # fuera de la cara de la bocina, bajo el brazo que está a 3 mm (E)
 CABLE_EXIT_OUT = 0.0015  # fuera de la cara ancha, al bajar por ella (E)
 CABLE_EXIT_DROP = 0.006  # lo que baja por la cara ancha antes de irse (E)
-CABLE_CROSS_U = (0.009, SOCKET_U[1])  # por donde cruza la cara el cable que no puede bajar por su lado: fuera del barrido de la bocina
+CABLE_CROSS_U = (HORN_RADIUS + 0.001, SOCKET_U[1])  # por donde cruza la cara el cable que no puede bajar por su lado: fuera del barrido de la bocina
 ARM_OUTER = SERVO_HALF_THICKNESS + HORN + WALL  # cara exterior de los brazos de la U, desde el plano medio del servo
 
 # Medidas, en m
@@ -139,12 +140,12 @@ class Part:
 # Lo que no es servo. Piezas impresas: las de la pierna, el tronco, el hombro y el brazo, del CAD (printed_parts.py, PETG macizo; las comprueba check_printed_parts.py); el resto, estimadas (E)
 PARTS = (
     Part("eslabón de cadera yaw", 6.4, "{side}_hip_yaw", "CAD", "estructura impresa", per_side=True),
-    Part("bloque de cadera (roll y pitch)", 10.4, "{side}_hip_roll", "CAD", "estructura impresa", per_side=True),
-    Part("muslo", 6.3, "{side}_thigh", "CAD", "estructura impresa", per_side=True),
+    Part("bloque de cadera (roll y pitch)", 10.7, "{side}_hip_roll", "CAD", "estructura impresa", per_side=True),
+    Part("muslo", 6.4, "{side}_thigh", "CAD", "estructura impresa", per_side=True),
     Part("espinilla", 8.1, "{side}_shin", "CAD", "estructura impresa", per_side=True),
-    Part("bloque de tobillo (pitch y roll)", 10.0, "{side}_ankle", "CAD", "estructura impresa", per_side=True),
+    Part("bloque de tobillo (pitch y roll)", 10.3, "{side}_ankle", "CAD", "estructura impresa", per_side=True),
     Part("pie con suela de TPU", 14.4, "{side}_foot", "CAD", "estructura impresa", per_side=True),
-    Part("eslabón de hombro", 5.5, "{side}_shoulder", "CAD", "estructura impresa", per_side=True),
+    Part("eslabón de hombro", 5.7, "{side}_shoulder", "CAD", "estructura impresa", per_side=True),
     Part("brazo de 13 cm", 14.6, "{side}_arm", "CAD", "estructura impresa", per_side=True),
     Part("carcasa del tronco (tubo y dos tapas)", 70.1, "torso", "CAD", "estructura impresa"),
     Part("carcasa de la cabeza", 15, "head", "E", "estructura impresa"),
@@ -272,7 +273,8 @@ def all_boxes():
 
 def add_body_tree(spec, limits=True):
     """Cuerpos y articulaciones del robot en `spec`: el tronco con base libre y el resto colgando de él, cada cuerpo con su origen en el
-    eje de la articulación que lo mueve. Devuelve {cuerpo: (cuerpo de MjSpec, origen en el sistema del robot en la postura cero)}."""
+    eje de la articulación que lo mueve. En el lado derecho, roll y yaw llevan el eje al revés: el mismo ángulo es el mismo movimiento
+    en espejo, y los rangos valen para los dos lados. Devuelve {cuerpo: (cuerpo de MjSpec, origen en el sistema del robot en la postura cero)}."""
     torso = spec.worldbody.add_body()
     torso.name = "torso"
     torso.add_freejoint(name="base")
@@ -291,7 +293,7 @@ def add_body_tree(spec, limits=True):
         hinge = body.add_joint()
         hinge.name = name
         hinge.type = mujoco.mjtJoint.mjJNT_HINGE
-        hinge.axis = JOINT_AXES[joint]
+        hinge.axis = sign * mirror(JOINT_AXES[joint], sign)  # el eje es un vector axial: en espejo, el mismo ángulo da el movimiento simétrico
         hinge.range = JOINT_RANGES[joint]
         hinge.limited = int(limits)
         hinge.armature = hd1910.SERVO["armature"]

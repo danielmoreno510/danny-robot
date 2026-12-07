@@ -53,12 +53,12 @@ tobillo pitch y roll en rejilla de 0,05 rad; tobillo pitch por todo su rango en 
 - **Barra del brazo a ras de fuera:** con 16 mm de ancho, a ras de la cara de dentro de la U, tocaba el tronco con el hombro roll a
   −0,1 rad y la pierna al apoyarse en un pie. Se dejó de 12 × 12 mm y a ras de la cara de fuera: se imprime tumbada sobre esa cara y
   queda 2 mm más lejos del cuerpo. La mano se movió con ella en el modelo (`ARM_BAR_Y`).
-- **Salidas de cable (provisional):** las dos tomas de cada servo están junto a la bocina libre, y la clavija entra paralela al eje. La
-  salida del cable (toma de 8 mm a partir del borde de la bocina, cable doblado hacia el borde hasta 2,5 mm fuera de la caja y bajando 6
-  mm por la cara ancha; todo E) chocaba con las placas de sujeción, que llevan ahora un hueco encima, a 0,5 mm. Por debajo del brazo que
+- **Salidas de cable:** las dos tomas de cada servo están junto a la bocina libre, y la clavija entra paralela al eje. La
+  salida del cable (toma medida de 4,8 mm a partir del borde de la bocina; cable doblado hacia el borde hasta 2,5 mm fuera de la caja y
+  bajando 6 mm por la cara ancha, E) chocaba con las placas de sujeción, que llevan ahora un hueco encima, a 0,5 mm. Por debajo del brazo que
   gira, a 3 mm de la caja, queda 0,5 mm. En la cadera yaw y el hombro pitch, una toma da contra la pared del tronco: los dos cables
   salen por el otro borde, y el de esa toma cruza la cara más allá de la bocina. La batería sube 2 mm para dejar sitio a los cables de
-  cadera yaw. Las piezas con hueco bajan 0,3-0,8 g: el robot queda en 814 g.
+  cadera yaw. Con la toma medida, más corta que la estimada de 8 mm, el hueco es menor: el robot queda en 815 g.
 - **Rejilla de cadera pitch y rodilla:** se añadió al dibujar el muslo y la cadera, con las posturas que hacen falta. Con la pierna atrás,
   la rodilla no puede doblarse del todo; queda como límite para el entrenamiento (tabla de abajo).
 
@@ -76,13 +76,13 @@ Masa por lado, salvo las del tronco, que son una sola pieza; en PETG macizo (las
 |---|---|---|---|
 | Pie | 11,4 g | Planta de 68 × 36 × 3 mm y la U de tobillo roll | 8 M2 × 7 a las bocinas |
 | Suela | 3,0 g (TPU) | 1 mm bajo la planta, en la misma impresión (multimaterial) | — |
-| Bloque de tobillo | 10,0 g | Placas de sujeción en las cuatro caras de las dos cajas, pared contra la cara delantera de la caja de pitch, cubierta hasta la de roll por encima de lo que barre el brazo del pie, y puente sobre la caja de roll | 16 a las cajas |
+| Bloque de tobillo | 10,3 g | Placas de sujeción en las cuatro caras de las dos cajas, pared contra la cara delantera de la caja de pitch, cubierta hasta la de roll por encima de lo que barre el brazo del pie, y puente sobre la caja de roll | 16 a las cajas |
 | Espinilla | 8,1 g | Dos placas de la bocina de rodilla a la de tobillo pitch, unidas por el lomo de atrás | 16 M2 × 7 a las bocinas |
-| Muslo | 6,3 g | La U de cadera pitch con su travesaño, y las placas de sujeción de la caja de rodilla, que suben hasta él | 8 M2 × 7 a las bocinas y 8 a la caja |
-| Bloque de cadera | 10,4 g | Placas de sujeción en las cuatro caras de las dos cajas, pared detrás de la caja de pitch, puente de 5 mm hasta la de roll y puente sobre la caja de roll | 16 a las cajas |
+| Muslo | 6,4 g | La U de cadera pitch con su travesaño, y las placas de sujeción de la caja de rodilla, que suben hasta él | 8 M2 × 7 a las bocinas y 8 a la caja |
+| Bloque de cadera | 10,7 g | Placas de sujeción en las cuatro caras de las dos cajas, pared detrás de la caja de pitch, puente de 5 mm hasta la de roll y puente sobre la caja de roll | 16 a las cajas |
 | Eslabón de cadera | 6,4 g | Placa bajo la bocina de cadera yaw, la U de cadera roll con su travesaño arriba y la unión entre las dos | 12 M2 × 7 a las bocinas |
 | Brazo | 14,6 g | La U sobre las bocinas de hombro roll, con el travesaño bajo la caja, y una barra hueca de 12 × 12 mm y 2 mm de pared, cerrada abajo, hasta la mano a 118 mm del suelo | 8 M2 × 7 a las bocinas |
-| Eslabón de hombro | 5,5 g | Placa sobre la bocina de fuera del hombro pitch y placas de sujeción en las dos caras de la caja de hombro roll, unidas a ella | 4 M2 × 7 a la bocina y 8 a la caja |
+| Eslabón de hombro | 5,7 g | Placa sobre la bocina de fuera del hombro pitch y placas de sujeción en las dos caras de la caja de hombro roll, unidas a ella | 4 M2 × 7 a la bocina y 8 a la caja |
 | Tubo del tronco | 55,0 g | Suelo, techo y paredes laterales de 2 mm, abierto por delante y por detrás; placas de sujeción para las cajas de cadera yaw (abajo), hombro pitch (a los lados) y cuello (arriba); tacos de 5 mm en las ocho esquinas | 20 a las cajas (pieza entera) |
 | Tapa delantera y tapa trasera | 7,6 g cada una | Placas de 2 mm con una ventana de 60 × 70 mm | 4 M2 × 6 a los tacos cada una |
 
@@ -99,8 +99,8 @@ batería va sobre las cajas de cadera yaw y sale por detrás quitando la tapa tr
 ## Qué no se ha comprobado
 
 - Choques entre las dos piernas con las piezas reales: los cubre `check_servo_layout.py` con cajas.
-- La posición y el tamaño de las tomas y de la salida del cable: estimados por fotos (provisional, decisión del dueño). Falta medir, desde
-  el centro del tornillo de la bocina, a cuánto empieza y acaba la toma (`SOCKET_U` en `robot_design.py`).
+- La salida del cable fuera de la toma: cuánto sube el cable sobre la cara antes de doblarse, cuánto sale de la cara ancha y lo que
+  baja por ella (E). La toma sí está medida a lo largo; su fondo hacia dentro de la caja (4,5 mm), no.
 - El recorrido de cada cable entre servos y si llegan los de 8 y 15 cm.
 - Resistencia y rigidez. Las placas de sujeción son finas junto al hueco de la bocina: entre el avellanado y el hueco quedan unos 0,5 mm.
 - Cómo se imprime cada pieza y con qué soportes.

@@ -41,6 +41,6 @@ estabilidad ni viabilidad de motores, y no inviertas en animaciones a mano que s
 ## Estado actual
 
 Arquitectura aprobada el 6 de diciembre de 2026 y servos colocados sin choques ([architecture.md](documentation/architecture.md)); etapa
-2.2, CAD de cada pieza en Fusion: piezas de la pierna, el tronco y el brazo hechas ([printed-parts.md](documentation/printed-parts.md)), y modelo de MuJoCo exportado ([robot-model.md](documentation/robot-model.md)). El entrenamiento, etapa 4, lo hace un
+2.2, CAD de cada pieza en Fusion: piezas de la pierna, el tronco y el brazo hechas ([printed-parts.md](documentation/printed-parts.md)), y modelo de MuJoCo exportado, en el que M2 a M5 son posibles (etapa 3.2, [robot-model.md](documentation/robot-model.md)). El entrenamiento, etapa 4, lo hace un
 amigo del dueño en su computadora mientras el dueño monta: ver `documentation/training-setup.md`. Pautas de diseño en
 `documentation/design-guidelines.md`.

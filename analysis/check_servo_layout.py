@@ -25,13 +25,13 @@ PENETRATION = 2e-4
 STEP = 0.01
 KNEELING = 1.6  # rad de rodilla que hacen falta con la cadera a cero
 OUTPUT = hd1910.ROOT / "results" / "servo_layout.json"
-POSES = {  # postura compuesta: ángulos por articulación; «both_» va a los dos lados, con el signo que lleva cada lado hacia dentro
+POSES = {  # postura compuesta: ángulos por articulación; «both_» va a los dos lados, en espejo
     "sentadilla para levantarse": {"both_hip_pitch": -1.5, "both_knee": 2.4, "both_ankle_pitch": -0.9},
     "sentadilla con el tobillo arriba": {"both_hip_pitch": -1.5, "both_knee": 2.4, "both_ankle_pitch": 1.0},
     "de rodillas, muslo vertical": {"both_knee": 1.6, "both_ankle_pitch": 1.0},
-    "pelvis sobre el pie izquierdo, las dos caderas roll 0,1 rad": {"left_hip_roll": -0.1, "right_hip_roll": -0.1},
-    "caderas yaw hacia dentro, las dos, 0,15 rad (girar)": {"inward_hip_yaw": 0.15},
-    "caderas yaw hacia fuera, las dos, 0,15 rad (girar)": {"inward_hip_yaw": -0.15},
+    "pelvis sobre el pie izquierdo, las dos caderas roll 0,1 rad": {"left_hip_roll": -0.1, "right_hip_roll": 0.1},
+    "caderas yaw hacia dentro, las dos, 0,15 rad (girar)": {"both_hip_yaw": -0.15},
+    "caderas yaw hacia fuera, las dos, 0,15 rad (girar)": {"both_hip_yaw": 0.15},
     "cadera roll fuera 0,3 rad con el brazo abierto 0,3": {"left_hip_roll": 0.3, "left_shoulder_roll": 0.3},
     "pierna adelante 1,8 rad": {"left_hip_pitch": -1.8},
     "señalar adelante": {"left_shoulder_pitch": -1.6},
@@ -57,11 +57,10 @@ def set_pose(model, data, angles):
     data.qpos[:] = 0
     data.qpos[3] = 1
     for name, angle in angles.items():
-        if name.startswith(("both_", "inward_")):
-            mode, joint = name.split("_", 1)
-            for side, sign in design.SIDES:
-                inward = -sign if mode == "inward" else 1  # hacia dentro es negativo en la izquierda para roll y yaw
-                data.qpos[model.jnt_qposadr[model.joint(f"{side}_{joint}").id]] = inward * angle
+        if name.startswith("both_"):
+            joint = name.split("_", 1)[1]
+            for side, _ in design.SIDES:
+                data.qpos[model.jnt_qposadr[model.joint(f"{side}_{joint}").id]] = angle
         else:
             data.qpos[model.jnt_qposadr[model.joint(name).id]] = angle
 

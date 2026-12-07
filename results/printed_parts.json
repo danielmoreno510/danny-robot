@@ -1604,11 +1604,10 @@
    }
   },
   "bloque de cadera / salida de cable de knee −": {
-   "mm": 2.06,
-   "postura": "cadera roll y pitch",
+   "mm": 2.5,
+   "postura": "cadera yaw",
    "rad": {
-    "hip_roll": -0.6,
-    "hip_pitch": 0.8
+    "hip_yaw": -0.5
    }
   },
   "bloque de cadera / salida de cable de ankle_pitch +": {
@@ -3196,8 +3195,8 @@
  },
  "masas": {
   "ankle": {
-   "cad_g": 10.0,
-   "en_robot_design_g": 10.0,
+   "cad_g": 10.3,
+   "en_robot_design_g": 10.3,
    "cumple": true
   },
   "arm": {
@@ -3211,8 +3210,8 @@
    "cumple": true
   },
   "hip_roll": {
-   "cad_g": 10.4,
-   "en_robot_design_g": 10.4,
+   "cad_g": 10.7,
+   "en_robot_design_g": 10.7,
    "cumple": true
   },
   "hip_yaw": {
@@ -3226,13 +3225,13 @@
    "cumple": true
   },
   "shoulder": {
-   "cad_g": 5.5,
-   "en_robot_design_g": 5.5,
+   "cad_g": 5.7,
+   "en_robot_design_g": 5.7,
    "cumple": true
   },
   "thigh": {
-   "cad_g": 6.3,
-   "en_robot_design_g": 6.3,
+   "cad_g": 6.4,
+   "en_robot_design_g": 6.4,
    "cumple": true
   },
   "torso": {
@@ -3688,7 +3687,7 @@
    "cuerpo": "ankle",
    "material": "PETG",
    "por_lado": true,
-   "volumen_mm3": 7898.8,
+   "volumen_mm3": 8117.1,
    "tornillos": [
     [
      16,
@@ -3957,7 +3956,7 @@
      "desde_m": [
       -0.012,
       0.0329,
-      0.018500000000000003
+      0.021700000000000004
      ],
      "hasta_m": [
       -0.005000000000000001,
@@ -3973,7 +3972,7 @@
      "desde_m": [
       0.005000000000000001,
       0.0329,
-      0.018500000000000003
+      0.021700000000000004
      ],
      "hasta_m": [
       0.012,
@@ -4282,7 +4281,7 @@
      "hasta_m": [
       0.048400000000000006,
       0.023,
-      0.035500000000000004
+      0.0323
      ],
      "radio_m": 0.0,
      "radio_final_m": 0.0,
@@ -4298,7 +4297,7 @@
      "hasta_m": [
       0.048400000000000006,
       0.04,
-      0.035500000000000004
+      0.0323
      ],
      "radio_m": 0.0,
      "radio_final_m": 0.0,
@@ -5254,7 +5253,7 @@
    "cuerpo": "thigh",
    "material": "PETG",
    "por_lado": true,
-   "volumen_mm3": 4994.2,
+   "volumen_mm3": 5074.2,
    "tornillos": [
     [
      8,
@@ -5884,7 +5883,7 @@
      "hasta_m": [
       0.012,
       0.0424,
-      0.1065
+      0.1033
      ],
      "radio_m": 0.0,
      "radio_final_m": 0.0,
@@ -5900,7 +5899,7 @@
      "hasta_m": [
       -0.005000000000000001,
       0.0424,
-      0.1065
+      0.1033
      ],
      "radio_m": 0.0,
      "radio_final_m": 0.0,
@@ -6057,7 +6056,7 @@
    "cuerpo": "hip_roll",
    "material": "PETG",
    "por_lado": true,
-   "volumen_mm3": 8218.8,
+   "volumen_mm3": 8437.1,
    "tornillos": [
     [
      16,
@@ -6470,7 +6469,7 @@
      "desde_m": [
       -0.0534,
       0.033,
-      0.1325
+      0.1357
      ],
      "hasta_m": [
       -0.0439,
@@ -6486,7 +6485,7 @@
      "desde_m": [
       -0.0534,
       0.016,
-      0.1325
+      0.1357
      ],
      "hasta_m": [
       -0.0439,
@@ -6651,7 +6650,7 @@
      "hasta_m": [
       0.012,
       0.0424,
-      0.14950000000000002
+      0.1463
      ],
      "radio_m": 0.0,
      "radio_final_m": 0.0,
@@ -6667,7 +6666,7 @@
      "hasta_m": [
       -0.005000000000000001,
       0.0424,
-      0.14950000000000002
+      0.1463
      ],
      "radio_m": 0.0,
      "radio_final_m": 0.0,
@@ -8944,7 +8943,7 @@
    "cuerpo": "shoulder",
    "material": "PETG",
    "por_lado": true,
-   "volumen_mm3": 4333.0,
+   "volumen_mm3": 4450.1,
    "tornillos": [
     [
      4,
@@ -9494,7 +9493,7 @@
      "hasta_m": [
       -0.0049,
       0.0495,
-      0.257
+      0.25379999999999997
      ],
      "radio_m": 0.0,
      "radio_final_m": 0.0,
@@ -9510,7 +9509,7 @@
      "hasta_m": [
       -0.0049,
       0.0665,
-      0.257
+      0.25379999999999997
      ],
      "radio_m": 0.0,
      "radio_final_m": 0.0,

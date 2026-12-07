@@ -12,7 +12,7 @@ soporte es una U de 16 mm de ancho y 2,5 mm de pared sobre las dos bocinas, y ca
 
 | Criterio | Viene de | Resultado | Fuente |
 |---|---|---|---|
-| Masa de 0,9 kg o menos; objetivo 0,8 | Requisitos | **814 g (E)**: cumple el límite, 14 g por encima del objetivo | `results/mass_budget.json` |
+| Masa de 0,9 kg o menos; objetivo 0,8 | Requisitos | **815 g (E)**: cumple el límite, 15 g por encima del objetivo | `results/mass_budget.json` |
 | M1: ninguna articulación de pierna pasa del 66 % de la curva a 7,4 V ni del 90 % a 6 V, en las cuatro órdenes | Requisitos | **Cumple**: lo peor es el tobillo pitch hacia delante, con un 64 % y un 79 % | `results/walking_loads.json` |
 | R1: 20 minutos caminando | Requisitos | **21 min (E)** con una LiPo 2S de 1000 mAh: justo | `results/mass_budget.json` |
 | R2: 1 500 € o menos en total | Requisitos | Gastados unos 200 (dato del dueño, 6 de diciembre; se toman como euros): quedan unos 1 300 € | — |
@@ -21,8 +21,9 @@ soporte es una U de 16 mm de ancho y 2,5 mm de pared sobre las dos bocinas, y ca
 **Criterio retirado el 6 de diciembre:** «en la sentadilla más profunda, la mano llega a 10 mm del suelo». Con brazos de 17 cm cumplía,
 pero el dueño no quiere manos que lleguen al suelo: serían brazos desproporcionados. **Riesgo para M2:** en el estudio del 6 de
 diciembre, una búsqueda corta sin realimentación no encontró cómo levantarse con brazos de 11 o 14 cm. El Microduck se levanta sin
-brazos, y una política puede hacerlo distinto, pero no está comprobado: se comprueba en la etapa 3.2, antes de imprimir. Si no se
-levanta, alargar el brazo solo cuesta reimprimirlo.
+brazos, y una política puede hacerlo distinto. **Comprobado en el modelo del CAD** (etapa 3.2): con 13 cm se levanta boca abajo y se
+gira desde boca arriba, a 7,4 V y a 6 V, pero con poco margen sin realimentación: girarse y levantarse seguidos sale en 2 de 4 caídas
+([robot-model.md](robot-model.md#levantarse-m2)).
 
 ## Cómo va cada servo
 
@@ -67,6 +68,9 @@ Comprobados sin choques, cada articulación desde cero hasta su tope con las dem
 | Hombro roll | −0,1 a 1,6 | Hacia dentro, el tronco |
 | Cuello | −1,4 a 1,4 | — |
 
+Los rangos valen para los dos lados: en el derecho, roll y yaw giran con el eje al revés, de modo que el mismo ángulo es el mismo
+movimiento en espejo (positivo en roll abre el brazo o la pierna hacia fuera; negativo en yaw gira la punta del pie hacia dentro).
+
 Posturas compuestas sin choques: sentadilla para levantarse (cadera −1,5, rodilla 2,4, tobillo −0,9), sentadilla con el tobillo a 1,0,
 de rodillas con el muslo vertical, pelvis sobre un pie (las dos caderas roll a 0,1), girar (las dos caderas yaw a ±0,15), pierna
 abierta 0,3 con el brazo abierto 0,3, pierna adelante 1,8, señalar adelante y brazo arriba.
@@ -79,14 +83,14 @@ rad juntan los pies, y las dos caderas yaw hacia dentro a 0,25 los cruzan. Al ca
 | Grupo | Masa | Fuente |
 |---|---|---|
 | 17 servos HD-1910 con cable | 408 g | V |
-| Estructura impresa | 236 g | CAD todo menos la cabeza (221 g); E la cabeza |
+| Estructura impresa | 238 g | CAD todo menos la cabeza (223 g); E la cabeza |
 | Electrónica, cables y tornillos | 109 g | E, salvo la Orange Pi |
 | Batería LiPo 2S de 1000 mAh | 60 g | E |
-| **Total** | **814 g** | E |
+| **Total** | **815 g** | E |
 
 La estructura impresa, por pieza y lado. Del CAD ([printed-parts.md](printed-parts.md)): eslabón de cadera 6,4 g, bloque de cadera
-10,4, muslo 6,3, espinilla 8,1, bloque de tobillo 10,0, pie con suela 14,4 y eslabón de hombro 5,5; carcasa del tronco 70,1 (tubo y dos tapas).
-Brazo, 14,6 g por lado. Estimada: carcasa de la cabeza 15 g (E). **Para bajar a 0,8 kg** hay que quitar 14 g; lo más pesado que no es servo es la carcasa del tronco,
+10,7, muslo 6,4, espinilla 8,1, bloque de tobillo 10,3, pie con suela 14,4 y eslabón de hombro 5,7; carcasa del tronco 70,1 (tubo y dos tapas).
+Brazo, 14,6 g por lado. Estimada: carcasa de la cabeza 15 g (E). **Para bajar a 0,8 kg** hay que quitar 15 g; lo más pesado que no es servo es la carcasa del tronco,
 los cables y tornillos (60 g) y la batería. Las piezas de la pierna son macizas y sin aligerar.
 
 ## Electrónica
@@ -157,7 +161,8 @@ de muslo y 55 de espinilla, la marcha tiene que ir más agachada y con pasos má
   piezas de la pierna, el tronco y el brazo ya están comprobadas con su forma ([printed-parts.md](printed-parts.md)); la cabeza, no.
 - La marcha es generada, sin doble apoyo, y se excluye el instante del cambio de pie. La política aprendida será distinta; por eso el
   margen del 66 % / 90 %.
-- Que se levante con brazos de 13 cm (M2): se comprueba en la etapa 3.2.
+- Que se levante con brazos de 13 cm (M2) con una política, y en el robot: la simulación solo lo da con secuencias fijas, cada una para
+  una condición.
 - El precio de lo que falta por comprar (R2): 4 servos, Orange Pi, cámara, batería, IMU, audio, regulador y adaptador del bus.
 - La Orange Pi y la cámara, sin probar en la placa ([materials.md](materials.md)).
 

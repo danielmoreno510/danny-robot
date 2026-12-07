@@ -27,8 +27,9 @@ Reglas para diseñar, simular y entrenar este robot. Cada una se apoya en una me
 - **Masa:** cada gramo cuenta (objetivo 0,8 kg). Se suman las piezas del CAD, los servos (24 g cada uno con cable), la electrónica, los
   tornillos y los cables.
 - **Cargas sostenidas bajas:** con 0,5 N·m sostenidos, el servo llega a 70 °C en dos o tres minutos.
-- **Brazos proporcionados:** 13 cm, con la mano entre cadera y rodilla; el dueño no quiere manos que lleguen al suelo. Levantarse con
-  ellos está sin comprobar (etapa 3.2); alargarlos solo cuesta reimprimir. La cabeza va en el modelo desde el principio, porque cambia
+- **Brazos proporcionados:** 13 cm, con la mano entre cadera y rodilla; el dueño no quiere manos que lleguen al suelo. Con ellos se
+  levanta en el modelo del CAD, con poco margen sin realimentación ([robot-model.md](robot-model.md#levantarse-m2)); alargarlos solo
+  cuesta reimprimir. La cabeza va en el modelo desde el principio, porque cambia
   el apoyo al voltearse.
 
 ## Simulación

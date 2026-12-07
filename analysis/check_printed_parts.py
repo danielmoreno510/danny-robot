@@ -36,6 +36,7 @@ import printed_parts as parts
 import robot_design as design
 
 CLEARANCE = 0.5  # mm
+ROUNDING = 1e-6  # mm: un hueco cortado a la holgura justa mide 0,4999999…
 STEP = 0.05  # rad
 GRID_STEP = 0.1  # rad, en las rejillas de dos articulaciones
 BENT_KNEE_BACK = 1.0  # rad de rodilla que hacen falta con la pierna atrás (caminar hacia atrás, preparar la patada)
@@ -122,7 +123,7 @@ def cable_exits_clear(drawn, others):
         neighbours += contents if body == "torso" else []
         for piece, solid in neighbours:
             gap = shape.min_gap(solid, CLEARANCE + 2)
-            results[f"{name} / {piece}"] = {"mm": round(float(gap), 2), "cumple": bool(gap >= CLEARANCE)}
+            results[f"{name} / {piece}"] = {"mm": round(float(gap), 2), "cumple": bool(gap >= CLEARANCE - ROUNDING)}
     return results
 
 
@@ -142,7 +143,7 @@ def torso_inside(torso_parts):
             results[f"{piece_name} / {name}"] = {"mm3_dentro": round(overlap, 3), "cumple": bool(overlap <= OVERLAP)}
         for name, center, half in design.TORSO_CONTENTS:
             gap = piece.min_gap(box_solid(center, half), CLEARANCE + 2)
-            results[f"{piece_name} / {name}"] = {"mm": round(float(gap), 2), "cumple": bool(gap >= CLEARANCE)}
+            results[f"{piece_name} / {name}"] = {"mm": round(float(gap), 2), "cumple": bool(gap >= CLEARANCE - ROUNDING)}
     name, center, half = next(item for item in design.TORSO_CONTENTS if item[0].startswith("batería"))
     path = box_solid(np.asarray(center) - (BATTERY_OUT / 2, 0, 0), np.asarray(half) + (BATTERY_OUT / 2, 0, 0))
     blocking = [piece for piece_name, piece in torso_parts if "trasera" not in piece_name] + [case for _, case in cases]
