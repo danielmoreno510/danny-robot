@@ -1,0 +1,372 @@
+{
+ "criterio": {
+  "voladizo_grados": 45,
+  "apoyo_minimo_mm2": 150.0,
+  "empate_mm2": 1.0
+ },
+ "piezas": {
+  "pie": {
+   "cara_sobre_la_cama": "−z (abajo, en la postura del robot)",
+   "soporte_mm2": 66,
+   "apoyo_mm2": 2448,
+   "alto_mm": 26.0,
+   "por_lado": true,
+   "opciones": {
+    "−z": {
+     "soporte_mm2": 66,
+     "apoyo_mm2": 2448
+    },
+    "+z": {
+     "soporte_mm2": 2491,
+     "apoyo_mm2": 0
+    },
+    "−x": {
+     "soporte_mm2": 564,
+     "apoyo_mm2": 108
+    },
+    "+x": {
+     "soporte_mm2": 297,
+     "apoyo_mm2": 375
+    },
+    "−y": {
+     "soporte_mm2": 170,
+     "apoyo_mm2": 204
+    },
+    "+y": {
+     "soporte_mm2": 170,
+     "apoyo_mm2": 204
+    }
+   }
+  },
+  "bloque de tobillo": {
+   "cara_sobre_la_cama": "+z (arriba, en la postura del robot)",
+   "soporte_mm2": 463,
+   "apoyo_mm2": 560,
+   "alto_mm": 36.5,
+   "por_lado": true,
+   "opciones": {
+    "−z": {
+     "soporte_mm2": 1009,
+     "apoyo_mm2": 14
+    },
+    "+z": {
+     "soporte_mm2": 463,
+     "apoyo_mm2": 560
+    },
+    "−x": {
+     "soporte_mm2": 1223,
+     "apoyo_mm2": 156
+    },
+    "+x": {
+     "soporte_mm2": 1008,
+     "apoyo_mm2": 370
+    },
+    "−y": {
+     "soporte_mm2": 677,
+     "apoyo_mm2": 469
+    },
+    "+y": {
+     "soporte_mm2": 747,
+     "apoyo_mm2": 399
+    }
+   }
+  },
+  "espinilla": {
+   "cara_sobre_la_cama": "−x (detrás, en la postura del robot)",
+   "soporte_mm2": 398,
+   "apoyo_mm2": 449,
+   "alto_mm": 18.5,
+   "por_lado": true,
+   "opciones": {
+    "−z": {
+     "soporte_mm2": 274,
+     "apoyo_mm2": 0
+    },
+    "+z": {
+     "soporte_mm2": 274,
+     "apoyo_mm2": 0
+    },
+    "−x": {
+     "soporte_mm2": 398,
+     "apoyo_mm2": 449
+    },
+    "+x": {
+     "soporte_mm2": 572,
+     "apoyo_mm2": 275
+    },
+    "−y": {
+     "soporte_mm2": 994,
+     "apoyo_mm2": 967
+    },
+    "+y": {
+     "soporte_mm2": 994,
+     "apoyo_mm2": 967
+    }
+   }
+  },
+  "muslo": {
+   "cara_sobre_la_cama": "−x (detrás, en la postura del robot)",
+   "soporte_mm2": 363,
+   "apoyo_mm2": 155,
+   "alto_mm": 20.0,
+   "por_lado": true,
+   "opciones": {
+    "−z": {
+     "soporte_mm2": 627,
+     "apoyo_mm2": 14
+    },
+    "+z": {
+     "soporte_mm2": 642,
+     "apoyo_mm2": 0
+    },
+    "−x": {
+     "soporte_mm2": 363,
+     "apoyo_mm2": 155
+    },
+    "+x": {
+     "soporte_mm2": 363,
+     "apoyo_mm2": 155
+    },
+    "−y": {
+     "soporte_mm2": 1037,
+     "apoyo_mm2": 312
+    },
+    "+y": {
+     "soporte_mm2": 1037,
+     "apoyo_mm2": 312
+    }
+   }
+  },
+  "bloque de cadera": {
+   "cara_sobre_la_cama": "−y (derecha, en la postura del robot)",
+   "soporte_mm2": 579,
+   "apoyo_mm2": 477,
+   "alto_mm": 28.0,
+   "por_lado": true,
+   "opciones": {
+    "−z": {
+     "soporte_mm2": 1113,
+     "apoyo_mm2": 14
+    },
+    "+z": {
+     "soporte_mm2": 704,
+     "apoyo_mm2": 448
+    },
+    "−x": {
+     "soporte_mm2": 763,
+     "apoyo_mm2": 346
+    },
+    "+x": {
+     "soporte_mm2": 953,
+     "apoyo_mm2": 155
+    },
+    "−y": {
+     "soporte_mm2": 579,
+     "apoyo_mm2": 477
+    },
+    "+y": {
+     "soporte_mm2": 615,
+     "apoyo_mm2": 415
+    }
+   }
+  },
+  "eslabón de cadera": {
+   "cara_sobre_la_cama": "−x (detrás, en la postura del robot)",
+   "soporte_mm2": 388,
+   "apoyo_mm2": 312,
+   "alto_mm": 66.0,
+   "por_lado": true,
+   "opciones": {
+    "−z": {
+     "soporte_mm2": 1105,
+     "apoyo_mm2": 0
+    },
+    "+z": {
+     "soporte_mm2": 1002,
+     "apoyo_mm2": 157
+    },
+    "−x": {
+     "soporte_mm2": 388,
+     "apoyo_mm2": 312
+    },
+    "+x": {
+     "soporte_mm2": 650,
+     "apoyo_mm2": 50
+    },
+    "−y": {
+     "soporte_mm2": 356,
+     "apoyo_mm2": 50
+    },
+    "+y": {
+     "soporte_mm2": 356,
+     "apoyo_mm2": 50
+    }
+   }
+  },
+  "tubo del tronco": {
+   "cara_sobre_la_cama": "+x (delante, en la postura del robot)",
+   "soporte_mm2": 673,
+   "apoyo_mm2": 756,
+   "alto_mm": 66.0,
+   "por_lado": false,
+   "opciones": {
+    "−z": {
+     "soporte_mm2": 5919,
+     "apoyo_mm2": 3596
+    },
+    "+z": {
+     "soporte_mm2": 9049,
+     "apoyo_mm2": 403
+    },
+    "−x": {
+     "soporte_mm2": 712,
+     "apoyo_mm2": 687
+    },
+    "+x": {
+     "soporte_mm2": 673,
+     "apoyo_mm2": 756
+    },
+    "−y": {
+     "soporte_mm2": 11172,
+     "apoyo_mm2": 402
+    },
+    "+y": {
+     "soporte_mm2": 11172,
+     "apoyo_mm2": 402
+    }
+   }
+  },
+  "tapa delantera del tronco": {
+   "cara_sobre_la_cama": "−x (detrás, en la postura del robot)",
+   "soporte_mm2": 0,
+   "apoyo_mm2": 3458,
+   "alto_mm": 2.0,
+   "por_lado": false,
+   "opciones": {
+    "−z": {
+     "soporte_mm2": 165,
+     "apoyo_mm2": 160
+    },
+    "+z": {
+     "soporte_mm2": 165,
+     "apoyo_mm2": 160
+    },
+    "−x": {
+     "soporte_mm2": 0,
+     "apoyo_mm2": 3458
+    },
+    "+x": {
+     "soporte_mm2": 0,
+     "apoyo_mm2": 3428
+    },
+    "−y": {
+     "soporte_mm2": 149,
+     "apoyo_mm2": 180
+    },
+    "+y": {
+     "soporte_mm2": 149,
+     "apoyo_mm2": 180
+    }
+   }
+  },
+  "tapa trasera del tronco": {
+   "cara_sobre_la_cama": "−x (detrás, en la postura del robot)",
+   "soporte_mm2": 0,
+   "apoyo_mm2": 2955,
+   "alto_mm": 13.0,
+   "por_lado": false,
+   "opciones": {
+    "−z": {
+     "soporte_mm2": 171,
+     "apoyo_mm2": 160
+    },
+    "+z": {
+     "soporte_mm2": 171,
+     "apoyo_mm2": 160
+    },
+    "−x": {
+     "soporte_mm2": 0,
+     "apoyo_mm2": 2955
+    },
+    "+x": {
+     "soporte_mm2": 2937,
+     "apoyo_mm2": 48
+    },
+    "−y": {
+     "soporte_mm2": 411,
+     "apoyo_mm2": 180
+    },
+    "+y": {
+     "soporte_mm2": 411,
+     "apoyo_mm2": 180
+    }
+   }
+  },
+  "eslabón de hombro": {
+   "cara_sobre_la_cama": "+z (arriba, en la postura del robot)",
+   "soporte_mm2": 149,
+   "apoyo_mm2": 175,
+   "alto_mm": 34.0,
+   "por_lado": true,
+   "opciones": {
+    "−z": {
+     "soporte_mm2": 210,
+     "apoyo_mm2": 89
+    },
+    "+z": {
+     "soporte_mm2": 149,
+     "apoyo_mm2": 175
+    },
+    "−x": {
+     "soporte_mm2": 533,
+     "apoyo_mm2": 424
+    },
+    "+x": {
+     "soporte_mm2": 462,
+     "apoyo_mm2": 497
+    },
+    "−y": {
+     "soporte_mm2": 1006,
+     "apoyo_mm2": 157
+    },
+    "+y": {
+     "soporte_mm2": 980,
+     "apoyo_mm2": 155
+    }
+   }
+  },
+  "brazo": {
+   "cara_sobre_la_cama": "+y (izquierda, en la postura del robot)",
+   "soporte_mm2": 916,
+   "apoyo_mm2": 1418,
+   "alto_mm": 16.0,
+   "por_lado": true,
+   "opciones": {
+    "−z": {
+     "soporte_mm2": 530,
+     "apoyo_mm2": 144
+    },
+    "+z": {
+     "soporte_mm2": 651,
+     "apoyo_mm2": 0
+    },
+    "−x": {
+     "soporte_mm2": 2380,
+     "apoyo_mm2": 312
+    },
+    "+x": {
+     "soporte_mm2": 2380,
+     "apoyo_mm2": 312
+    },
+    "−y": {
+     "soporte_mm2": 2173,
+     "apoyo_mm2": 162
+    },
+    "+y": {
+     "soporte_mm2": 916,
+     "apoyo_mm2": 1418
+    }
+   }
+  }
+ }
+}

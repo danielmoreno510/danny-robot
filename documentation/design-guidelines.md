@@ -57,6 +57,10 @@ Reglas para diseñar, simular y entrenar este robot. Cada una se apoya en una me
 
 - Cada servo nuevo cambia de ID con el servo solo en el bus, antes de atornillarlo.
 - Cables y conectores se comprueban con números antes de imprimir: hay cables de 8 y 15 cm con conector AMP 2.0 a 2 mm en los dos extremos.
+  Cada recorrido está en `analysis/cable_routes.py` y lo comprueba `check_cable_routes.py`: 10 mm de sobra en la peor postura y 0,5 mm
+  de holgura con lo que se mueve. Un cable cruza una articulación sobre su eje, por fuera de la U de la bocina libre, donde solo se
+  tuerce; si la articulación gira tanto que no cabe (hombro pitch), se enrolla alrededor del eje en un hueco hecho para eso. Por donde
+  atraviesa una pieza de su mismo cuerpo, la pieza lleva un paso.
 - La salida del cable de cada servo es un sólido más en la comprobación: la clavija entra paralela al eje junto a la bocina libre, y el
   cable se dobla enseguida hacia el borde para caber bajo el brazo, que pasa a 3 mm de la caja. Si un borde da contra una pared, los dos
   cables salen por el otro, cruzando la cara más allá de la bocina.

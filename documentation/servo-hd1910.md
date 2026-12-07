@@ -65,7 +65,8 @@ Medidas el 10 de noviembre de 2026 con un calibrador de 0,1 mm y una báscula de
 - **Tornillo central de la bocina:** su cabeza mide Ø5 (robot anterior) y sobresale 0,6 o 1,1 mm según el lado (tabla).
 - **Sin identificar:** 14,3 y 15,7 mm, de fotos del 6 y 7 de diciembre. 14,3 no puede ser del extremo corto a la muesca: la bocina
   llega a 17,5 mm y taparía la clavija.
-- **Sin medir:** fondo de los agujeros de bocina y de fijación (decide el largo de los tornillos, se mira al montar) y medidas de la
+- **Sin medir:** fondo de los agujeros de bocina y de fijación (los largos salen del robot anterior: entraron M2 × 6 por 2,8 mm
+  de placa a la bocina y M2 × 5 a la caja), el eje sin bocina (no hace falta: las bocinas no se quitan) y las medidas de la
   clavija.
 
 ## Banco
@@ -107,4 +108,5 @@ revisan al montar el robot. Fuente: `results/bench_servo_*_id.json` y `results/b
 | 12 | — |
 | 1 (de fábrica) | — |
 
-El decimotercero sale de la cuenta (3 + 10 comprados − 12 con ID), sin comprobar en el bus.
+El decimotercero sale de la cuenta (3 + 10 comprados − 12 con ID), sin comprobar en el bus. En el robot, los 12 con ID van en las
+piernas, y brazos y cuello llevan del 13 al 17 (`SERVO_IDS` en `analysis/robot_design.py`, tabla en [assembly.md](assembly.md)).

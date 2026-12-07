@@ -17,9 +17,13 @@ Criterios (fijados antes de buscar), al final de la espera:
 - Levantarse: el tronco inclinado menos de 0,2 rad, su centro de masa al 95 % o más de la altura de pie, y solo las plantas tocando
   el suelo.
 - Girarse: boca abajo, con el pecho a menos de 0,3 rad de mirar al suelo.
-- Girarse y levantarse, seguidos (con las dos secuencias guardadas): el de levantarse, empezando donde deja el giro.
+- Girarse y levantarse, seguidos (con las dos secuencias guardadas): el de levantarse, empezando donde deja el giro. Al buscar
+  levantarse con un giro ya guardado, una semilla solo vale si cumple también así; por eso conviene buscar `roll` antes que `prone`.
 Cumple si cumple desde las cuatro caídas en la condición en la que se buscó (7,4 V, o la de `--volts`; masa ×1 y rozamiento 0,8). Con
-6 V, ±10 % de masa y rozamiento de 0,5 o 1,2 (una sola cosa cambiada) solo se informa: eso se le pide a la política.
+6 V, 8,4 V, ±10 % de masa y rozamiento de 0,5 o 1,2 (una sola cosa cambiada) solo se informa: eso se le pide a la política.
+En la cadena se mide también la corriente de cada rama del bus (cada pierna, cada brazo y el cuello), que pasa por el conector AMP 2.0
+de su primer cable: pico y la mayor media cuadrática en 1 s. Criterio, fijado el 7 de diciembre antes de medir: 2 A o menos en 1 s por
+rama (E: lo que aguanta un contacto de conector de 2 mm de paso, como el JST PH; el del servo no tiene hoja de datos).
 
 Escribe `results/get_up_<tarea>.json`, y con `--volts` otra tensión, en otro archivo. Con `--evaluate` no busca: vuelve a evaluar lo
 guardado. Con `--show` reproduce la secuencia guardada en el visor (en macOS, con mjpython).
@@ -35,7 +39,7 @@ import mujoco
 import numpy as np
 
 import hd1910
-from robot_simulation import SIDES, VOLTS, Robot
+from robot_simulation import BRANCHES, SIDES, VOLTS, Robot
 
 RESULTS = hd1910.ROOT / "results"
 DURATION_S = (0.2, 1.0)  # lo que se tarda en llegar a cada postura
@@ -52,7 +56,7 @@ STARTS = ((0.0, 0.0), (0.1, 0.3), (-0.1, -0.3), (0.05, 1.5))  # caídas: (rad m�
 TARGET_ERROR = 0.02  # rad, desviación del error fijo en los ángulos objetivo de las caídas 2 a 4
 RANDOM_DRAWS = 20  # intentos con error al azar para medir el margen
 GOAL_SCORE = {"stand": 4.2, "prone": 3.2}  # puntuación media que solo se alcanza cumpliendo desde todas las caídas
-CONDITIONS = {"nominal": {}, "6 V": {"volts": 6.0}, "masa +10 %": {"mass_scale": 1.1}, "masa −10 %": {"mass_scale": 0.9},
+CONDITIONS = {"nominal": {}, "6 V": {"volts": 6.0}, "8,4 V": {"volts": 8.4}, "masa +10 %": {"mass_scale": 1.1}, "masa −10 %": {"mass_scale": 0.9},
               "rozamiento 0,5": {"friction": 0.5}, "rozamiento 1,2": {"friction": 1.2}}
 SYMMETRIC = ("hip_pitch", "knee", "ankle_pitch", "shoulder_pitch", "shoulder_roll")
 ROLLING = tuple(f"{side}_{joint}" for side in SIDES for joint in ("hip_roll", "hip_pitch", "knee", "shoulder_pitch", "shoulder_roll"))
@@ -174,7 +178,7 @@ class Simulation:
         score_hold, best_aim, best_balance = 0.0, -1.0, 0.0
         standing = self.task.goal == "stand"
         for step, target in enumerate(targets):
-            self.servos.step(self.data, target)
+            self.robot.step(target)
             if frames is not None:
                 frames.append(self.data.qpos.copy())
             aim = self.aim()
@@ -281,19 +285,38 @@ def random_errors(task, volts, plan, draws=RANDOM_DRAWS):
     return draws, risen
 
 
+def roll_and_rise(volts, change, rise_plan):
+    """Girarse desde cada caída boca arriba con la secuencia guardada a `volts`, y levantarse con `rise_plan` desde donde queda: si
+    se levanta en cada caída, y la corriente por rama."""
+    roll, rise = Simulation("roll", **change), Simulation("prone", **change)
+    roll.robot.log_currents()
+    rise.robot.currents = roll.robot.currents  # una sola serie: girarse y, a continuación, levantarse
+    results = []
+    for start, roll_error, rise_error in zip(roll.starts, roll.errors, rise.errors):  # con el mismo error que cada caída
+        rolled = roll.run(saved_plan("roll", volts) + roll_error, start)[1]
+        results.append(rolled["cumple"] and rise.run(rise_plan + rise_error, roll.snapshot())[1]["cumple"])
+    return results, roll.robot.current_summary()
+
+
+def rises_after_roll(volts, plan):
+    """Para la búsqueda de levantarse: si, con un giro ya guardado, la secuencia también levanta al robot en las cuatro caídas desde
+    donde lo deja el giro. Sin giro guardado, no se mira."""
+    if not result_path("roll", volts).exists():
+        return True
+    return all(roll_and_rise(volts, {"volts": volts}, Simulation("prone", volts).clip(plan))[0])
+
+
 def check_chain(volts):
     """Girarse desde cada caída boca arriba y levantarse desde donde queda, con las secuencias buscadas a `volts`, en cada
     condición. Lo guarda en `get_up_chain.json` (o con la tensión en el nombre)."""
     report = {"tarea": "girarse de boca arriba y levantarse", "tension_de_busqueda_V": volts, "condiciones": {}}
     for label, change in CONDITIONS.items():
-        change = {"volts": volts} | change
-        roll, rise = Simulation("roll", **change), Simulation("prone", **change)
-        results = []
-        for start, roll_error, rise_error in zip(roll.starts, roll.errors, rise.errors):  # con el mismo error que cada caída
-            rolled = roll.run(saved_plan("roll", volts) + roll_error, start)[1]
-            results.append(rolled["cumple"] and rise.run(saved_plan("prone", volts) + rise_error, roll.snapshot())[1]["cumple"])
-        report["condiciones"][label] = {"cumple": all(results), "caidas_que_se_levantan": sum(results), "caidas": len(results)}
-        print(f"Girarse y levantarse, {label}: {sum(results)} de {len(results)} caídas")
+        results, currents = roll_and_rise(volts, {"volts": volts} | change, saved_plan("prone", volts))
+        report["condiciones"][label] = {"cumple": all(results), "caidas_que_se_levantan": sum(results), "caidas": len(results),
+                                        "corriente_por_rama": currents}
+        worst = max(BRANCHES, key=lambda branch: currents[branch]["rms_1s_A"])
+        print(f"Girarse y levantarse, {label}: {sum(results)} de {len(results)} caídas; corriente, {worst}: pico "
+              f"{currents[worst]['pico_A']} A, {currents[worst]['rms_1s_A']} A en 1 s; total {currents['total']['pico_A']} A")
     report["cumple"] = report["condiciones"]["nominal"]["cumple"]
     path = result_path("chain", volts)
     path.write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -353,10 +376,12 @@ def main():
         else:
             with multiprocessing.Pool(initializer=start_worker, initargs=(task, arguments.volts)) as pool:
                 tries = []
-                for seed in range(arguments.seeds):  # hasta la primera semilla que lo consigue
+                for seed in range(arguments.seeds):  # hasta la primera semilla que lo consigue, también tras el giro
                     tries.append(search(task, seed, arguments.generations, arguments.population, pool))
-                    if tries[-1][1] > GOAL_SCORE[TASKS[task].goal]:
+                    if tries[-1][1] > GOAL_SCORE[TASKS[task].goal] and (task != "prone" or rises_after_roll(arguments.volts, tries[-1][0])):
                         break
+                    if task == "prone":  # la que no se levanta tras el giro, al final de la lista
+                        tries[-1] = (tries[-1][0], min(tries[-1][1], GOAL_SCORE["stand"]))
             plan, score = max(tries, key=lambda item: item[1])
             plan = Simulation(task, arguments.volts).clip(plan)
             scores = {"mejor": round(score, 3), "por_semilla": [round(item[1], 3) for item in tries]}

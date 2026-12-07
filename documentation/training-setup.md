@@ -4,7 +4,7 @@ Para el amigo del dueño, que entrena el robot con aprendizaje por refuerzo en s
 Claude.
 
 **Estado:** ya hay un modelo de MuJoCo sacado del CAD, `model/danny.xml` ([robot-model.md](robot-model.md)), con la cabeza aún como
-una caja. Mientras se comprueba en la etapa 3 del [ROADMAP](../ROADMAP.md), se deja lista la computadora; después, esta guía se amplía con las tareas, en el orden de los [requisitos](requirements.md): caminar (M1),
+una caja. Mientras se comprueba en la fase 5 del [ROADMAP](../ROADMAP.md), se deja lista la computadora; después, esta guía se amplía con las tareas, en el orden de los [requisitos](requirements.md): caminar (M1),
 levantarse (M2) y lo demás (M3 a M5). El entrenamiento va en paralelo con el montaje.
 
 ## Preparar

@@ -19,7 +19,8 @@ Criterios (fijados antes de ejecutar), a 7,4 V y a 6 V:
   tronco no pasa de 0,05 rad, solo tocan el suelo las plantas, nada se toca entre sí, y en la espera el uso queda en los límites.
 - Mirar (M5): el cuello salta a 1,4 rad, a −1,4 y a 0, con 1 s en cada una. Cumple si, en todo el movimiento, el tronco gira menos
   de 0,02 rad, los pies se mueven menos de 2 mm y el tronco no se inclina más de 0,05 rad.
-En todas, el uso más alto en cualquier fase también se informa.
+En todas, el uso más alto en cualquier fase también se informa, y la corriente de cada rama del bus (criterio en `search_get_up.py`:
+2 A o menos en 1 s por rama, E).
 
 Escribe `results/motions.json`.
 
@@ -32,7 +33,7 @@ import mujoco
 import numpy as np
 
 import hd1910
-from robot_simulation import SIDES, Robot
+from robot_simulation import BRANCHES, SIDES, Robot
 
 OUTPUT = hd1910.ROOT / "results" / "motions.json"
 LIMITS = {7.4: 0.66, 6.0: 0.90}
@@ -128,6 +129,7 @@ class Trial:
         for _ in range(round(SETTLE_S / self.robot.model.opt.timestep)):
             self.robot.step(np.zeros(self.robot.model.nu))
         self.target = np.zeros(self.robot.model.nu)
+        self.robot.log_currents()
         self.worst_tilt, self.worst_usage, self.others, self.touched, self.self_contacts = 0.0, (0.0, None), set(), set(), set()
         self.worst_moving_usage, self.worst_turn, self.worst_slip = (0.0, None), 0.0, 0.0
         self.foot_start = self.robot.data.geom_xpos[sorted(self.robot.plants)].copy()
@@ -174,6 +176,7 @@ class Trial:
             "uso_max_en_todo": round(self.worst_moving_usage[0], 3), "servo_en_todo": self.worst_moving_usage[1],
             "pies_se_mueven_mm_max": round(self.worst_slip * 1e3, 3),
             "tronco_gira_rad_max": round(self.worst_turn, 5),
+            "corriente_por_rama": self.robot.current_summary(),
         }
 
 
@@ -275,6 +278,21 @@ def check_looking(volts):
     return result
 
 
+def worst_currents(report):
+    """De todas las pruebas de un informe, la mayor corriente de cada rama: pico y en 1 s."""
+    found = {branch: {"pico_A": 0.0, "rms_1s_A": 0.0} for branch in BRANCHES + ("total",)}
+    def walk(item):
+        if isinstance(item, dict):
+            for key, value in item.items():
+                if key == "corriente_por_rama":
+                    for branch, figures in value.items():
+                        found[branch] = {name: max(found[branch][name], figures[name]) for name in figures}
+                else:
+                    walk(value)
+    walk(report)
+    return found
+
+
 def main():
     kinematics = Kinematics()
     standing = kinematics.com_in_foot({}, "left")
@@ -289,6 +307,10 @@ def main():
         looking = check_looking(volts)
         report["tensiones"][f"{volts} V"] = {"agacharse_y_sentarse": squats, "patada": kick, "empujon_sin_realimentacion": pushes,
                                              "senalar": pointing, "mirar": looking}
+        currents = worst_currents(report["tensiones"][f"{volts} V"])
+        report["tensiones"][f"{volts} V"]["corriente_max_por_rama"] = currents
+        print(f"{volts} V, corriente máxima por rama (pico y en 1 s): " + ", ".join(
+            f"{branch} {figures['pico_A']} y {figures['rms_1s_A']} A" for branch, figures in currents.items()))
         for label, result in squats.items():
             print(f"{volts} V, {label} (rodilla {result['rodilla_rad']}): {'cumple' if result['cumple'] else 'NO cumple'}, "
                   f"inclinación {result['inclinacion_max_rad']} rad, uso {result['uso_max_en_espera']:.0%} ({result['servo']}), "

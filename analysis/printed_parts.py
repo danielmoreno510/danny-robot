@@ -9,7 +9,8 @@ Dos formas de unirse a un servo:
 - **Brazo sobre una bocina** (`horn_arm`): placa de 2,5 mm a 3 mm de la caja, con un resalte (`horn_seat`) que baja 0,55 mm hasta
   apoyar en la bocina, que sobresale 2,55. Lo que gira con la bocina.
 - **Placa de sujeción** (`holder_plate`): placa de 2,5 mm pegada a la cara de la caja, del mismo contorno que la caja y con un hueco de
-  R8,6 para la bocina, atornillada a los cuatro agujeros de las esquinas. Queda entre la caja y el brazo, a 0,5 mm de él. Como no sale
+  R8,6 para la bocina, atornillada a los cuatro agujeros de las esquinas menos los que caen en la ranura por la que pasa la bocina
+  (`SLOTS`). Queda entre la caja y el brazo, a 0,5 mm de él. Como no sale
   del contorno de la caja, no choca con nada que no chocara ya con la caja.
 
 Datos del servo y su fuente: bocina de Ø16 con ocho agujeros de Ø1,6 cada 45° en un círculo de Ø12, y cuatro agujeros de fijación de
@@ -20,11 +21,12 @@ fondo de los agujeros y la cabeza de los tornillos. La orientación de los aguje
 alineada con ellos y el cero se corrige después con `set_servo_offset.py`.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import manifold3d
 import numpy as np
 
+import cable_routes
 import robot_design as design
 
 PETG_DENSITY = 1270.0  # kg/m³ (V, fabricante); las piezas de 2,5 mm salen macizas con 0,4 mm de boquilla
@@ -33,11 +35,16 @@ SOLE = 0.001  # suela de TPU bajo la planta, impresa en la misma pieza (impresor
 HORN_GAP = 0.0004  # hueco entre la caja y el disco de la bocina (robot anterior); el disco llega hasta design.HORN_TOP
 HORN_HOLE_RADIUS = 0.006  # círculo de Ø12 de los agujeros de bocina
 CASE_HOLES = (0.015, 0.008)  # agujeros de fijación: ±15 mm a lo largo y ±8 a lo ancho, desde el centro de la caja
-CLEARANCE = 0.0005  # holgura entre piezas que se mueven una respecto a otra (E, tolerancia de impresión)
+CLEARANCE = design.CLEARANCE
 HORN_CUTOUT = design.HORN_RADIUS + CLEARANCE + 0.0001  # +0,1 mm: los cilindros son polígonos de 48 lados
 SCREW_HOLE = 0.0011  # radio del paso para M2 (E)
 SCREW_HEAD = 0.0019  # radio de la cabeza plana M2 (E); avellanado a 90°
-SCREW_BITE = 0.003  # rosca útil en la bocina o en la caja (E, fondo sin medir)
+# Tornillos: M2 autorroscantes avellanados del kit del dueño (cabeza de Ø3,56; largos con la cabeza, en mm). Rosca dentro de la bocina
+# o de la caja que funcionó en el robot anterior (diciembre de 2026): M2 × 6 por 2,8 mm de placa, unos 2,3 mm, y quizá 3,1 con M2 × 8 por
+# 4 mm; M2 × 5 a la caja. El fondo de los agujeros no se ha medido: se elige el más largo del kit que no pasa de BITE_MAX.
+SCREW_KIT = (4, 5, 6, 8, 10, 12, 16, 20)
+KIT_HEAD_RADIUS = 0.00178
+BITE_MIN, BITE_MAX = 0.002, 0.0033
 CENTER_RELIEF = 0.003  # radio del hueco para la cabeza del tornillo central de la bocina (Ø5, medida)
 SEGMENTS = 48
 THROUGH = 0.0005  # lo que sobresalen los taladros para cortar limpio
@@ -116,11 +123,11 @@ def horn_arm(joint, side, toward, reach):
     return parts + horn_seat(shaft, axis, side, toward, across)
 
 
-def horn_seat(shaft, axis, side, toward, across):
+def horn_seat(shaft, axis, side, toward, across, lift=0.0):
     """Resalte de Ø16 que baja del brazo hasta apoyar en la bocina, entrando en el hueco de la placa de sujeción, con los cuatro
-    agujeros avellanados por fuera del brazo y el hueco de la cabeza del tornillo central."""
-    inner, outer = design.HORN_TOP, design.ARM_OUTER
-    parts = [cylinder(shaft + axis * side * inner, shaft + axis * side * (design.SERVO_HALF_THICKNESS + design.HORN), design.HORN_RADIUS)]
+    agujeros avellanados por fuera del brazo y el hueco de la cabeza del tornillo central. `lift`: el brazo está más lejos de la bocina."""
+    inner, outer = design.HORN_TOP, design.ARM_OUTER + lift
+    parts = [cylinder(shaft + axis * side * inner, shaft + axis * side * (design.SERVO_HALF_THICKNESS + design.HORN + lift), design.HORN_RADIUS)]
     for angle in np.radians([45, 135, 225, 315]):
         parts += countersunk_hole(shaft + HORN_HOLE_RADIUS * (np.cos(angle) * toward + np.sin(angle) * across), axis, side, inner, outer)
     parts.append(cylinder(shaft + axis * side * (inner - THROUGH), shaft + axis * side * (outer + THROUGH), CENTER_RELIEF, cut=True))
@@ -157,40 +164,88 @@ def cable_exits(joint, grow=0.0):
     return exits
 
 
-def holder_plate(joint, side):
-    """Placa de sujeción sobre la cara de la caja del lado `side`: contorno de la caja, hueco para la bocina y cuatro tornillos. En la
-    cara de la bocina libre, también hueco para la salida del cable de las dos tomas."""
+def holder_plate(joint, side, screws=True):
+    """Placa de sujeción sobre la cara de la caja del lado `side`: contorno de la caja, hueco para la bocina y cuatro tornillos (sin
+    ellos con `screws` falso: la placa solo encaja la caja). En la cara de la bocina libre, también hueco para la salida del cable de
+    las dos tomas. Si el servo está en `SLOTS`, una ranura del ancho del hueco de la bocina hasta el borde de la placa, por la que pasa la
+    bocina al meter el servo deslizando entre dos placas (las bocinas no se quitan); los tornillos que caen en ella no se ponen."""
     shaft, axis, long_end, across = frame(joint)
     inner, outer = design.SERVO_HALF_THICKNESS, design.SERVO_HALF_THICKNESS + design.WALL
     length = (-design.SERVO_SHORT_END, design.SERVO_LONG_END)
     width = (-design.SERVO_HALF_WIDTH, design.SERVO_HALF_WIDTH)
     parts = [local_box(joint, sorted((side * inner, side * outer)), length, width),
              cylinder(shaft + axis * side * (inner - THROUGH), shaft + axis * side * (outer + THROUGH), HORN_CUTOUT, cut=True)]
-    middle = (design.SERVO_LONG_END - design.SERVO_SHORT_END) / 2
-    for u in (middle - CASE_HOLES[0], middle + CASE_HOLES[0]):
-        for w in (-CASE_HOLES[1], CASE_HOLES[1]):
-            parts += countersunk_hole(shaft + long_end * u + across * w, axis, side, inner, outer)
+    for u, w in case_screw_spots(joint) if screws else ():
+        parts += countersunk_hole(shaft + long_end * u + across * w, axis, side, inner, outer)
     if side == free_sign(joint):
         parts += cable_exits(joint, CLEARANCE)
+    slot = slot_range(joint)
+    if slot is not None:
+        parts.append(local_box(joint, sorted((side * (inner - THROUGH), side * (outer + THROUGH))), *slot, cut=True))
     return parts
+
+
+def case_screw_spots(joint):
+    """Tornillos de una placa de sujeción, en coordenadas de la caja (a lo largo, a lo ancho): los cuatro agujeros de la caja menos
+    los que caen en la ranura de la bocina."""
+    middle = (design.SERVO_LONG_END - design.SERVO_SHORT_END) / 2
+    slot = slot_range(joint)
+    return [(u, w) for u in (middle - CASE_HOLES[0], middle + CASE_HOLES[0]) for w in (-CASE_HOLES[1], CASE_HOLES[1])
+            if slot is None or not (slot[0][0] - SCREW_HEAD < u < slot[0][1] + SCREW_HEAD
+                                    and slot[1][0] - SCREW_HEAD < w < slot[1][1] + SCREW_HEAD)]
+
+
+def case_screws(*joints):
+    """Tornillos de caja de los servos `joints`, sujetos entre dos placas."""
+    return 2 * sum(len(case_screw_spots(joint)) for joint in joints)
+
+
+def slot_range(joint):
+    """La ranura de la placa de sujeción en coordenadas de la caja (a lo largo, a lo ancho), o None."""
+    if joint not in SLOTS:
+        return None
+    half = HORN_CUTOUT
+    return {"corto": ((-design.SERVO_SHORT_END - THROUGH, 0.0), (-half, half)),
+            "+w": ((-half, half), (0.0, design.SERVO_HALF_WIDTH + THROUGH)),
+            "−w": ((-half, half), (-design.SERVO_HALF_WIDTH - THROUGH, 0.0)),
+            "largo": ((0.0, design.SERVO_LONG_END + THROUGH), (-half, half))}[SLOTS[joint]]
+
+
+# Servos entre dos placas, que entran deslizando con sus bocinas: lado de la placa por el que sale la ranura de la bocina ("corto" o
+# "largo": un extremo de la caja; "+w" o "−w": a lo ancho). Elegido con `plan_assembly.py`, el primero por el que entra; cadera yaw
+# entra con la pierna por la boca de atrás del tronco (`hip_yaw_entry`).
+SLOTS = {"ankle_roll": "corto", "ankle_pitch": "corto", "knee": "corto", "hip_roll": "+w", "hip_pitch": "corto", "shoulder_roll": "corto"}
+SCREWDRIVER = 0.002  # radio del paso del destornillador por las guías de la batería: 1,75 mm de caña (E) y holgura
 
 
 def holder_plates(joint):
     return holder_plate(joint, 1) + holder_plate(joint, -1)
 
 
+def screw_bite(length, plate):
+    """Rosca dentro de la bocina o de la caja (m) de un tornillo del kit de `length` mm por una placa de `plate` m: la cabeza se hunde
+    en el avellanado hasta donde su diámetro lo llena."""
+    sink = SCREW_HEAD - KIT_HEAD_RADIUS  # avellanado a 90°: tanto radio de más, tanta profundidad
+    return length * 1e-3 + sink - plate
+
+
 def screw_length(plate):
-    """Largo de tornillo M2 bajo la cabeza para atravesar `plate` y morder la bocina o la caja, redondeado al milímetro."""
-    return int(np.ceil((plate + SCREW_BITE) * 1e3))
+    """El tornillo más largo del kit que atraviesa `plate` y deja en la bocina o la caja entre BITE_MIN y BITE_MAX de rosca (mm)."""
+    fits = [length for length in SCREW_KIT if BITE_MIN <= screw_bite(length, plate) <= BITE_MAX]
+    if not fits:
+        raise ValueError(f"ningún tornillo del kit sirve para {plate * 1e3:.2f} mm de placa")
+    return max(fits)
 
 
 HORN_SCREWS = f"M2 × {screw_length(design.ARM_OUTER - design.HORN_TOP)} de cabeza plana"  # brazo y resalte
+CASE_SCREWS = f"M2 × {screw_length(design.WALL)} de cabeza plana"  # placa de sujeción
 Y = design.LEG_Y
 INSIDE = (Y - design.SERVO_HALF_THICKNESS - design.WALL, Y + design.SERVO_HALF_THICKNESS + design.WALL)  # entre las placas de sujeción
 ANKLE_WALL_BOTTOM = 0.014  # la pared no baja más: debajo barre la planta del pie al inclinarse en roll
 ANKLE_TOP = design.ANKLE_PITCH_Z + design.SERVO_SHORT_END
 DECK = 0.003  # cubierta del bloque de tobillo
-HIP_WALL_TOP = design.HIP_PITCH_Z + 0.0225  # al girar la cadera roll, más alto se acerca al eslabón de cadera a menos de 0,5 mm
+HIP_WALL_TOP = design.HIP_PITCH_Z + 0.0095  # más alto, tapa los tornillos de la U de cadera roll y los de arriba de la placa delantera de su caja
+ANKLE_WALL_TOP = ANKLE_TOP - 0.006  # más alto, tapa los tornillos de arriba de la placa trasera de tobillo roll
 HIP_BRIDGE = 0.005
 
 
@@ -209,7 +264,7 @@ def sole():
 
 def ankle_block():
     """Une las cajas de tobillo pitch y roll: placas de sujeción en las cuatro caras, una pared contra la cara delantera de la caja de
-    pitch, una cubierta hasta la placa trasera de roll, por encima de lo que barre el brazo del pie, y un puente sobre la caja de roll
+    pitch, que no llega arriba y tiene una ventana abajo para dejar pasar el destornillador, una cubierta hasta la placa trasera de roll, por encima de lo que barre el brazo del pie, y un puente sobre la caja de roll
     hasta su placa delantera."""
     pitch_front = design.SERVO_HALF_WIDTH  # cara delantera de la caja de tobillo pitch
     roll_back = design.ANKLE_ROLL_X - design.SERVO_HALF_THICKNESS - design.WALL
@@ -217,10 +272,13 @@ def ankle_block():
     foot_arm_top = design.ANKLE_ROLL_Z + design.HORN_RADIUS + CLEARANCE * 2
     roll_top = design.ANKLE_ROLL_Z + design.SERVO_LONG_END
     parts = holder_plates("ankle_pitch") + holder_plates("ankle_roll")
-    parts.append(box((pitch_front, INSIDE[0], ANKLE_WALL_BOTTOM), (pitch_front + design.WALL, INSIDE[1], ANKLE_TOP)))
+    parts.append(box((pitch_front, INSIDE[0], ANKLE_WALL_BOTTOM), (pitch_front + design.WALL, INSIDE[1], ANKLE_WALL_TOP)))
+    reach = HORN_HOLE_RADIUS * np.sqrt(0.5) + SCREWDRIVER + CLEARANCE  # ventana para atornillar el brazo de atrás del pie a su bocina
+    parts.append(box((pitch_front - THROUGH, Y - reach, ANKLE_WALL_BOTTOM - THROUGH),
+                     (pitch_front + design.WALL + THROUGH, Y + reach, design.ANKLE_ROLL_Z + reach), cut=True))
     parts.append(box((pitch_front, INSIDE[0], foot_arm_top), (roll_back + design.WALL, INSIDE[1], foot_arm_top + DECK)))
     parts.append(box((roll_back, Y - design.SERVO_HALF_WIDTH, roll_top), (roll_front, Y + design.SERVO_HALF_WIDTH, roll_top + design.WALL)))
-    return PrintedPart("bloque de tobillo", "ankle", "PETG", tuple(_cuts_last(parts)), ((16, "M2 de cabeza plana a la caja (largo según fondo)"),))
+    return PrintedPart("bloque de tobillo", "ankle", "PETG", tuple(_cuts_last(parts)), ((case_screws("ankle_pitch", "ankle_roll"), f"{CASE_SCREWS} a las cajas"),))
 
 
 def shin():
@@ -244,7 +302,7 @@ def thigh():
     for low, high in ((INSIDE[0], Y - design.SERVO_HALF_THICKNESS), (Y + design.SERVO_HALF_THICKNESS, INSIDE[1])):
         parts.append(box((-design.HORN_RADIUS, low, knee_top - design.WALL), (design.HORN_RADIUS, high, bar_bottom + design.WALL)))
     return PrintedPart("muslo", "thigh", "PETG", tuple(_cuts_last(parts)),
-                       ((8, f"{HORN_SCREWS}, bocinas de cadera pitch"), (8, "M2 de cabeza plana a la caja de rodilla (largo según fondo)")))
+                       ((8, f"{HORN_SCREWS}, bocinas de cadera pitch"), (case_screws("knee"), f"{CASE_SCREWS} a la caja de rodilla")))
 
 
 def hip_block():
@@ -259,7 +317,8 @@ def hip_block():
     roll_top = design.HIP_ROLL_Z + design.SERVO_SHORT_END  # puente sobre la caja de roll hasta su placa trasera, bajo el travesaño
     parts.append(box((design.HIP_ROLL_X - design.SERVO_HALF_THICKNESS - design.WALL, Y - design.HORN_RADIUS, roll_top),
                      (roll_front + design.WALL, Y + design.HORN_RADIUS, roll_top + design.WALL)))
-    return PrintedPart("bloque de cadera", "hip_roll", "PETG", tuple(_cuts_last(parts)), ((16, "M2 de cabeza plana a la caja (largo según fondo)"),))
+    return PrintedPart("bloque de cadera", "hip_roll", "PETG", tuple(_cuts_last(parts)),
+                       ((case_screws("hip_roll", "hip_pitch"), f"{CASE_SCREWS} a las cajas"),))
 
 
 def hip_yaw_link():
@@ -292,6 +351,51 @@ TAB = 0.005  # tacos de las esquinas del tubo, donde se atornillan las tapas
 PILOT = 0.0008  # radio del agujero para que un M2 rosque en PETG (E)
 LID_FRAME = 0.010  # marco de las tapas alrededor de la ventana
 TORSO_WALLS = (design.TORSO_BOTTOM_Z, design.TORSO_TOP_Z)
+RAIL = 0.002  # grueso de las guías de la batería
+RAIL_LAP = (0.002, 0.001)  # lo que la guía de abajo y la de arriba entran bajo y sobre la batería
+RAIL_GAP = (-0.014, -0.0075)  # x, m: la guía de abajo se corta donde los cables de cadera yaw cruzan la cara del servo
+BATTERY_STOP = (0.0005, 0.0015, 0.003)  # tope delante de la batería: hueco, grueso y alto sobre la guía
+
+
+def battery():
+    return next(item for item in design.TORSO_CONTENTS if item.name.startswith("batería"))
+
+
+def battery_rails():
+    """Guías en la pared izquierda (en el tubo, con su simétrica): la de abajo apoya la batería, con un tope delante; la de arriba la
+    sujeta, a la holgura. La batería entra y sale por detrás deslizándose por ellas."""
+    center, half = np.array(battery().center), np.array(battery().half)
+    wall = design.TORSO_HALF[1] - design.SHELL_WALL
+    back, front = center[0] - half[0], center[0] + half[0]
+    bottom, top = center[2] - half[2], center[2] + half[2] + CLEARANCE
+    low_y, high_y = center[1] + half[1] - RAIL_LAP[0], center[1] + half[1] - RAIL_LAP[1]
+    gap, thick, rise = BATTERY_STOP
+    return [box((back, low_y, bottom - RAIL), (RAIL_GAP[0], wall, bottom)),
+            box((RAIL_GAP[1], low_y, bottom - RAIL), (front + gap + thick, wall, bottom)),
+            box((front + gap, low_y, bottom), (front + gap + thick, wall, bottom + rise)),
+            box((back, high_y, top), (front, wall, top + RAIL))]
+
+
+def battery_stops():
+    """Topes de la tapa trasera detrás de la batería, a los lados, lejos de su cable y su conector: no se mueve hacia atrás."""
+    center, half = np.array(battery().center), np.array(battery().half)
+    back = center[0] - half[0] - CLEARANCE
+    return [box((-TORSO_X, sign * 0.031, center[2] - 0.006), (back, sign * 0.033, center[2] + 0.006)) for sign in (1, -1)]
+
+
+def hip_yaw_entry():
+    """Por dónde entra la caja de cadera yaw con la pierna ya montada: deslizando desde la boca de atrás, con la bocina por una ranura
+    del suelo, y con paso para el destornillador por las guías de la batería hasta los tornillos de la placa de arriba."""
+    shaft, axis, long_end, across = frame("hip_yaw")
+    inner, outer = design.SERVO_HALF_THICKNESS, design.SERVO_HALF_THICKNESS + design.WALL
+    slot = local_box("hip_yaw", (-outer - THROUGH, -inner + THROUGH), (0.0, TORSO_X + THROUGH), (-HORN_CUTOUT, HORN_CUTOUT), cut=True)
+    middle = (design.SERVO_LONG_END - design.SERVO_SHORT_END) / 2
+    paths = []
+    for u in (middle - CASE_HOLES[0], middle + CASE_HOLES[0]):
+        for w in (-CASE_HOLES[1], CASE_HOLES[1]):
+            center = shaft + long_end * u + across * w
+            paths.append(cylinder(center + axis * (outer - THROUGH), center + axis * (outer + 0.035), SCREWDRIVER, cut=True))
+    return [slot] + paths
 
 
 def both_sides(parts):
@@ -299,45 +403,56 @@ def both_sides(parts):
     return list(parts) + [mirrored(p, -1) for p in parts]
 
 
-def tab_centers():
-    """Centro (y, z) de los tornillos de las tapas, en los tacos de las cuatro esquinas."""
+def tab_centers(end):
+    """Centro (y, z) de los tornillos de la tapa de delante (`end` 1) o de detrás (−1), en los tacos de las esquinas. Detrás, los de
+    abajo van hacia dentro, junto a las cajas de cadera yaw, que entran por esa boca."""
     y = design.TORSO_HALF[1] - design.SHELL_WALL - TAB / 2
     low, high = TORSO_WALLS[0] + design.SHELL_WALL + TAB / 2, TORSO_WALLS[1] - design.SHELL_WALL - TAB / 2
-    return [(sign * y, z) for sign in (1, -1) for z in (low, high)]
+    low_y = y if end > 0 else design.LEG_Y - design.SERVO_HALF_WIDTH - CLEARANCE - TAB / 2
+    return [(sign * y_value, z) for sign in (1, -1) for y_value, z in ((low_y, low), (y, high))]
 
 
 def torso_tube():
-    """Suelo, techo y paredes laterales del tronco, abierto por delante y por detrás. Sujeta las cajas de cadera yaw por debajo, las de
-    hombro pitch por fuera y la del cuello por arriba, con una placa de sujeción en cada cara (2,5 mm: la pared de 2 y 0,5 más sobre el
-    contorno de la caja). Tacos en las ocho esquinas para las tapas. Se imprime de pie sobre una boca, sin soportes."""
+    """Suelo, techo y paredes laterales del tronco, abierto por delante y por detrás. Sujeta las cajas de cadera yaw entre el suelo y una placa
+    por dentro, atornilladas desde dentro (entran con la pierna por la boca de atrás, `hip_yaw_entry`), las de hombro pitch por fuera
+    y la del cuello por arriba, con una placa de sujeción en cada cara (2,5 mm: la pared de 2 y 0,5 más sobre el contorno de la caja). Tacos en las ocho esquinas para las tapas y guías para la batería. Se imprime de pie sobre la boca de atrás
+    (`choose_print_orientation.py`)."""
     half_y, wall = design.TORSO_HALF[1], design.SHELL_WALL
     bottom, top = TORSO_WALLS
     parts = [box((-TORSO_X, -half_y, bottom), (TORSO_X, half_y, bottom + wall)),
              box((-TORSO_X, -half_y, top - wall), (TORSO_X, half_y, top)),
              box((-TORSO_X, half_y - wall, bottom), (TORSO_X, half_y, top)),
              box((-TORSO_X, -half_y, bottom), (TORSO_X, -half_y + wall, top))]
-    parts += both_sides(holder_plate("hip_yaw", -1) + holder_plate("shoulder_pitch", 1)) + holder_plate("neck_yaw", 1)
+    parts += both_sides(holder_plate("hip_yaw", -1, screws=False) + holder_plate("hip_yaw", 1) + hip_yaw_entry()
+                        + holder_plate("shoulder_pitch", 1) + battery_rails()) + holder_plate("neck_yaw", 1)
     for end in (-1, 1):
-        for y, z in tab_centers():
+        for y, z in tab_centers(end):
             center = np.array((end * (TORSO_X - TAB / 2), y, z))
             parts.append(box(center - TAB / 2, center + TAB / 2))
             parts.append(cylinder((end * (TORSO_X + THROUGH), y, z), (end * (TORSO_X - TAB), y, z), PILOT, cut=True))
     return PrintedPart("tubo del tronco", "torso", "PETG", tuple(_cuts_last(parts)),
-                       ((8, "M2 de cabeza plana a las cajas de cadera yaw (largo según fondo)"),
-                        (8, "M2 de cabeza plana a las cajas de hombro pitch (largo según fondo)"),
-                        (4, "M2 de cabeza plana a la caja del cuello (largo según fondo)")), per_side=False)
+                       ((8, f"{CASE_SCREWS} a las cajas de cadera yaw"),
+                        (8, f"{CASE_SCREWS} a las cajas de hombro pitch"),
+                        (4, f"{CASE_SCREWS} a la caja del cuello")), per_side=False)
 
 
 def torso_lid(end):
     """Tapa delantera (`end` 1) o trasera (−1): placa de 2 mm con una ventana y un tornillo en cada esquina. La trasera se quita para
-    sacar la batería; la ventana de la delantera ventila la Orange Pi."""
+    sacar la batería, y lleva dos topes que la sujetan por detrás; la ventana de la delantera ventila la Orange Pi, y por encima de ella
+    asoma el balancín del interruptor."""
     half_y, wall = design.TORSO_HALF[1], design.SHELL_WALL
     bottom, top = TORSO_WALLS
     outer = TORSO_X + wall
+    window_top = design.FRONT_WINDOW_TOP if end > 0 else top - LID_FRAME
     parts = [box((end * TORSO_X, -half_y, bottom), (end * outer, half_y, top)),
              box((end * (TORSO_X - THROUGH), -half_y + LID_FRAME, bottom + LID_FRAME),
-                 (end * (outer + THROUGH), half_y - LID_FRAME, top - LID_FRAME), cut=True)]
-    for y, z in tab_centers():
+                 (end * (outer + THROUGH), half_y - LID_FRAME, window_top), cut=True)]
+    if end > 0:
+        (y_low, y_high), (z_low, z_high) = design.SWITCH_OPENING
+        parts.append(box((TORSO_X - THROUGH, y_low, z_low), (outer + THROUGH, y_high, z_high), cut=True))
+    else:
+        parts += battery_stops()
+    for y, z in tab_centers(end):
         parts += countersunk_hole(np.array((0.0, y, z)), np.array((1.0, 0.0, 0.0)), end, TORSO_X, outer)
     name = "tapa delantera del tronco" if end > 0 else "tapa trasera del tronco"
     return PrintedPart(name, "torso", "PETG", tuple(_cuts_last(parts)),
@@ -346,20 +461,22 @@ def torso_lid(end):
 
 def shoulder_link():
     """Placa sobre la bocina de fuera del hombro pitch y placas de sujeción en las dos caras de la caja de hombro roll, unidas a ella.
-    Todo queda fuera de la pared del tronco, así que el hombro pitch gira sin tocarlo."""
+    Todo queda fuera de la pared del tronco, así que el hombro pitch gira sin tocarlo. La placa queda a `SHOULDER_CABLE_GAP` más de la
+    bocina que en las demás articulaciones, y el resalte llena ese hueco: alrededor de él se enrolla el cable del brazo."""
     pitch = np.array(design.SHOULDER_PITCH)
     roll_low = design.SHOULDER_ROLL[2] - design.SERVO_SHORT_END
     roll_high = design.SHOULDER_ROLL[2] + design.SERVO_LONG_END
     roll_face = design.SHOULDER_ROLL[1] - design.SERVO_HALF_WIDTH
-    inner, outer = pitch[1] + design.SERVO_HALF_THICKNESS + design.HORN, pitch[1] + design.ARM_OUTER
+    lift = design.SHOULDER_CABLE_GAP
+    inner, outer = pitch[1] + design.SERVO_HALF_THICKNESS + design.HORN + lift, pitch[1] + design.ARM_OUTER + lift
     side_plate = design.SERVO_HALF_THICKNESS + design.WALL
     parts = [box((-side_plate, inner, roll_low), (side_plate, outer, roll_high))]
-    parts += horn_seat(pitch, np.array((0.0, 1.0, 0.0)), 1, np.array((0.0, 0.0, 1.0)), np.array((1.0, 0.0, 0.0)))
+    parts += horn_seat(pitch, np.array((0.0, 1.0, 0.0)), 1, np.array((0.0, 0.0, 1.0)), np.array((1.0, 0.0, 0.0)), lift)
     parts += holder_plates("shoulder_roll")
     for sign in (1, -1):  # une cada placa de sujeción con la placa de la bocina
         parts.append(box((sign * design.SERVO_HALF_THICKNESS, outer - THROUGH, roll_low), (sign * side_plate, roll_face, roll_high)))
     return PrintedPart("eslabón de hombro", "shoulder", "PETG", tuple(_cuts_last(parts)),
-                       ((4, f"{HORN_SCREWS}, bocina de hombro pitch"), (8, "M2 de cabeza plana a la caja de hombro roll (largo según fondo)")))
+                       ((4, f"M2 × {screw_length(design.ARM_OUTER + lift - design.HORN_TOP)} de cabeza plana, bocina de hombro pitch"), (case_screws("shoulder_roll"), f"{CASE_SCREWS} a la caja de hombro roll")))
 
 
 def arm():
@@ -436,5 +553,13 @@ def write_stl(path, mesh):
         handle.write(records.tobytes())
 
 
-PARTS = (foot(), sole(), ankle_block(), shin(), thigh(), hip_block(), hip_yaw_link(), torso_tube(), torso_lid(1), torso_lid(-1),
-         shoulder_link(), arm())
+def with_passages(part):
+    """La pieza con paso para los cables que la atraviesan (`cable_routes.passages`); en las centradas, también los del lado derecho."""
+    cuts = [box(start, end, cut=True) for start, end in cable_routes.passages(part.body)]
+    if not part.per_side:
+        cuts = both_sides(cuts)
+    return replace(part, primitives=part.primitives + tuple(cuts))
+
+
+PARTS = tuple(with_passages(part) for part in (foot(), sole(), ankle_block(), shin(), thigh(), hip_block(), hip_yaw_link(), torso_tube(),
+                                               torso_lid(1), torso_lid(-1), shoulder_link(), arm()))

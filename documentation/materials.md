@@ -16,9 +16,13 @@ Lo que ya hay en casa, a 6 de diciembre de 2026. **No se compra nada sin aprobac
 | Rodamientos 16 × 22 × 4 | ? | Cantidad sin anotar |
 | Tornillos M2 autorroscantes de cabeza plana | 3 kits | — |
 | Cables con conector 5264 (paso 2,5 mm) | 30 | **No encajan en el servo**, que lleva AMP 2.0 a 2 mm |
+| Cables de servo de 8 y 15 cm, AMP 2.0 en los dos extremos | Suficientes (dueño, 7 de diciembre) | Faltan dos de 16 cm o más, de cadera pitch a tobillo pitch ([printed-parts.md](printed-parts.md#cables)): comprarlos o fabricarlos, sin decidir |
 
 **Sin decidir ni comprar:** el ordenador de a bordo, la cámara (IMX219 prevista), el micrófono, el altavoz, la IMU, la batería 2S y
-su electrónica.
+su electrónica. El tronco está dibujado con medidas de tienda (E, [architecture.md](architecture.md#electrónica)) para: IMU BNO085 en
+placa de 25,4 × 17,8 mm (tipo Adafruit 4754), regulador de 5 V y 3 A de 22 × 17 mm, interruptor de balancín de 10 A con hueco de 19 × 13
+mm (tipo KCD11), conector XT30, cable de silicona de 18 AWG y una placa del bus de 20 × 30 mm con cinco tomas AMP 2.0 de 3 pines.
+Si se compra otra cosa, se cambian sus medidas en `robot_design.TORSO_CONTENTS` y se repiten las comprobaciones.
 
 ## Ordenador de a bordo: Orange Pi Zero 3W (propuesta del dueño, 6 de diciembre)
 

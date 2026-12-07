@@ -2,7 +2,7 @@
 
 Punto de entrada para seguir el proyecto desde otro chat u otra computadora. Solo el estado actual y lo siguiente.
 
-**Fecha:** 7 de diciembre de 2026. **Etapa:** 2.2, CAD en Fusion: arquitectura aprobada, servos colocados sin choques y piezas de la pierna, el tronco y el brazo dibujadas; modelo de MuJoCo exportado del CAD (2.3). Etapa 3.2 hecha: M2 a M5 son posibles en el modelo del CAD.
+**Fecha:** 7 de diciembre de 2026. **Fase:** 4 de 8, CAD ([ROADMAP](ROADMAP.md)): arquitectura aprobada, servos colocados sin choques y piezas de la pierna, el tronco y el brazo dibujadas; modelo de MuJoCo exportado del CAD (4.9); montable, con guía de montaje (4.5 a 4.7). Paso 5.2 hecho: M2 a M5 son posibles en el modelo del CAD.
 
 ## Qué es
 
@@ -28,6 +28,7 @@ patada y recuperar empujones. Además señala con los brazos, reconoce objetos y
 | Pautas de diseño | [documentation/design-guidelines.md](documentation/design-guidelines.md) |
 | Servo: curva medida, medidas físicas, banco e IDs | [documentation/servo-hd1910.md](documentation/servo-hd1910.md) |
 | Material disponible | [documentation/materials.md](documentation/materials.md) |
+| Orden de montaje, IDs, tornillos y cables | [documentation/assembly.md](documentation/assembly.md) y `analysis/plan_assembly.py` |
 | Modelo de MuJoCo sacado del CAD | [documentation/robot-model.md](documentation/robot-model.md), `model/danny.xml` y `analysis/export_robot_model.py` |
 | Preparar la computadora de entrenamiento | [documentation/training-setup.md](documentation/training-setup.md) |
 | Puente con Fusion | `cad/fusion/DannyBridge` (complemento, enlazado en la carpeta de complementos de Fusion), `cad/fusion/ReportFusionState`, `cad/fusion/BuildServoLayout` (dibuja la colocación de servos), `cad/fusion/BuildPrintedParts` (dibuja las piezas) y `analysis/run_fusion_script.py` |
@@ -36,25 +37,34 @@ patada y recuperar empujones. Además señala con los brazos, reconoce objetos y
 
 - Comprar los 4 servos que faltan para los 17.
 - Comprar una Orange Pi Zero 3W de 4 GB y una cámara IMX219 para la prueba de paso ([materials.md](documentation/materials.md)), antes de diseñar la cabeza.
+- Comprar o fabricar dos cables de servo de 16 cm o más (20 cm, AMP 2.0 de 3 hilos), de cadera pitch a tobillo pitch: con el de 15 sobran
+  4,3 mm y se piden 10 ([printed-parts.md](documentation/printed-parts.md#cables)). Lo decide el dueño más adelante (7 de diciembre).
 
 El amigo (`hgomezcoron` en GitHub) está invitado al repositorio con permiso de escritura desde el 6 de diciembre; tiene que aceptar la
 invitación.
 
 ## Siguiente paso
 
-Etapa 2.2, la pieza que falta: la cabeza, que espera a la prueba de la Orange Pi y la cámara. Mientras, en el tronco, el soporte de la Orange Pi (hace falta la placa en mano para sus agujeros), cómo se sujeta la
-batería, dónde van la IMU, el regulador, el adaptador del bus y el interruptor, y las ventanas de los cables en todas las piezas. Cada
+Fase 4. Los pasos 4.1 a 4.9 están hechos: el robot es montable en el CAD (`plan_assembly.py`, unos dos minutos) y la guía de montaje está en [assembly.md](documentation/assembly.md): IDs, orden, por dónde entra cada pieza, tornillos y cables. Cada servo entra con sus bocinas puestas (el dueño no quiere desmontarlas), deslizando por ranuras del ancho de la bocina, la cadera yaw se atornilla desde dentro del tubo y la segunda pierna entra entera por detrás. Si cambia una pieza, se repite el plan. Los tornillos salen del kit del dueño, con la rosca que funcionó en el robot anterior (paso 6.2): no hace falta medir nada más para imprimir. La pieza que falta es la cabeza, que espera a la prueba de la Orange Pi y la cámara. El interior del tronco está colocado (7 de diciembre): IMU, placa del bus, regulador,
+interruptor en la tapa delantera y conector de la batería, con medidas de tienda (E, `TORSO_CONTENTS`), y sus cables (cinco ramas del
+bus y la alimentación). La batería va en guías del tubo con topes en la tapa trasera; la IMU, la placa del bus y el regulador, con
+cinta de espuma. Cada pieza tiene su orientación de impresión (`choose_print_orientation.py`): piernas y tronco están listos para
+imprimir, empezando por una pieza de prueba (el muslo) para ver con un servo las holguras, la ranura del eje y los tornillos. Falta: los cables y el soporte de la Orange Pi, con la placa en mano (va en la
+tapa delantera); y rehacer las piezas en Fusion (`BuildPrintedParts`), solo para verlas: las STL para imprimir salen de Python. Cada
 pieza nueva se añade a `analysis/printed_parts.py` con las dos formas de unión (brazo sobre bocina y placa de sujeción) y se comprueba
 con `check_printed_parts.py`, que ya recorre la pierna y el brazo. Si cambia
 una medida o una masa, se cambia en `analysis/robot_design.py` y se repiten los cálculos, y el modelo se regenera con
 `export_robot_model.py`. Las salidas de cable de las tomas tienen hueco en las piezas, con la toma medida a lo largo (`SOCKET_U` en
-`robot_design.py`, 7 de diciembre); el doblez del cable fuera de la caja sigue estimado (E). Lo siguiente: el recorrido de cada cable
-entre servos y si llegan los de 8 y 15 cm.
+`robot_design.py`, 7 de diciembre); el doblez del cable fuera de la caja sigue estimado (E). El recorrido de cada cable entre servos de
+la pierna y del brazo está en `analysis/cable_routes.py`, y las piezas llevan un paso donde los atraviesan; se comprueba con
+`check_cable_routes.py` (unos 40 s). Si cambia una pieza o un servo de sitio, se repite. Cadena de la pierna: cadera yaw, roll,
+pitch, tobillo pitch, tobillo roll y rodilla; el cable del brazo se enrolla alrededor del hombro pitch, en el hueco de 4 mm entre el
+tronco y el eslabón de hombro.
 
-En la etapa 3 falta la 3.3, el modelo de entrenamiento para mjlab, que hará el amigo al registrar `model/danny.xml`.
+En la fase 5 falta la 5.3, el modelo de entrenamiento para mjlab, que hará el amigo al registrar `model/danny.xml`.
 
 Riesgos abiertos: levantarse con brazos de 13 cm lo consiguen secuencias fijas, cada una en su condición y con poco margen (girarse y
-levantarse seguidos, 2 de 4 caídas), y aguantarlo todo es de la política (M2, [robot-model.md](documentation/robot-model.md#levantarse-m2)); la masa, 815 g para un objetivo de 800; la batería, que da 21 minutos para los 20 pedidos (E); y el tobillo
+levantarse seguidos, 4 de 4 caídas, pero cada cambio pequeño del modelo obliga a buscar de nuevo la de levantarse boca abajo, con `search_get_up.py prone`, que solo acepta una que también se levante tras el giro guardado; a 6 V, con `--volts 6`, una hora larga), y aguantarlo todo es de la política (M2, [robot-model.md](documentation/robot-model.md#levantarse-m2)); la masa, 811 g para un objetivo de 800; la batería, que da 21 minutos para los 20 pedidos (E); y el tobillo
 al caminar hacia delante, al 64 % para un 66 % ([architecture.md](documentation/architecture.md)).
 
 ## Poner en marcha
@@ -93,6 +103,13 @@ Para comprobar las piezas dibujadas y escribir sus STL:
 .venv/bin/python analysis/check_printed_parts.py
 ```
 
+Para comprobar el recorrido de los cables (unos 40 s; acaba en «NO cumple» por el cable de cadera pitch a tobillo pitch, que pide
+uno de 16 cm o más):
+
+```bash
+.venv/bin/python analysis/check_cable_routes.py
+```
+
 Para exportar el modelo de MuJoCo y verlo de pie en el visor:
 
 ```bash
@@ -104,7 +121,7 @@ Para exportar el modelo de MuJoCo y verlo de pie en el visor:
 ```
 
 Para volver a evaluar las secuencias de levantarse guardadas (M2), sin buscar: escribe `results/get_up_*.json` y acaba con error
-porque boca arriba no se levanta y la cadena no llega a 4 de 4 caídas:
+porque boca arriba no se levanta:
 
 ```bash
 .venv/bin/python analysis/search_get_up.py --evaluate

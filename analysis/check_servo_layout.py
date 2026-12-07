@@ -86,7 +86,7 @@ def torso_fit():
     inside = [(f"{servo.joint} {side}".strip(), center, half) for servo in design.SERVOS if servo.case_body == "torso"
               for side, sign in design.servo_sides(servo)
               for label, _, center, half in design.servo_boxes(servo, sign) if label == "caja"]
-    inside += [(name, np.array(center), np.array(half)) for name, center, half in design.TORSO_CONTENTS]
+    inside += [(item.name, np.array(item.center), np.array(item.half)) for item in design.TORSO_CONTENTS]
     limit = np.array(design.TORSO_HALF) - design.SHELL_WALL
     center_shell = np.array([0.0, 0.0, design.TORSO_CENTER_Z])
     problems = []

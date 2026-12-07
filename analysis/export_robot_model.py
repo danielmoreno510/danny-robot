@@ -1,5 +1,5 @@
 """
-Exporta el robot del CAD a MuJoCo (etapa 2.3): `model/danny.xml` con las mallas de las piezas impresas en `model/meshes/` (OBJ), y lo comprueba.
+Exporta el robot del CAD a MuJoCo (paso 4.9 del ROADMAP): `model/danny.xml` con las mallas de las piezas impresas en `model/meshes/` (OBJ), y lo comprueba.
 
 Se ven las piezas impresas (mallas en su sitio, con la masa y la inercia de su volumen), las cajas de los servos (24 g cada una), la
 batería y la Orange Pi. Lo demás de cada cuerpo (electrónica pequeña, cables, tornillos y la cabeza, que aún no está dibujada) va en una
@@ -133,12 +133,12 @@ def build_spec():
             added[body_name] += add_box(body, origin, f"servo {(side + ' ') if side else ''}{servo.joint}", center, half,
                                         COLORS["servo"], design.SERVO_G)
     torso, origin = bodies["torso"]
-    for name, center, half in design.TORSO_CONTENTS:
-        grams = design.BATTERY_G if name.startswith("batería") else sum(
-            part.grams for part in design.PARTS if part.name in ("Orange Pi Zero 3W de 4 GB", "disipador del ordenador"))
-        added["torso"] += add_box(torso, origin, name, center, half, COLORS["batería" if name.startswith("batería") else "Orange Pi"], grams)
+    for item in design.TORSO_CONTENTS:
+        battery = item.name.startswith("batería")
+        grams = design.BATTERY_G if battery else sum(part.grams for part in design.PARTS if part.name in item.parts)
+        added["torso"] += add_box(torso, origin, item.name, item.center, item.half, COLORS["batería" if battery else "Orange Pi"], grams)
     targets = design.part_masses()
-    rest = {"torso": ("resto del tronco: electrónica, cables y tornillos", (0.0, 0.0, design.TORSO_CENTER_Z + 0.03), (0.008,) * 3),
+    rest = {"torso": ("resto del tronco: cables y tornillos", (0.0, 0.0, design.TORSO_CENTER_Z + 0.03), (0.008,) * 3),
             "head": ("cabeza sin dibujar: carcasa, cámara y audio", (0.0, 0.0, design.HEAD_CENTER_Z), design.HEAD_HALF)}
     for body_name, (name, center, half) in rest.items():
         body, origin = bodies[body_name]

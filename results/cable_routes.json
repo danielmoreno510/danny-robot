@@ -1,0 +1,1397 @@
+{
+ "criterio": {
+  "holgura_mm": 0.5,
+  "sobra_mm": 10.0,
+  "radio_del_cable_mm": 0.8,
+  "largos_mm": [
+   80,
+   150
+  ]
+ },
+ "cables": {
+  "cadera yaw → cadera roll": {
+   "tramos": [
+    [
+     [
+      -10.4,
+      20.2,
+      195.4
+     ],
+     [
+      -10.4,
+      17.1,
+      197.1
+     ]
+    ],
+    [
+     [
+      -10.4,
+      17.1,
+      197.1
+     ],
+     [
+      -10.4,
+      17.1,
+      190.2
+     ]
+    ],
+    [
+     [
+      -10.4,
+      17.1,
+      190.2
+     ],
+     [
+      -10.4,
+      11.0,
+      190.2
+     ]
+    ],
+    [
+     [
+      -10.4,
+      11.0,
+      190.2
+     ],
+     [
+      -10.4,
+      11.0,
+      173.0
+     ]
+    ],
+    [
+     [
+      -10.4,
+      11.0,
+      173.0
+     ],
+     [
+      -10.4,
+      11.0,
+      165.0
+     ]
+    ],
+    [
+     [
+      -10.4,
+      11.0,
+      165.0
+     ],
+     [
+      -57.3,
+      11.0,
+      149.0
+     ]
+    ],
+    [
+     [
+      -57.3,
+      11.0,
+      149.0
+     ],
+     [
+      -57.3,
+      28.0,
+      149.0
+     ]
+    ],
+    [
+     [
+      -57.3,
+      28.0,
+      149.0
+     ],
+     [
+      -57.3,
+      17.1,
+      138.6
+     ]
+    ],
+    [
+     [
+      -57.3,
+      17.1,
+      138.6
+     ],
+     [
+      -52.1,
+      17.1,
+      138.6
+     ]
+    ],
+    [
+     [
+      -52.1,
+      17.1,
+      138.6
+     ],
+     [
+      -50.4,
+      20.2,
+      138.6
+     ]
+    ]
+   ],
+   "largo_max_mm": 136.9,
+   "cable_mm": 150,
+   "sobra_mm": 13.1,
+   "dentro_de_su_cuerpo_mm3_lado_derecho": {},
+   "en_el_camino_de_la_bateria_mm3": {},
+   "pellizcos": {},
+   "mas_cerca": {
+    "tramo 8 / eslabón de cadera": {
+     "mm": 0.5,
+     "postura": "cadera yaw",
+     "rad": {
+      "hip_yaw": 0.3
+     }
+    },
+    "tramo 5 / tubo del tronco": {
+     "mm": 1.0,
+     "postura": "cadera yaw",
+     "rad": {
+      "hip_yaw": 0.5
+     }
+    },
+    "tramo 5 / eslabón de cadera": {
+     "mm": 1.5,
+     "postura": "cadera yaw",
+     "rad": {
+      "hip_yaw": -0.5
+     }
+    },
+    "tramo 5 / left_hip_yaw caja": {
+     "mm": 1.5,
+     "postura": "cadera yaw",
+     "rad": {
+      "hip_yaw": -0.5
+     }
+    },
+    "tramo 5 / IMU": {
+     "mm": 1.5,
+     "postura": "cadera yaw",
+     "rad": {
+      "hip_yaw": -0.5
+     }
+    }
+   },
+   "dentro_de_su_cuerpo_mm3": {},
+   "cumple": true,
+   "cables": 2
+  },
+  "cadera roll → cadera pitch": {
+   "tramos": [
+    [
+     [
+      -50.4,
+      35.8,
+      138.6
+     ],
+     [
+      -52.1,
+      38.9,
+      138.6
+     ]
+    ],
+    [
+     [
+      -52.1,
+      38.9,
+      138.6
+     ],
+     [
+      -45.2,
+      38.9,
+      138.6
+     ]
+    ],
+    [
+     [
+      -45.2,
+      38.9,
+      138.6
+     ],
+     [
+      -23.3,
+      40.5,
+      146.0
+     ]
+    ],
+    [
+     [
+      -23.3,
+      40.5,
+      146.0
+     ],
+     [
+      -11.5,
+      34.2,
+      159.0
+     ]
+    ],
+    [
+     [
+      -11.5,
+      34.2,
+      159.0
+     ],
+     [
+      10.9,
+      34.2,
+      159.0
+     ]
+    ],
+    [
+     [
+      10.9,
+      34.2,
+      159.0
+     ],
+     [
+      10.9,
+      34.2,
+      143.4
+     ]
+    ],
+    [
+     [
+      10.9,
+      34.2,
+      143.4
+     ],
+     [
+      10.9,
+      41.1,
+      143.4
+     ]
+    ],
+    [
+     [
+      10.9,
+      41.1,
+      143.4
+     ],
+     [
+      7.8,
+      39.4,
+      143.4
+     ]
+    ]
+   ],
+   "largo_max_mm": 100.8,
+   "cable_mm": 150,
+   "sobra_mm": 49.2,
+   "dentro_de_su_cuerpo_mm3_lado_derecho": {},
+   "en_el_camino_de_la_bateria_mm3": {},
+   "pellizcos": {},
+   "mas_cerca": {
+    "tramo 7 / muslo": {
+     "mm": 0.6,
+     "postura": "cadera roll y pitch",
+     "rad": {
+      "hip_roll": 0.5,
+      "hip_pitch": -1.8
+     }
+    },
+    "tramo 8 / muslo": {
+     "mm": 0.6,
+     "postura": "cadera roll y pitch",
+     "rad": {
+      "hip_roll": 0.5,
+      "hip_pitch": -1.8
+     }
+    },
+    "tramo 4 / eslabón de cadera": {
+     "mm": 1.03,
+     "postura": "cadera roll y pitch",
+     "rad": {
+      "hip_roll": 0.6,
+      "hip_pitch": 0.8
+     }
+    },
+    "tramo 6 / muslo": {
+     "mm": 1.38,
+     "postura": "cadera roll y pitch",
+     "rad": {
+      "hip_roll": -0.6,
+      "hip_pitch": -1.8
+     }
+    },
+    "tramo 3 / eslabón de cadera": {
+     "mm": 1.5,
+     "postura": "cadera yaw",
+     "rad": {
+      "hip_yaw": -0.5
+     }
+    }
+   },
+   "dentro_de_su_cuerpo_mm3": {},
+   "cumple": true,
+   "cables": 2
+  },
+  "cadera pitch → tobillo pitch": {
+   "tramos": [
+    [
+     [
+      -7.8,
+      39.4,
+      143.4
+     ],
+     [
+      -10.9,
+      41.1,
+      143.4
+     ]
+    ],
+    [
+     [
+      -10.9,
+      41.1,
+      143.4
+     ],
+     [
+      -10.9,
+      46.3,
+      143.4
+     ]
+    ],
+    [
+     [
+      -10.9,
+      46.3,
+      143.4
+     ],
+     [
+      0.0,
+      46.3,
+      133.0
+     ]
+    ],
+    [
+     [
+      0.0,
+      46.3,
+      133.0
+     ],
+     [
+      0.0,
+      46.3,
+      90.0
+     ]
+    ],
+    [
+     [
+      0.0,
+      46.3,
+      90.0
+     ],
+     [
+      0.0,
+      46.3,
+      35.0
+     ]
+    ],
+    [
+     [
+      0.0,
+      46.3,
+      35.0
+     ],
+     [
+      -10.9,
+      46.3,
+      24.6
+     ]
+    ],
+    [
+     [
+      -10.9,
+      46.3,
+      24.6
+     ],
+     [
+      -10.9,
+      41.1,
+      24.6
+     ]
+    ],
+    [
+     [
+      -10.9,
+      41.1,
+      24.6
+     ],
+     [
+      -7.8,
+      39.4,
+      24.6
+     ]
+    ]
+   ],
+   "largo_max_mm": 145.7,
+   "cable_mm": null,
+   "sobra_mm": null,
+   "dentro_de_su_cuerpo_mm3_lado_derecho": {},
+   "en_el_camino_de_la_bateria_mm3": {},
+   "pellizcos": {},
+   "mas_cerca": {
+    "tramo 3 / muslo": {
+     "mm": 0.5,
+     "postura": "cadera roll y pitch",
+     "rad": {
+      "hip_roll": 0.6,
+      "hip_pitch": 0.8
+     }
+    },
+    "tramo 4 / espinilla": {
+     "mm": 0.5,
+     "postura": "rodilla con la cadera a −1,5",
+     "rad": {
+      "hip_pitch": -1.5,
+      "knee": 1.5
+     }
+    },
+    "tramo 6 / espinilla": {
+     "mm": 0.5,
+     "postura": "cadera roll y pitch",
+     "rad": {
+      "hip_roll": 0.6,
+      "hip_pitch": 0.6
+     }
+    },
+    "tramo 1 / eslabón de cadera": {
+     "mm": 1.5,
+     "postura": "cadera yaw",
+     "rad": {
+      "hip_yaw": -0.5
+     }
+    },
+    "tramo 2 / eslabón de cadera": {
+     "mm": 1.5,
+     "postura": "cadera yaw",
+     "rad": {
+      "hip_yaw": -0.5
+     }
+    }
+   },
+   "dentro_de_su_cuerpo_mm3": {},
+   "cumple": false,
+   "cables": 2
+  },
+  "tobillo pitch → tobillo roll": {
+   "tramos": [
+    [
+     [
+      7.8,
+      39.4,
+      24.6
+     ],
+     [
+      10.9,
+      41.1,
+      24.6
+     ]
+    ],
+    [
+     [
+      10.9,
+      41.1,
+      24.6
+     ],
+     [
+      10.9,
+      34.2,
+      24.6
+     ]
+    ],
+    [
+     [
+      10.9,
+      34.2,
+      24.6
+     ],
+     [
+      14.0,
+      34.2,
+      24.6
+     ]
+    ],
+    [
+     [
+      14.0,
+      34.2,
+      24.6
+     ],
+     [
+      14.0,
+      17.1,
+      24.6
+     ]
+    ],
+    [
+     [
+      14.0,
+      17.1,
+      24.6
+     ],
+     [
+      14.0,
+      17.1,
+      26.0
+     ]
+    ],
+    [
+     [
+      14.0,
+      17.1,
+      26.0
+     ],
+     [
+      40.2,
+      17.1,
+      26.0
+     ]
+    ],
+    [
+     [
+      40.2,
+      17.1,
+      26.0
+     ],
+     [
+      40.2,
+      17.1,
+      29.4
+     ]
+    ],
+    [
+     [
+      40.2,
+      17.1,
+      29.4
+     ],
+     [
+      47.1,
+      17.1,
+      29.4
+     ]
+    ],
+    [
+     [
+      47.1,
+      17.1,
+      29.4
+     ],
+     [
+      45.4,
+      20.2,
+      29.4
+     ]
+    ]
+   ],
+   "largo_max_mm": 72.2,
+   "cable_mm": 150,
+   "sobra_mm": 77.8,
+   "dentro_de_su_cuerpo_mm3_lado_derecho": {},
+   "en_el_camino_de_la_bateria_mm3": {},
+   "pellizcos": {},
+   "mas_cerca": {
+    "tramo 1 / pie": {
+     "mm": 1.5,
+     "postura": "cadera yaw",
+     "rad": {
+      "hip_yaw": -0.5
+     }
+    },
+    "tramo 2 / pie": {
+     "mm": 1.5,
+     "postura": "cadera yaw",
+     "rad": {
+      "hip_yaw": -0.5
+     }
+    },
+    "tramo 3 / pie": {
+     "mm": 1.5,
+     "postura": "cadera yaw",
+     "rad": {
+      "hip_yaw": -0.5
+     }
+    },
+    "tramo 3 / bocina de ankle_roll detrás": {
+     "mm": 1.5,
+     "postura": "cadera yaw",
+     "rad": {
+      "hip_yaw": -0.5
+     }
+    },
+    "tramo 4 / pie": {
+     "mm": 1.5,
+     "postura": "cadera yaw",
+     "rad": {
+      "hip_yaw": -0.5
+     }
+    }
+   },
+   "dentro_de_su_cuerpo_mm3": {},
+   "cumple": true,
+   "cables": 2
+  },
+  "tobillo roll → rodilla": {
+   "tramos": [
+    [
+     [
+      45.4,
+      35.8,
+      29.4
+     ],
+     [
+      47.1,
+      38.9,
+      29.4
+     ]
+    ],
+    [
+     [
+      47.1,
+      38.9,
+      29.4
+     ],
+     [
+      40.2,
+      38.9,
+      29.4
+     ]
+    ],
+    [
+     [
+      40.2,
+      38.9,
+      29.4
+     ],
+     [
+      20.0,
+      48.0,
+      31.0
+     ]
+    ],
+    [
+     [
+      20.0,
+      48.0,
+      31.0
+     ],
+     [
+      0.0,
+      48.0,
+      35.0
+     ]
+    ],
+    [
+     [
+      0.0,
+      48.0,
+      35.0
+     ],
+     [
+      0.0,
+      48.0,
+      90.0
+     ]
+    ],
+    [
+     [
+      0.0,
+      48.0,
+      90.0
+     ],
+     [
+      10.9,
+      48.0,
+      100.4
+     ]
+    ],
+    [
+     [
+      10.9,
+      48.0,
+      100.4
+     ],
+     [
+      10.9,
+      41.1,
+      100.4
+     ]
+    ],
+    [
+     [
+      10.9,
+      41.1,
+      100.4
+     ],
+     [
+      7.8,
+      39.4,
+      100.4
+     ]
+    ]
+   ],
+   "largo_max_mm": 133.6,
+   "cable_mm": 150,
+   "sobra_mm": 16.4,
+   "dentro_de_su_cuerpo_mm3_lado_derecho": {},
+   "en_el_camino_de_la_bateria_mm3": {},
+   "pellizcos": {},
+   "mas_cerca": {
+    "tramo 4 / espinilla": {
+     "mm": 1.5,
+     "postura": "cadera yaw",
+     "rad": {
+      "hip_yaw": -0.5
+     }
+    },
+    "tramo 4 / bocina de ankle_pitch izquierda": {
+     "mm": 1.5,
+     "postura": "cadera yaw",
+     "rad": {
+      "hip_yaw": -0.5
+     }
+    },
+    "tramo 5 / bloque de tobillo": {
+     "mm": 1.5,
+     "postura": "cadera yaw",
+     "rad": {
+      "hip_yaw": -0.5
+     }
+    },
+    "tramo 5 / muslo": {
+     "mm": 1.5,
+     "postura": "cadera yaw",
+     "rad": {
+      "hip_yaw": -0.5
+     }
+    },
+    "tramo 6 / espinilla": {
+     "mm": 1.5,
+     "postura": "cadera yaw",
+     "rad": {
+      "hip_yaw": -0.5
+     }
+    }
+   },
+   "dentro_de_su_cuerpo_mm3": {},
+   "cumple": true,
+   "cables": 2
+  },
+  "hombro pitch → hombro roll": {
+   "tramos": [
+    [
+     [
+      -10.4,
+      15.1,
+      240.2
+     ],
+     [
+      -10.4,
+      13.4,
+      237.1
+     ]
+    ],
+    [
+     [
+      -10.4,
+      13.4,
+      237.1
+     ],
+     [
+      -10.4,
+      20.3,
+      237.1
+     ]
+    ],
+    [
+     [
+      -10.4,
+      20.3,
+      237.1
+     ],
+     [
+      10.4,
+      20.3,
+      237.1
+     ]
+    ],
+    [
+     [
+      10.4,
+      20.3,
+      237.1
+     ],
+     [
+      10.4,
+      20.3,
+      248.0
+     ]
+    ],
+    [
+     [
+      10.4,
+      20.3,
+      248.0
+     ],
+     [
+      10.4,
+      42.0,
+      248.0
+     ]
+    ],
+    [
+     [
+      -13.1,
+      42.0,
+      250.9
+     ],
+     [
+      -13.1,
+      46.6,
+      250.9
+     ]
+    ],
+    [
+     [
+      -13.1,
+      46.6,
+      250.9
+     ],
+     [
+      -11.4,
+      49.8,
+      250.9
+     ]
+    ]
+   ],
+   "enrollado": {
+    "radio_mm": 11.9,
+    "vueltas_rad": [
+     0.26,
+     4.36
+    ],
+    "largo_max_mm": 54.9,
+    "se_guarda_mm": 48.8,
+    "area_del_anillo_mm2": 408.0,
+    "area_del_cable_guardado_mm2": 146.0,
+    "cabe": true
+   },
+   "largo_max_mm": 127.0,
+   "cable_mm": 150,
+   "sobra_mm": 23.0,
+   "dentro_de_su_cuerpo_mm3_lado_derecho": {},
+   "en_el_camino_de_la_bateria_mm3": {},
+   "pellizcos": {},
+   "mas_cerca": {
+    "tramo 6 / tubo del tronco": {
+     "mm": 0.7,
+     "postura": "hombro pitch y roll",
+     "rad": {
+      "shoulder_pitch": -1.0,
+      "shoulder_roll": -0.1
+     }
+    },
+    "tramo 5 / eslabón de hombro": {
+     "mm": 1.2,
+     "postura": "hombro pitch y roll",
+     "rad": {
+      "shoulder_pitch": -3.1,
+      "shoulder_roll": -0.1
+     }
+    },
+    "tramo 5 / brazo": {
+     "mm": 1.5,
+     "postura": "hombro pitch y roll",
+     "rad": {
+      "shoulder_pitch": -3.1,
+      "shoulder_roll": -0.1
+     }
+    },
+    "tramo 6 / brazo": {
+     "mm": 1.5,
+     "postura": "hombro pitch y roll",
+     "rad": {
+      "shoulder_pitch": -3.1,
+      "shoulder_roll": -0.1
+     }
+    },
+    "tramo 7 / brazo": {
+     "mm": 1.5,
+     "postura": "hombro pitch y roll",
+     "rad": {
+      "shoulder_pitch": -3.1,
+      "shoulder_roll": -0.1
+     }
+    }
+   },
+   "dentro_de_su_cuerpo_mm3": {},
+   "cumple": true,
+   "cables": 2
+  },
+  "placa del bus → cadera yaw": {
+   "tramos": [
+    [
+     [
+      13.5,
+      11.0,
+      183.0
+     ],
+     [
+      13.5,
+      11.0,
+      186.0
+     ]
+    ],
+    [
+     [
+      13.5,
+      11.0,
+      186.0
+     ],
+     [
+      12.0,
+      17.1,
+      186.0
+     ]
+    ],
+    [
+     [
+      12.0,
+      17.1,
+      186.0
+     ],
+     [
+      -12.1,
+      17.1,
+      186.0
+     ]
+    ],
+    [
+     [
+      -12.1,
+      17.1,
+      186.0
+     ],
+     [
+      -12.1,
+      17.1,
+      196.6
+     ]
+    ],
+    [
+     [
+      -12.1,
+      17.1,
+      196.6
+     ],
+     [
+      -12.1,
+      35.8,
+      196.6
+     ]
+    ],
+    [
+     [
+      -12.1,
+      35.8,
+      196.6
+     ],
+     [
+      -10.4,
+      35.8,
+      195.4
+     ]
+    ]
+   ],
+   "largo_max_mm": 64.8,
+   "cable_mm": 80,
+   "sobra_mm": 15.2,
+   "dentro_de_su_cuerpo_mm3_lado_derecho": {},
+   "en_el_camino_de_la_bateria_mm3": {},
+   "pellizcos": {},
+   "mas_cerca": {},
+   "dentro_de_su_cuerpo_mm3": {},
+   "cumple": true,
+   "cables": 2
+  },
+  "placa del bus → hombro pitch": {
+   "tramos": [
+    [
+     [
+      21.0,
+      11.0,
+      183.0
+     ],
+     [
+      21.0,
+      11.0,
+      188.0
+     ]
+    ],
+    [
+     [
+      21.0,
+      11.0,
+      188.0
+     ],
+     [
+      16.8,
+      28.0,
+      188.0
+     ]
+    ],
+    [
+     [
+      16.8,
+      28.0,
+      188.0
+     ],
+     [
+      16.8,
+      28.0,
+      234.0
+     ]
+    ],
+    [
+     [
+      16.8,
+      28.0,
+      234.0
+     ],
+     [
+      -12.1,
+      28.0,
+      234.0
+     ]
+    ],
+    [
+     [
+      -12.1,
+      28.0,
+      234.0
+     ],
+     [
+      -12.1,
+      13.4,
+      234.0
+     ]
+    ],
+    [
+     [
+      -12.1,
+      13.4,
+      234.0
+     ],
+     [
+      -12.1,
+      13.4,
+      254.0
+     ]
+    ],
+    [
+     [
+      -12.1,
+      13.4,
+      254.0
+     ],
+     [
+      -10.4,
+      15.1,
+      255.7
+     ]
+    ]
+   ],
+   "largo_max_mm": 135.0,
+   "cable_mm": 150,
+   "sobra_mm": 15.0,
+   "dentro_de_su_cuerpo_mm3_lado_derecho": {},
+   "en_el_camino_de_la_bateria_mm3": {},
+   "pellizcos": {},
+   "mas_cerca": {},
+   "dentro_de_su_cuerpo_mm3": {},
+   "cumple": true,
+   "cables": 2
+  },
+  "placa del bus → cuello": {
+   "tramos": [
+    [
+     [
+      21.0,
+      0.0,
+      183.0
+     ],
+     [
+      21.0,
+      0.0,
+      188.0
+     ]
+    ],
+    [
+     [
+      21.0,
+      0.0,
+      188.0
+     ],
+     [
+      16.8,
+      10.9,
+      188.0
+     ]
+    ],
+    [
+     [
+      16.8,
+      10.9,
+      188.0
+     ],
+     [
+      16.8,
+      10.9,
+      231.0
+     ]
+    ],
+    [
+     [
+      16.8,
+      10.9,
+      231.0
+     ],
+     [
+      -10.4,
+      10.9,
+      231.0
+     ]
+    ],
+    [
+     [
+      -10.4,
+      10.9,
+      231.0
+     ],
+     [
+      -10.4,
+      10.9,
+      233.4
+     ]
+    ],
+    [
+     [
+      -10.4,
+      10.9,
+      233.4
+     ],
+     [
+      -10.4,
+      7.8,
+      235.1
+     ]
+    ]
+   ],
+   "largo_max_mm": 92.9,
+   "cable_mm": 150,
+   "sobra_mm": 57.1,
+   "en_el_camino_de_la_bateria_mm3": {},
+   "pellizcos": {},
+   "mas_cerca": {},
+   "dentro_de_su_cuerpo_mm3": {},
+   "cumple": true,
+   "cables": 1
+  },
+  "batería → interruptor": {
+   "tramos": [
+    [
+     [
+      -25.4,
+      15.0,
+      219.7
+     ],
+     [
+      -25.4,
+      19.5,
+      219.7
+     ]
+    ],
+    [
+     [
+      -25.4,
+      19.5,
+      219.7
+     ],
+     [
+      -25.4,
+      19.5,
+      230.0
+     ]
+    ],
+    [
+     [
+      -25.4,
+      19.5,
+      230.0
+     ],
+     [
+      17.5,
+      24.5,
+      230.0
+     ]
+    ],
+    [
+     [
+      17.5,
+      24.5,
+      230.0
+     ],
+     [
+      17.5,
+      24.5,
+      244.0
+     ]
+    ]
+   ],
+   "largo_max_mm": 72.0,
+   "cable_mm": "a medida",
+   "sobra_mm": null,
+   "en_el_camino_de_la_bateria_mm3": {},
+   "pellizcos": {},
+   "mas_cerca": {},
+   "dentro_de_su_cuerpo_mm3": {},
+   "cumple": true,
+   "cables": 1
+  },
+  "interruptor → placa del bus": {
+   "tramos": [
+    [
+     [
+      17.5,
+      20.0,
+      244.0
+     ],
+     [
+      16.5,
+      20.0,
+      236.0
+     ]
+    ],
+    [
+     [
+      16.5,
+      20.0,
+      236.0
+     ],
+     [
+      16.5,
+      20.0,
+      192.0
+     ]
+    ],
+    [
+     [
+      16.5,
+      20.0,
+      192.0
+     ],
+     [
+      28.0,
+      20.0,
+      192.0
+     ]
+    ],
+    [
+     [
+      28.0,
+      20.0,
+      192.0
+     ],
+     [
+      28.0,
+      8.0,
+      192.0
+     ]
+    ],
+    [
+     [
+      28.0,
+      8.0,
+      192.0
+     ],
+     [
+      28.0,
+      8.0,
+      183.0
+     ]
+    ]
+   ],
+   "largo_max_mm": 84.6,
+   "cable_mm": "a medida",
+   "sobra_mm": null,
+   "en_el_camino_de_la_bateria_mm3": {},
+   "pellizcos": {},
+   "mas_cerca": {},
+   "dentro_de_su_cuerpo_mm3": {},
+   "cumple": true,
+   "cables": 1
+  },
+  "placa del bus → regulador": {
+   "tramos": [
+    [
+     [
+      28.0,
+      -8.0,
+      183.0
+     ],
+     [
+      28.0,
+      -8.0,
+      188.0
+     ]
+    ],
+    [
+     [
+      28.0,
+      -8.0,
+      188.0
+     ],
+     [
+      28.0,
+      -21.0,
+      188.0
+     ]
+    ],
+    [
+     [
+      28.0,
+      -21.0,
+      188.0
+     ],
+     [
+      28.0,
+      -21.0,
+      177.0
+     ]
+    ]
+   ],
+   "largo_max_mm": 29.0,
+   "cable_mm": "a medida",
+   "sobra_mm": null,
+   "en_el_camino_de_la_bateria_mm3": {},
+   "pellizcos": {},
+   "mas_cerca": {},
+   "dentro_de_su_cuerpo_mm3": {},
+   "cumple": true,
+   "cables": 1
+  }
+ },
+ "cruces": {},
+ "cables_por_largo": {
+  "150": 13,
+  "None": 2,
+  "80": 2,
+  "a medida": 3
+ },
+ "cumple": false
+}

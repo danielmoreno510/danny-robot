@@ -5,16 +5,19 @@ direcciones, se levanta solo, señala con los brazos, reconoce objetos y caras c
 local o por internet. Aprende a moverse en simulación (MuJoCo y
 mjlab), como el Microduck y el XGO-Duck, de los que toma el servo y el método, no la forma.
 
-**Estado:** arquitectura aprobada el 6 de diciembre de 2026, servos colocados sin choques, y las piezas de la pierna, el tronco y el brazo dibujadas y comprobadas, y el modelo de MuJoCo sacado del CAD, en el que se comprobó que puede levantarse, agacharse, dar una patada, señalar y mirar; sigue la cabeza en Fusion. Empieza por
+**Estado:** arquitectura aprobada el 6 de diciembre de 2026, servos colocados sin choques, y las piezas de la pierna, el tronco y el brazo dibujadas y comprobadas con el recorrido de sus cables, y el modelo de MuJoCo sacado del CAD, en el que se comprobó que puede levantarse, agacharse, dar una patada, señalar y mirar. Es montable en el CAD, con su guía; falta la cabeza. Empieza por
 [PROJECT_HANDOFF.md](PROJECT_HANDOFF.md).
 
 ## Plan
 
-1. Requisitos.
-2. Diseño en Autodesk Fusion.
-3. Modelo en MuJoCo.
-4. Aprendizaje por refuerzo en mjlab, en paralelo con el montaje.
-5. Robot físico.
+1. Investigación: referencias y servo medido.
+2. Definición: requisitos.
+3. Diseño: arquitectura.
+4. CAD (actual).
+5. Simulación en MuJoCo.
+6. Imprimir y montar las piernas y el tronco.
+7. Aprendizaje por refuerzo en mjlab, en paralelo con el montaje.
+8. Terminar el montaje y probar.
 
 Detalle en [ROADMAP.md](ROADMAP.md).
 

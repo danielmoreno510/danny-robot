@@ -34,9 +34,9 @@
     <light pos="0 -0.5 1" dir="0 0.371391 -0.928477"/>
     <body name="torso">
       <joint name="base" type="free"/>
-      <geom name="tubo del tronco" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.85 0.85 0.82 1" mass="0.0549953" mesh="tubo_del_tronco"/>
-      <geom name="tapa delantera del tronco" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.85 0.85 0.82 1" mass="0.00756757" mesh="tapa_delantera_del_tronco"/>
-      <geom name="tapa trasera del tronco" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.85 0.85 0.82 1" mass="0.00756757" mesh="tapa_trasera_del_tronco"/>
+      <geom name="tubo del tronco" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.85 0.85 0.82 1" mass="0.0545723" mesh="tubo_del_tronco"/>
+      <geom name="tapa delantera del tronco" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.85 0.85 0.82 1" mass="0.00876899" mesh="tapa_delantera_del_tronco"/>
+      <geom name="tapa trasera del tronco" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.85 0.85 0.82 1" mass="0.00823813" mesh="tapa_trasera_del_tronco"/>
       <geom name="servo left hip_yaw" size="0.017 0.01 0.0115" pos="-0.0075 0.028 0.184" type="box" contype="0" conaffinity="0" group="1" rgba="0.1 0.1 0.12 1" mass="0.024"/>
       <geom name="servo right hip_yaw" size="0.017 0.01 0.0115" pos="-0.0075 -0.028 0.184" type="box" contype="0" conaffinity="0" group="1" rgba="0.1 0.1 0.12 1" mass="0.024"/>
       <geom name="servo left shoulder_pitch" size="0.017 0.0115 0.01" pos="-0.0075 0.0265 0.248" type="box" contype="0" conaffinity="0" group="1" rgba="0.1 0.1 0.12 1" mass="0.024"/>
@@ -44,7 +44,12 @@
       <geom name="servo neck_yaw" size="0.017 0.01 0.0115" pos="-0.0075 0 0.2465" type="box" contype="0" conaffinity="0" group="1" rgba="0.1 0.1 0.12 1" mass="0.024"/>
       <geom name="batería 2S 1000 mAh" size="0.0175 0.035 0.0075" pos="-0.004 0 0.2059" type="box" contype="0" conaffinity="0" group="1" rgba="0.2 0.35 0.7 1" mass="0.06"/>
       <geom name="Orange Pi con disipador" size="0.006 0.0325 0.016" pos="0.026 0 0.224" type="box" contype="0" conaffinity="0" group="1" rgba="0.1 0.5 0.25 1" mass="0.02"/>
-      <geom name="resto del tronco: electrónica, cables y tornillos" size="0.008 0.008 0.008" pos="0 0 0.245" type="box" contype="0" conaffinity="0" group="1" rgba="0.6 0.3 0.2 0.4" mass="0.0759696"/>
+      <geom name="IMU" size="0.0089 0.0127 0.0015" pos="0 0 0.1765" type="box" contype="0" conaffinity="0" group="1" rgba="0.1 0.5 0.25 1" mass="0.003"/>
+      <geom name="placa del bus" size="0.01 0.015 0.006" pos="0.021 0 0.178" type="box" contype="0" conaffinity="0" group="1" rgba="0.1 0.5 0.25 1" mass="0.003"/>
+      <geom name="regulador de 5 V" size="0.011 0.0085 0.003" pos="0.0215 -0.024 0.175" type="box" contype="0" conaffinity="0" group="1" rgba="0.1 0.5 0.25 1" mass="0.005"/>
+      <geom name="interruptor" size="0.009 0.0105 0.0075" pos="0.024 0.022 0.2485" type="box" contype="0" conaffinity="0" group="1" rgba="0.1 0.5 0.25 1" mass="0.005"/>
+      <geom name="conector de la batería" size="0.0026 0.016 0.0051" pos="-0.0254 0 0.2197" type="box" contype="0" conaffinity="0" group="1" rgba="0.1 0.5 0.25 1" mass="0"/>
+      <geom name="resto del tronco: cables y tornillos" size="0.008 0.008 0.008" pos="0 0 0.245" type="box" contype="0" conaffinity="0" group="1" rgba="0.6 0.3 0.2 0.4" mass="0.0600206"/>
       <geom name="choque left_hip_yaw caja" size="0.017 0.01 0.0115" pos="-0.0075 0.028 0.184" type="box" group="3" friction="0.8 0.01 0.001" rgba="1 0.2 0.2 0.3" mass="0"/>
       <geom name="choque right_hip_yaw caja" size="0.017 0.01 0.0115" pos="-0.0075 -0.028 0.184" type="box" group="3" friction="0.8 0.01 0.001" rgba="1 0.2 0.2 0.3" mass="0"/>
       <geom name="choque left_shoulder_pitch caja" size="0.017 0.0115 0.01" pos="-0.0075 0.0265 0.248" type="box" group="3" friction="0.8 0.01 0.001" rgba="1 0.2 0.2 0.3" mass="0"/>
@@ -66,14 +71,14 @@
         <geom name="choque left_hip_roll travesaño" size="0.017 0.008 0.00125" pos="-0.039 0 -0.01845" type="box" group="3" friction="0.8 0.01 0.001" rgba="1 0.2 0.2 0.3" mass="0"/>
         <body name="left_hip_roll" pos="-0.039 0 -0.035">
           <joint name="left_hip_roll" range="-0.6 0.6" armature="0.00162996" damping="0.0678561" frictionloss="0.0107449" axis="1 0 0" limited="true"/>
-          <geom name="bloque de cadera izquierda" pos="0.039 -0.028 -0.149" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.85 0.85 0.82 1" mass="0.0107151" mesh="bloque_de_cadera_izquierda"/>
+          <geom name="bloque de cadera izquierda" pos="0.039 -0.028 -0.149" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.85 0.85 0.82 1" mass="0.009099" mesh="bloque_de_cadera_izquierda"/>
           <geom name="servo left hip_roll" size="0.0115 0.01 0.017" pos="0 0 -0.0075" type="box" contype="0" conaffinity="0" group="1" rgba="0.1 0.1 0.12 1" mass="0.024"/>
           <geom name="servo left hip_pitch" size="0.01 0.0115 0.017" pos="0.039 0 -0.0085" type="box" contype="0" conaffinity="0" group="1" rgba="0.1 0.1 0.12 1" mass="0.024"/>
           <geom name="choque left_hip_roll caja" size="0.0115 0.01 0.017" pos="0 0 -0.0075" type="box" group="3" friction="0.8 0.01 0.001" rgba="1 0.2 0.2 0.3" mass="0"/>
           <geom name="choque left_hip_pitch caja" size="0.01 0.0115 0.017" pos="0.039 0 -0.0085" type="box" group="3" friction="0.8 0.01 0.001" rgba="1 0.2 0.2 0.3" mass="0"/>
           <body name="left_thigh" pos="0.039 0 -0.016">
             <joint name="left_hip_pitch" range="-1.8 0.8" armature="0.00162996" damping="0.0678561" frictionloss="0.0107449" axis="0 1 0" limited="true"/>
-            <geom name="muslo izquierda" pos="0 -0.028 -0.133" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.85 0.85 0.82 1" mass="0.00644422" mesh="muslo_izquierda"/>
+            <geom name="muslo izquierda" pos="0 -0.028 -0.133" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.85 0.85 0.82 1" mass="0.00620431" mesh="muslo_izquierda"/>
             <geom name="servo left knee" size="0.01 0.0115 0.017" pos="0 0 -0.0355" type="box" contype="0" conaffinity="0" group="1" rgba="0.1 0.1 0.12 1" mass="0.024"/>
             <geom name="choque left_hip_pitch brazo+" size="0.008 0.00125 0.0129" pos="0 0.01575 -0.0049" type="box" group="3" friction="0.8 0.01 0.001" rgba="1 0.2 0.2 0.3" mass="0"/>
             <geom name="choque left_hip_pitch brazo-" size="0.008 0.00125 0.0129" pos="0 -0.01575 -0.0049" type="box" group="3" friction="0.8 0.01 0.001" rgba="1 0.2 0.2 0.3" mass="0"/>
@@ -89,7 +94,7 @@
               <geom name="choque left_lomo de la espinilla" size="0.00125 0.017 0.0066" pos="-0.00925 0 -0.0331" type="box" group="3" friction="0.8 0.01 0.001" rgba="1 0.2 0.2 0.3" mass="0"/>
               <body name="left_ankle" pos="0 0 -0.055">
                 <joint name="left_ankle_pitch" range="-1.05 1" armature="0.00162996" damping="0.0678561" frictionloss="0.0107449" axis="0 1 0" limited="true"/>
-                <geom name="bloque de tobillo izquierda" pos="0 -0.028 -0.035" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.85 0.85 0.82 1" mass="0.0103087" mesh="bloque_de_tobillo_izquierda"/>
+                <geom name="bloque de tobillo izquierda" pos="0 -0.028 -0.035" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.85 0.85 0.82 1" mass="0.00880259" mesh="bloque_de_tobillo_izquierda"/>
                 <geom name="servo left ankle_pitch" size="0.01 0.0115 0.017" pos="0 0 -0.0075" type="box" contype="0" conaffinity="0" group="1" rgba="0.1 0.1 0.12 1" mass="0.024"/>
                 <geom name="servo left ankle_roll" size="0.0115 0.01 0.017" pos="0.034 0 -0.0085" type="box" contype="0" conaffinity="0" group="1" rgba="0.1 0.1 0.12 1" mass="0.024"/>
                 <geom name="choque left_ankle_pitch caja" size="0.01 0.0115 0.017" pos="0 0 -0.0075" type="box" group="3" friction="0.8 0.01 0.001" rgba="1 0.2 0.2 0.3" mass="0"/>
@@ -110,13 +115,13 @@
       </body>
       <body name="left_shoulder" pos="0 0.0265 0.248">
         <joint name="left_shoulder_pitch" range="-3.1 1" armature="0.00162996" damping="0.0678561" frictionloss="0.0107449" axis="0 1 0" limited="true"/>
-        <geom name="eslabón de hombro izquierda" pos="0 -0.0265 -0.248" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.85 0.85 0.82 1" mass="0.00565161" mesh="eslabon_de_hombro_izquierda"/>
-        <geom name="servo left shoulder_roll" size="0.0115 0.01 0.017" pos="0 0.028 0" type="box" contype="0" conaffinity="0" group="1" rgba="0.1 0.1 0.12 1" mass="0.024"/>
-        <geom name="choque left_shoulder_pitch placa" size="0.01 0.00125 0.01" pos="0 0.01575 0" type="box" group="3" friction="0.8 0.01 0.001" rgba="1 0.2 0.2 0.3" mass="0"/>
-        <geom name="choque left_shoulder_roll caja" size="0.0115 0.01 0.017" pos="0 0.028 0" type="box" group="3" friction="0.8 0.01 0.001" rgba="1 0.2 0.2 0.3" mass="0"/>
-        <body name="left_arm" pos="0 0.028 -0.0075">
+        <geom name="eslabón de hombro izquierda" pos="0 -0.0265 -0.248" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.85 0.85 0.82 1" mass="0.00599947" mesh="eslabon_de_hombro_izquierda"/>
+        <geom name="servo left shoulder_roll" size="0.0115 0.01 0.017" pos="0 0.031 0" type="box" contype="0" conaffinity="0" group="1" rgba="0.1 0.1 0.12 1" mass="0.024"/>
+        <geom name="choque left_shoulder_pitch placa" size="0.01 0.00125 0.01" pos="0 0.01875 0" type="box" group="3" friction="0.8 0.01 0.001" rgba="1 0.2 0.2 0.3" mass="0"/>
+        <geom name="choque left_shoulder_roll caja" size="0.0115 0.01 0.017" pos="0 0.031 0" type="box" group="3" friction="0.8 0.01 0.001" rgba="1 0.2 0.2 0.3" mass="0"/>
+        <body name="left_arm" pos="0 0.031 -0.0075">
           <joint name="left_shoulder_roll" range="-0.1 1.6" armature="0.00162996" damping="0.0678561" frictionloss="0.0107449" axis="1 0 0" limited="true"/>
-          <geom name="brazo izquierda" pos="0 -0.0545 -0.2405" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.85 0.85 0.82 1" mass="0.0146347" mesh="brazo_izquierda"/>
+          <geom name="brazo izquierda" pos="0 -0.0575 -0.2405" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.85 0.85 0.82 1" mass="0.0146347" mesh="brazo_izquierda"/>
           <geom name="choque left_shoulder_roll brazo+" size="0.00125 0.008 0.0129" pos="0.01575 0 -0.0049" type="box" group="3" friction="0.8 0.01 0.001" rgba="1 0.2 0.2 0.3" mass="0"/>
           <geom name="choque left_shoulder_roll brazo-" size="0.00125 0.008 0.0129" pos="-0.01575 0 -0.0049" type="box" group="3" friction="0.8 0.01 0.001" rgba="1 0.2 0.2 0.3" mass="0"/>
           <geom name="choque left_shoulder_roll travesaño" size="0.017 0.008 0.00125" pos="0 0 -0.01655" type="box" group="3" friction="0.8 0.01 0.001" rgba="1 0.2 0.2 0.3" mass="0"/>
@@ -132,14 +137,14 @@
         <geom name="choque right_hip_roll travesaño" size="0.017 0.008 0.00125" pos="-0.039 0 -0.01845" type="box" group="3" friction="0.8 0.01 0.001" rgba="1 0.2 0.2 0.3" mass="0"/>
         <body name="right_hip_roll" pos="-0.039 0 -0.035">
           <joint name="right_hip_roll" range="-0.6 0.6" armature="0.00162996" damping="0.0678561" frictionloss="0.0107449" axis="-1 0 0" limited="true"/>
-          <geom name="bloque de cadera derecha" pos="0.039 0.028 -0.149" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.85 0.85 0.82 1" mass="0.0107151" mesh="bloque_de_cadera_derecha"/>
+          <geom name="bloque de cadera derecha" pos="0.039 0.028 -0.149" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.85 0.85 0.82 1" mass="0.009099" mesh="bloque_de_cadera_derecha"/>
           <geom name="servo right hip_roll" size="0.0115 0.01 0.017" pos="0 0 -0.0075" type="box" contype="0" conaffinity="0" group="1" rgba="0.1 0.1 0.12 1" mass="0.024"/>
           <geom name="servo right hip_pitch" size="0.01 0.0115 0.017" pos="0.039 0 -0.0085" type="box" contype="0" conaffinity="0" group="1" rgba="0.1 0.1 0.12 1" mass="0.024"/>
           <geom name="choque right_hip_roll caja" size="0.0115 0.01 0.017" pos="0 0 -0.0075" type="box" group="3" friction="0.8 0.01 0.001" rgba="1 0.2 0.2 0.3" mass="0"/>
           <geom name="choque right_hip_pitch caja" size="0.01 0.0115 0.017" pos="0.039 0 -0.0085" type="box" group="3" friction="0.8 0.01 0.001" rgba="1 0.2 0.2 0.3" mass="0"/>
           <body name="right_thigh" pos="0.039 0 -0.016">
             <joint name="right_hip_pitch" range="-1.8 0.8" armature="0.00162996" damping="0.0678561" frictionloss="0.0107449" axis="0 1 0" limited="true"/>
-            <geom name="muslo derecha" pos="0 0.028 -0.133" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.85 0.85 0.82 1" mass="0.00644422" mesh="muslo_derecha"/>
+            <geom name="muslo derecha" pos="0 0.028 -0.133" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.85 0.85 0.82 1" mass="0.00620431" mesh="muslo_derecha"/>
             <geom name="servo right knee" size="0.01 0.0115 0.017" pos="0 0 -0.0355" type="box" contype="0" conaffinity="0" group="1" rgba="0.1 0.1 0.12 1" mass="0.024"/>
             <geom name="choque right_hip_pitch brazo+" size="0.008 0.00125 0.0129" pos="0 0.01575 -0.0049" type="box" group="3" friction="0.8 0.01 0.001" rgba="1 0.2 0.2 0.3" mass="0"/>
             <geom name="choque right_hip_pitch brazo-" size="0.008 0.00125 0.0129" pos="0 -0.01575 -0.0049" type="box" group="3" friction="0.8 0.01 0.001" rgba="1 0.2 0.2 0.3" mass="0"/>
@@ -155,7 +160,7 @@
               <geom name="choque right_lomo de la espinilla" size="0.00125 0.017 0.0066" pos="-0.00925 0 -0.0331" type="box" group="3" friction="0.8 0.01 0.001" rgba="1 0.2 0.2 0.3" mass="0"/>
               <body name="right_ankle" pos="0 0 -0.055">
                 <joint name="right_ankle_pitch" range="-1.05 1" armature="0.00162996" damping="0.0678561" frictionloss="0.0107449" axis="0 1 0" limited="true"/>
-                <geom name="bloque de tobillo derecha" pos="0 0.028 -0.035" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.85 0.85 0.82 1" mass="0.0103087" mesh="bloque_de_tobillo_derecha"/>
+                <geom name="bloque de tobillo derecha" pos="0 0.028 -0.035" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.85 0.85 0.82 1" mass="0.00880259" mesh="bloque_de_tobillo_derecha"/>
                 <geom name="servo right ankle_pitch" size="0.01 0.0115 0.017" pos="0 0 -0.0075" type="box" contype="0" conaffinity="0" group="1" rgba="0.1 0.1 0.12 1" mass="0.024"/>
                 <geom name="servo right ankle_roll" size="0.0115 0.01 0.017" pos="0.034 0 -0.0085" type="box" contype="0" conaffinity="0" group="1" rgba="0.1 0.1 0.12 1" mass="0.024"/>
                 <geom name="choque right_ankle_pitch caja" size="0.01 0.0115 0.017" pos="0 0 -0.0075" type="box" group="3" friction="0.8 0.01 0.001" rgba="1 0.2 0.2 0.3" mass="0"/>
@@ -176,13 +181,13 @@
       </body>
       <body name="right_shoulder" pos="0 -0.0265 0.248">
         <joint name="right_shoulder_pitch" range="-3.1 1" armature="0.00162996" damping="0.0678561" frictionloss="0.0107449" axis="0 1 0" limited="true"/>
-        <geom name="eslabón de hombro derecha" pos="0 0.0265 -0.248" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.85 0.85 0.82 1" mass="0.00565161" mesh="eslabon_de_hombro_derecha"/>
-        <geom name="servo right shoulder_roll" size="0.0115 0.01 0.017" pos="0 -0.028 0" type="box" contype="0" conaffinity="0" group="1" rgba="0.1 0.1 0.12 1" mass="0.024"/>
-        <geom name="choque right_shoulder_pitch placa" size="0.01 0.00125 0.01" pos="0 -0.01575 0" type="box" group="3" friction="0.8 0.01 0.001" rgba="1 0.2 0.2 0.3" mass="0"/>
-        <geom name="choque right_shoulder_roll caja" size="0.0115 0.01 0.017" pos="0 -0.028 0" type="box" group="3" friction="0.8 0.01 0.001" rgba="1 0.2 0.2 0.3" mass="0"/>
-        <body name="right_arm" pos="0 -0.028 -0.0075">
+        <geom name="eslabón de hombro derecha" pos="0 0.0265 -0.248" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.85 0.85 0.82 1" mass="0.00599947" mesh="eslabon_de_hombro_derecha"/>
+        <geom name="servo right shoulder_roll" size="0.0115 0.01 0.017" pos="0 -0.031 0" type="box" contype="0" conaffinity="0" group="1" rgba="0.1 0.1 0.12 1" mass="0.024"/>
+        <geom name="choque right_shoulder_pitch placa" size="0.01 0.00125 0.01" pos="0 -0.01875 0" type="box" group="3" friction="0.8 0.01 0.001" rgba="1 0.2 0.2 0.3" mass="0"/>
+        <geom name="choque right_shoulder_roll caja" size="0.0115 0.01 0.017" pos="0 -0.031 0" type="box" group="3" friction="0.8 0.01 0.001" rgba="1 0.2 0.2 0.3" mass="0"/>
+        <body name="right_arm" pos="0 -0.031 -0.0075">
           <joint name="right_shoulder_roll" range="-0.1 1.6" armature="0.00162996" damping="0.0678561" frictionloss="0.0107449" axis="-1 0 0" limited="true"/>
-          <geom name="brazo derecha" pos="0 0.0545 -0.2405" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.85 0.85 0.82 1" mass="0.0146347" mesh="brazo_derecha"/>
+          <geom name="brazo derecha" pos="0 0.0575 -0.2405" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.85 0.85 0.82 1" mass="0.0146347" mesh="brazo_derecha"/>
           <geom name="choque right_shoulder_roll brazo+" size="0.00125 0.008 0.0129" pos="0.01575 0 -0.0049" type="box" group="3" friction="0.8 0.01 0.001" rgba="1 0.2 0.2 0.3" mass="0"/>
           <geom name="choque right_shoulder_roll brazo-" size="0.00125 0.008 0.0129" pos="-0.01575 0 -0.0049" type="box" group="3" friction="0.8 0.01 0.001" rgba="1 0.2 0.2 0.3" mass="0"/>
           <geom name="choque right_shoulder_roll travesaño" size="0.017 0.008 0.00125" pos="0 0 -0.01655" type="box" group="3" friction="0.8 0.01 0.001" rgba="1 0.2 0.2 0.3" mass="0"/>

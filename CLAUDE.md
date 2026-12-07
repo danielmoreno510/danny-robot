@@ -21,7 +21,7 @@ estabilidad ni viabilidad de motores, y no inviertas en animaciones a mano que s
    módulos: un script de análisis nunca importa de otro.
 5. **Python 3.12**, siempre con el `.venv` del proyecto.
 6. **Commit y push solo cuando el usuario lo pida.**
-7. **Avisar al terminar cada etapa**, con implementación, validación reproducible y documentación.
+7. **Avisar al terminar cada fase**, con implementación, validación reproducible y documentación.
 8. **Dejar el relevo escrito** en `PROJECT_HANDOFF.md`: debe poder seguirse desde otro chat u otra
    computadora.
 9. **Preguntar** cuando falte información que solo tenga el usuario, y avisar de lo que se le pase.
@@ -36,11 +36,11 @@ estabilidad ni viabilidad de motores, y no inviertas en animaciones a mano que s
 - Unidades SI; ejes REP-103.
 - Las cifras de la documentación salen de `results/`, nunca de memoria. Las estimaciones se marcan.
 - **No compres nada sin aprobación.**
-- Audita de forma independiente al cerrar cada etapa.
+- Audita de forma independiente al cerrar cada fase.
 
 ## Estado actual
 
-Arquitectura aprobada el 6 de diciembre de 2026 y servos colocados sin choques ([architecture.md](documentation/architecture.md)); etapa
-2.2, CAD de cada pieza en Fusion: piezas de la pierna, el tronco y el brazo hechas ([printed-parts.md](documentation/printed-parts.md)), y modelo de MuJoCo exportado, en el que M2 a M5 son posibles (etapa 3.2, [robot-model.md](documentation/robot-model.md)). El entrenamiento, etapa 4, lo hace un
+Arquitectura aprobada el 6 de diciembre de 2026 y servos colocados sin choques ([architecture.md](documentation/architecture.md)); fase
+4 de 8, CAD: piezas de la pierna, el tronco y el brazo hechas, con el recorrido de sus cables ([printed-parts.md](documentation/printed-parts.md)), y modelo de MuJoCo exportado, en el que M2 a M5 son posibles (paso 5.2, [robot-model.md](documentation/robot-model.md)). Es montable en el CAD, con su guía ([assembly.md](documentation/assembly.md), pasos 4.5 a 4.7); lo siguiente es imprimir la pieza de prueba (un muslo, paso 6.1) y después las piernas y el tronco. El entrenamiento, fase 7, lo hace un
 amigo del dueño en su computadora mientras el dueño monta: ver `documentation/training-setup.md`. Pautas de diseño en
 `documentation/design-guidelines.md`.

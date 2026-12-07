@@ -41,6 +41,10 @@ CABLE_EXIT_OUT = 0.0015  # fuera de la cara ancha, al bajar por ella (E)
 CABLE_EXIT_DROP = 0.006  # lo que baja por la cara ancha antes de irse (E)
 CABLE_CROSS_U = (HORN_RADIUS + 0.001, SOCKET_U[1])  # por donde cruza la cara el cable que no puede bajar por su lado: fuera del barrido de la bocina
 ARM_OUTER = SERVO_HALF_THICKNESS + HORN + WALL  # cara exterior de los brazos de la U, desde el plano medio del servo
+# Entre la pared del tronco y el eslabón de hombro, el cable del brazo da vueltas alrededor del resalte de la bocina al girar el hombro
+# pitch (4,1 rad): el eslabón se separa de la bocina esto más que en las demás articulaciones (7 de diciembre, opción A del dueño).
+CLEARANCE = 0.0005  # holgura entre piezas que se mueven una respecto a otra (E, tolerancia de impresión)
+SHOULDER_CABLE_GAP = 0.003
 
 # Medidas, en m
 LEG_Y = 0.028  # toda la pierna en el mismo plano; los pies quedan a 20 mm uno de otro
@@ -59,7 +63,7 @@ TORSO_BOTTOM_Z = TORSO_CENTER_Z - TORSO_HALF[2]
 TORSO_TOP_Z = TORSO_CENTER_Z + TORSO_HALF[2]
 SHELL_WALL = 0.002
 SHOULDER_PITCH = (0.0, TORSO_HALF[1] - SHELL_WALL - SERVO_HALF_THICKNESS, 0.248)  # la cara del servo toca la pared del tronco por dentro
-SHOULDER_ROLL = (0.0, SHOULDER_PITCH[1] + ARM_OUTER + 0.001 + SERVO_HALF_WIDTH, SHOULDER_PITCH[2] - 0.0075)
+SHOULDER_ROLL = (0.0, SHOULDER_PITCH[1] + ARM_OUTER + SHOULDER_CABLE_GAP + 0.001 + SERVO_HALF_WIDTH, SHOULDER_PITCH[2] - 0.0075)
 NECK_Z = TORSO_TOP_Z - SHELL_WALL - SERVO_HALF_THICKNESS
 HAND_Z = 0.118
 ARM_LENGTH = SHOULDER_PITCH[2] - HAND_Z  # 130 mm: la mano queda entre cadera y rodilla (decisión del dueño, 6 de diciembre)
@@ -84,6 +88,11 @@ LEG_JOINTS = ("hip_yaw", "hip_roll", "hip_pitch", "knee", "ankle_pitch", "ankle_
 ARM_JOINTS = ("shoulder_pitch", "shoulder_roll")
 SIDES = (("left", 1), ("right", -1))
 CENTERED = ("neck_yaw",)  # sin lado
+# ID de cada servo en el bus: las piernas usan los 12 que ya tienen ID (1 a 12, servo-hd1910.md), y brazos y cuello los nuevos
+SERVO_IDS = {"left_hip_yaw": 1, "left_hip_roll": 2, "left_hip_pitch": 3, "left_knee": 4, "left_ankle_pitch": 5, "left_ankle_roll": 6,
+             "right_hip_yaw": 7, "right_hip_roll": 8, "right_hip_pitch": 9, "right_knee": 10, "right_ankle_pitch": 11,
+             "right_ankle_roll": 12, "left_shoulder_pitch": 13, "left_shoulder_roll": 14, "right_shoulder_pitch": 15,
+             "right_shoulder_roll": 16, "neck_yaw": 17}
 
 
 @dataclass(frozen=True)
@@ -100,6 +109,7 @@ class Servo:
     spine: bool = False  # sin travesaño: los brazos se unen por el lomo
     free_side: tuple = ()  # hacia dónde da la cara de la bocina libre, la de las tomas del bus
     cable_edge: int = 0  # 0: cada cable baja por su cara ancha; ±1: los dos salen por ese borde (el otro da contra una pared)
+    lift: float = 0.0  # hueco de más entre la bocina y la placa de `plate_side`
 
 
 SERVOS = (
@@ -113,7 +123,7 @@ SERVOS = (
           free_side=(0, 1, 0)),
     Servo("ankle_roll", "ankle", "foot", (ANKLE_ROLL_X, LEG_Y, ANKLE_ROLL_Z), (0, 0, 1), gap=ANKLE_ROLL_Z - FOOT_PLATE, free_side=(1, 0, 0)),
     Servo("shoulder_pitch", "torso", "shoulder", SHOULDER_PITCH, (-1, 0, 0), plate_side=(0, 1, 0), free_side=(0, -1, 0),
-          cable_edge=-1),
+          cable_edge=-1, lift=SHOULDER_CABLE_GAP),
     Servo("shoulder_roll", "shoulder", "arm", SHOULDER_ROLL, (0, 0, 1), gap=0.0153, free_side=(-1, 0, 0)),
     Servo("neck_yaw", "torso", "head", (0.0, 0.0, NECK_Z), (-1, 0, 0), plate_side=(0, 0, 1), free_side=(0, 0, -1)),
 )
@@ -140,14 +150,14 @@ class Part:
 # Lo que no es servo. Piezas impresas: las de la pierna, el tronco, el hombro y el brazo, del CAD (printed_parts.py, PETG macizo; las comprueba check_printed_parts.py); el resto, estimadas (E)
 PARTS = (
     Part("eslabón de cadera yaw", 6.4, "{side}_hip_yaw", "CAD", "estructura impresa", per_side=True),
-    Part("bloque de cadera (roll y pitch)", 10.7, "{side}_hip_roll", "CAD", "estructura impresa", per_side=True),
-    Part("muslo", 6.4, "{side}_thigh", "CAD", "estructura impresa", per_side=True),
+    Part("bloque de cadera (roll y pitch)", 9.1, "{side}_hip_roll", "CAD", "estructura impresa", per_side=True),
+    Part("muslo", 6.2, "{side}_thigh", "CAD", "estructura impresa", per_side=True),
     Part("espinilla", 8.1, "{side}_shin", "CAD", "estructura impresa", per_side=True),
-    Part("bloque de tobillo (pitch y roll)", 10.3, "{side}_ankle", "CAD", "estructura impresa", per_side=True),
+    Part("bloque de tobillo (pitch y roll)", 8.8, "{side}_ankle", "CAD", "estructura impresa", per_side=True),
     Part("pie con suela de TPU", 14.4, "{side}_foot", "CAD", "estructura impresa", per_side=True),
-    Part("eslabón de hombro", 5.7, "{side}_shoulder", "CAD", "estructura impresa", per_side=True),
+    Part("eslabón de hombro", 6.0, "{side}_shoulder", "CAD", "estructura impresa", per_side=True),
     Part("brazo de 13 cm", 14.6, "{side}_arm", "CAD", "estructura impresa", per_side=True),
-    Part("carcasa del tronco (tubo y dos tapas)", 70.1, "torso", "CAD", "estructura impresa"),
+    Part("carcasa del tronco (tubo y dos tapas)", 71.6, "torso", "CAD", "estructura impresa"),
     Part("carcasa de la cabeza", 15, "head", "E", "estructura impresa"),
     Part("Orange Pi Zero 3W de 4 GB", 14, "torso", "V, reseñas", "electrónica, cables y tornillos"),
     Part("disipador del ordenador", 6, "torso", "E", "electrónica, cables y tornillos"),
@@ -161,11 +171,44 @@ PARTS = (
     Part("tornillos", 30, "torso", "E", "electrónica, cables y tornillos"),
 )
 
-# Lo que no es servo dentro del tronco: (nombre, centro, medias medidas), en m. Medidas típicas de tienda, sin la pieza en mano (E)
+@dataclass(frozen=True)
+class TorsoItem:
+    """Lo que no es servo dentro del tronco: caja en la postura cero (m), las piezas de `PARTS` que pesa y la pieza impresa a la que va
+    sujeto (la toca sin meterse en ella; con las demás, holgura). Medidas típicas de tienda, sin la pieza en mano (E)."""
+    name: str
+    center: tuple
+    half: tuple
+    parts: tuple = ()
+    mount: str = ""
+
+
+FLOOR_TOP = TORSO_BOTTOM_Z + SHELL_WALL
+SWITCH_CENTER = (0.024, 0.022, 0.2485)  # interruptor de balancín, tipo KCD11 (E)
+SWITCH_OPENING = ((SWITCH_CENTER[1] - 0.0095, SWITCH_CENTER[1] + 0.0095), (SWITCH_CENTER[2] - 0.0065, SWITCH_CENTER[2] + 0.0065))  # (y, z), m: hueco de 19 × 13 mm en la tapa delantera
+FRONT_WINDOW_TOP = 0.238  # la ventana de la tapa delantera acaba por debajo del interruptor
+BATTERY_OUT = 0.05  # m que se desliza la batería hacia atrás para sacarla
+
 TORSO_CONTENTS = (
-    # sobre las cajas de cadera yaw, por encima de la salida del cable de su bocina libre, con 0,5 mm de holgura
-    ("batería 2S 1000 mAh", (-0.004, 0.0, HIP_YAW_Z + CASE_FACE + CABLE_EXIT_HEIGHT + 0.0005 + 0.0075), (0.0175, 0.035, 0.0075)),
-    ("Orange Pi con disipador", (0.026, 0.0, TORSO_CENTER_Z + 0.009), (0.006, 0.0325, 0.016)),
+    # sobre las cajas de cadera yaw, por encima de la salida del cable de su bocina libre, con 0,5 mm de holgura; apoyada en las guías
+    # del tubo y sujeta por detrás con los topes de la tapa trasera, que se quita para sacarla
+    TorsoItem("batería 2S 1000 mAh", (-0.004, 0.0, HIP_YAW_Z + CASE_FACE + CABLE_EXIT_HEIGHT + 0.0005 + 0.0075), (0.0175, 0.035, 0.0075),
+              mount="tubo del tronco"),
+    TorsoItem("Orange Pi con disipador", (0.026, 0.0, TORSO_CENTER_Z + 0.009), (0.006, 0.0325, 0.016),
+              ("Orange Pi Zero 3W de 4 GB", "disipador del ordenador")),
+    # en el centro de la pelvis, pegada con 3 mm de cinta de espuma (la caja es la placa de 25,4 × 17,8 mm con sus chips, Adafruit 4754)
+    TorsoItem("IMU", (0.0, 0.0, FLOOR_TOP + 0.0045), (0.0089, 0.0127, 0.0015), ("IMU BNO085 en placa",)),
+    # placa de 20 × 30 mm pegada con cinta de espuma, con las cinco tomas del bus encima y las clavijas puestas: reparte la batería
+    TorsoItem("placa del bus", (0.021, 0.0, FLOOR_TOP + 0.006), (0.010, 0.015, 0.006), ("adaptador del bus de servos (semidúplex)",),
+              "tubo del tronco"),
+    TorsoItem("regulador de 5 V", (0.0215, -0.024, FLOOR_TOP + 0.003), (0.011, 0.0085, 0.003), ("regulador de 5 V y 3 A",),
+              "tubo del tronco"),
+    # de balancín de 10 A, encajado en la tapa delantera por encima de la Orange Pi: delante del tronco no se mueve nada (en el techo
+    # chocaría con la cabeza al girar); el cuerpo entra 18 mm con los terminales
+    TorsoItem("interruptor", SWITCH_CENTER, (0.009, 0.0105, 0.0075), ("interruptor y conector de batería",),
+              "tapa delantera del tronco"),
+    # XT30 de la batería con su pareja, detrás de ella y por encima de su camino de salida: el cable de la batería sube hasta él, y el
+    # del robot sigue por arriba; se desenchufa antes de sacarla
+    TorsoItem("conector de la batería", (-0.0254, 0.0, 0.2197), (0.0026, 0.016, 0.0051)),
 )
 
 
@@ -230,7 +273,7 @@ def servo_boxes(servo, sign):
               *box((-SERVO_HALF_THICKNESS, SERVO_HALF_THICKNESS), (-SERVO_SHORT_END, SERVO_LONG_END), width))]
     if servo.plate_side:
         side = 1 if np.dot(mirror(servo.plate_side, sign), axis) > 0 else -1
-        a_range = sorted((side * (SERVO_HALF_THICKNESS + HORN), side * ARM_OUTER))
+        a_range = sorted((side * (SERVO_HALF_THICKNESS + HORN + servo.lift), side * (ARM_OUTER + servo.lift)))
         boxes.append(("placa", servo.bracket_body, *box(a_range, width, width)))
     else:
         for side, label in ((1, "brazo+"), (-1, "brazo-")):

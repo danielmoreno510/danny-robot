@@ -13,49 +13,50 @@
  "cumple": true,
  "posturas": [
   {
-   "hip_pitch": 0.5457344647085345,
-   "knee": 2.4,
+   "hip_pitch": 0.4104788248654002,
+   "knee": 2.3661940197433924,
    "ankle_pitch": -1.05,
-   "shoulder_pitch": -1.658885489683076,
-   "shoulder_roll": 1.4894785974580642,
-   "s": 0.6587278975716745
+   "shoulder_pitch": -0.3058550939398029,
+   "shoulder_roll": 1.6,
+   "s": 0.2589053142408397
   },
   {
    "hip_pitch": -1.8,
-   "knee": 0.020498448824700165,
-   "ankle_pitch": -0.948669105566597,
-   "shoulder_pitch": -1.7205915158073168,
-   "shoulder_roll": 0.2319457550133958,
-   "s": 0.6575170319710627
-  },
-  {
-   "hip_pitch": -0.43014413761111936,
-   "knee": 1.8139159812809396,
-   "ankle_pitch": -0.2558067393425219,
-   "shoulder_pitch": -0.6462614826164611,
+   "knee": 0.061110450444689934,
+   "ankle_pitch": -0.9014134838844241,
+   "shoulder_pitch": -2.0065021371927814,
    "shoulder_roll": -0.1,
-   "s": 0.2
+   "s": 0.5217155928964277
   },
   {
-   "hip_pitch": -0.12423087073247434,
-   "knee": 1.2266128489247363,
+   "hip_pitch": -0.9087325894607365,
+   "knee": 1.6745483269575927,
    "ankle_pitch": -1.05,
-   "shoulder_pitch": -1.0009460251814828,
+   "shoulder_pitch": -0.7099747447927497,
    "shoulder_roll": -0.1,
    "s": 0.2
   },
   {
-   "hip_pitch": -0.07852259888834337,
-   "knee": 0.5449765225798477,
-   "ankle_pitch": -0.47934542497202526,
-   "shoulder_pitch": 0.6417418969058732,
-   "shoulder_roll": 1.044940281038342,
+   "hip_pitch": 0.7516372407707315,
+   "knee": 0.7211391089410941,
+   "ankle_pitch": -1.05,
+   "shoulder_pitch": -0.622983805822623,
+   "shoulder_roll": 0.15100150569786233,
    "s": 0.2
+  },
+  {
+   "hip_pitch": 0.368414368624985,
+   "knee": 0.2945866463903545,
+   "ankle_pitch": -0.4983404018743287,
+   "shoulder_pitch": 0.6948554888378237,
+   "shoulder_roll": 1.0809851550419345,
+   "s": 0.4164190065150648
   }
  ],
  "puntuacion": {
   "mejor": 4.299,
   "por_semilla": [
+   3.61,
    4.299
   ]
  },
@@ -65,16 +66,144 @@
    "caidas": [
     {
      "cumple": true,
-     "angulo_a_la_meta_rad": 0.007,
+     "angulo_a_la_meta_rad": 0.02,
      "altura": 1.0,
      "otros_contactos": []
     },
     {
      "cumple": true,
-     "angulo_a_la_meta_rad": 0.014,
+     "angulo_a_la_meta_rad": 0.022,
      "altura": 1.0,
      "otros_contactos": []
     },
+    {
+     "cumple": true,
+     "angulo_a_la_meta_rad": 0.031,
+     "altura": 1.0,
+     "otros_contactos": []
+    },
+    {
+     "cumple": true,
+     "angulo_a_la_meta_rad": 0.018,
+     "altura": 1.0,
+     "otros_contactos": []
+    }
+   ]
+  },
+  "6 V": {
+   "cumple": false,
+   "caidas": [
+    {
+     "cumple": false,
+     "angulo_a_la_meta_rad": 1.622,
+     "altura": 0.171,
+     "otros_contactos": [
+      "choque carcasa",
+      "choque left_ankle_roll brazo+",
+      "choque right_ankle_roll brazo+"
+     ]
+    },
+    {
+     "cumple": false,
+     "angulo_a_la_meta_rad": 1.619,
+     "altura": 0.17,
+     "otros_contactos": [
+      "choque carcasa",
+      "choque left_ankle_roll brazo+",
+      "choque right_ankle_roll brazo+"
+     ]
+    },
+    {
+     "cumple": false,
+     "angulo_a_la_meta_rad": 1.621,
+     "altura": 0.17,
+     "otros_contactos": [
+      "choque carcasa",
+      "choque left_ankle_roll brazo+",
+      "choque right_ankle_roll brazo+"
+     ]
+    },
+    {
+     "cumple": false,
+     "angulo_a_la_meta_rad": 1.622,
+     "altura": 0.171,
+     "otros_contactos": [
+      "choque carcasa",
+      "choque left_ankle_roll brazo+",
+      "choque right_ankle_roll brazo+"
+     ]
+    }
+   ]
+  },
+  "8,4 V": {
+   "cumple": true,
+   "caidas": [
+    {
+     "cumple": true,
+     "angulo_a_la_meta_rad": 0.018,
+     "altura": 1.0,
+     "otros_contactos": []
+    },
+    {
+     "cumple": true,
+     "angulo_a_la_meta_rad": 0.019,
+     "altura": 1.0,
+     "otros_contactos": []
+    },
+    {
+     "cumple": true,
+     "angulo_a_la_meta_rad": 0.022,
+     "altura": 1.0,
+     "otros_contactos": []
+    },
+    {
+     "cumple": true,
+     "angulo_a_la_meta_rad": 0.007,
+     "altura": 1.0,
+     "otros_contactos": []
+    }
+   ]
+  },
+  "masa +10 %": {
+   "cumple": false,
+   "caidas": [
+    {
+     "cumple": false,
+     "angulo_a_la_meta_rad": 1.619,
+     "altura": 0.17,
+     "otros_contactos": [
+      "choque carcasa",
+      "choque left_ankle_roll brazo+",
+      "choque right_ankle_roll brazo+"
+     ]
+    },
+    {
+     "cumple": true,
+     "angulo_a_la_meta_rad": 0.023,
+     "altura": 1.0,
+     "otros_contactos": []
+    },
+    {
+     "cumple": false,
+     "angulo_a_la_meta_rad": 1.622,
+     "altura": 0.171,
+     "otros_contactos": [
+      "choque carcasa",
+      "choque left_ankle_roll brazo+",
+      "choque right_ankle_roll brazo+"
+     ]
+    },
+    {
+     "cumple": true,
+     "angulo_a_la_meta_rad": 0.026,
+     "altura": 1.0,
+     "otros_contactos": []
+    }
+   ]
+  },
+  "masa −10 %": {
+   "cumple": true,
+   "caidas": [
     {
      "cumple": true,
      "angulo_a_la_meta_rad": 0.02,
@@ -86,129 +215,18 @@
      "angulo_a_la_meta_rad": 0.019,
      "altura": 1.0,
      "otros_contactos": []
-    }
-   ]
-  },
-  "6 V": {
-   "cumple": false,
-   "caidas": [
-    {
-     "cumple": false,
-     "angulo_a_la_meta_rad": 1.632,
-     "altura": 0.175,
-     "otros_contactos": [
-      "choque carcasa",
-      "choque left_ankle_roll brazo+",
-      "choque right_ankle_roll brazo+"
-     ]
-    },
-    {
-     "cumple": false,
-     "angulo_a_la_meta_rad": 1.631,
-     "altura": 0.175,
-     "otros_contactos": [
-      "choque carcasa",
-      "choque left_ankle_roll brazo+",
-      "choque right_ankle_roll brazo+"
-     ]
-    },
-    {
-     "cumple": false,
-     "angulo_a_la_meta_rad": 1.632,
-     "altura": 0.175,
-     "otros_contactos": [
-      "choque carcasa",
-      "choque left_ankle_roll brazo+",
-      "choque right_ankle_roll brazo+"
-     ]
-    },
-    {
-     "cumple": false,
-     "angulo_a_la_meta_rad": 1.632,
-     "altura": 0.175,
-     "otros_contactos": [
-      "choque carcasa",
-      "choque left_ankle_roll brazo+",
-      "choque right_ankle_roll brazo+"
-     ]
-    }
-   ]
-  },
-  "masa +10 %": {
-   "cumple": false,
-   "caidas": [
-    {
-     "cumple": true,
-     "angulo_a_la_meta_rad": 0.005,
-     "altura": 1.0,
-     "otros_contactos": []
-    },
-    {
-     "cumple": false,
-     "angulo_a_la_meta_rad": 1.631,
-     "altura": 0.175,
-     "otros_contactos": [
-      "choque carcasa",
-      "choque left_ankle_roll brazo+",
-      "choque right_ankle_roll brazo+"
-     ]
-    },
-    {
-     "cumple": false,
-     "angulo_a_la_meta_rad": 1.632,
-     "altura": 0.175,
-     "otros_contactos": [
-      "choque carcasa",
-      "choque left_ankle_roll brazo+",
-      "choque right_ankle_roll brazo+"
-     ]
     },
     {
      "cumple": true,
-     "angulo_a_la_meta_rad": 0.021,
-     "altura": 1.0,
-     "otros_contactos": []
-    }
-   ]
-  },
-  "masa −10 %": {
-   "cumple": false,
-   "caidas": [
-    {
-     "cumple": false,
-     "angulo_a_la_meta_rad": 1.792,
-     "altura": 0.182,
-     "otros_contactos": [
-      "choque carcasa",
-      "choque left_hip_roll brazo-",
-      "choque left_hip_roll travesaño",
-      "choque right_hip_roll brazo-",
-      "choque right_hip_roll travesaño"
-     ]
-    },
-    {
-     "cumple": true,
-     "angulo_a_la_meta_rad": 0.007,
+     "angulo_a_la_meta_rad": 0.025,
      "altura": 1.0,
      "otros_contactos": []
     },
     {
      "cumple": true,
-     "angulo_a_la_meta_rad": 0.004,
+     "angulo_a_la_meta_rad": 0.022,
      "altura": 1.0,
      "otros_contactos": []
-    },
-    {
-     "cumple": false,
-     "angulo_a_la_meta_rad": 1.792,
-     "altura": 0.182,
-     "otros_contactos": [
-      "choque carcasa",
-      "choque left_hip_roll brazo-",
-      "choque left_hip_roll travesaño",
-      "choque right_hip_roll brazo-",
-      "choque right_hip_roll travesaño"
-     ]
     }
    ]
   },
@@ -216,27 +234,21 @@
    "cumple": false,
    "caidas": [
     {
-     "cumple": false,
-     "angulo_a_la_meta_rad": 1.792,
-     "altura": 0.182,
-     "otros_contactos": [
-      "choque carcasa",
-      "choque left_hip_roll brazo-",
-      "choque left_hip_roll travesaño",
-      "choque right_hip_roll brazo-",
-      "choque right_hip_roll travesaño"
-     ]
+     "cumple": true,
+     "angulo_a_la_meta_rad": 0.019,
+     "altura": 1.0,
+     "otros_contactos": []
     },
     {
      "cumple": true,
-     "angulo_a_la_meta_rad": 0.005,
+     "angulo_a_la_meta_rad": 0.019,
      "altura": 1.0,
      "otros_contactos": []
     },
     {
      "cumple": false,
-     "angulo_a_la_meta_rad": 1.633,
-     "altura": 0.175,
+     "angulo_a_la_meta_rad": 1.622,
+     "altura": 0.171,
      "otros_contactos": [
       "choque carcasa",
       "choque left_ankle_roll brazo+",
@@ -244,25 +256,31 @@
      ]
     },
     {
-     "cumple": false,
-     "angulo_a_la_meta_rad": 1.792,
-     "altura": 0.182,
-     "otros_contactos": [
-      "choque carcasa",
-      "choque left_hip_roll brazo-",
-      "choque left_hip_roll travesaño",
-      "choque right_hip_roll brazo-",
-      "choque right_hip_roll travesaño"
-     ]
+     "cumple": true,
+     "angulo_a_la_meta_rad": 0.023,
+     "altura": 1.0,
+     "otros_contactos": []
     }
    ]
   },
   "rozamiento 1,2": {
-   "cumple": false,
+   "cumple": true,
    "caidas": [
     {
      "cumple": true,
-     "angulo_a_la_meta_rad": 0.007,
+     "angulo_a_la_meta_rad": 0.036,
+     "altura": 1.0,
+     "otros_contactos": []
+    },
+    {
+     "cumple": true,
+     "angulo_a_la_meta_rad": 0.016,
+     "altura": 1.0,
+     "otros_contactos": []
+    },
+    {
+     "cumple": true,
+     "angulo_a_la_meta_rad": 0.028,
      "altura": 1.0,
      "otros_contactos": []
     },
@@ -271,28 +289,6 @@
      "angulo_a_la_meta_rad": 0.023,
      "altura": 1.0,
      "otros_contactos": []
-    },
-    {
-     "cumple": false,
-     "angulo_a_la_meta_rad": 1.632,
-     "altura": 0.174,
-     "otros_contactos": [
-      "choque carcasa",
-      "choque left_ankle_roll brazo+",
-      "choque right_ankle_roll brazo+"
-     ]
-    },
-    {
-     "cumple": false,
-     "angulo_a_la_meta_rad": 1.791,
-     "altura": 0.182,
-     "otros_contactos": [
-      "choque carcasa",
-      "choque left_hip_roll brazo-",
-      "choque left_hip_roll travesaño",
-      "choque right_hip_roll brazo-",
-      "choque right_hip_roll travesaño"
-     ]
     }
    ]
   }
@@ -300,6 +296,6 @@
  "error_al_azar_por_servo": {
   "desviacion_rad": 0.02,
   "intentos": 20,
-  "cumple_en": 4
+  "cumple_en": 14
  }
 }

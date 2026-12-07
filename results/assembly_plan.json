@@ -1,0 +1,522 @@
+{
+ "criterio": {
+  "destornillador_diametro_mm": 3.5,
+  "destornillador_largo_mm": 50.0,
+  "posturas": "cero y una de cada 4 del recorrido"
+ },
+ "tornillos": 112,
+ "uniones": 19,
+ "sin_orden_posible": [],
+ "orden": [
+  {
+   "pieza": "bloque de cadera",
+   "a": "servo de cadera roll",
+   "tornillos": {
+    "caja": 6
+   },
+   "se_mueve": [
+    "servo de cadera roll"
+   ],
+   "llega": "de la izquierda",
+   "antes_de_unir": [
+    "servo de cadera pitch"
+   ]
+  },
+  {
+   "pieza": "bloque de tobillo",
+   "a": "servo de tobillo roll",
+   "tornillos": {
+    "caja": 4
+   },
+   "se_mueve": [
+    "servo de tobillo roll"
+   ],
+   "llega": "de abajo",
+   "antes_de_unir": [
+    "servo de tobillo pitch"
+   ]
+  },
+  {
+   "pieza": "eslabón de cadera",
+   "a": "servo de cadera roll",
+   "tornillos": {
+    "bocina": 8,
+    "tornillo central de la bocina": 2
+   },
+   "se_mueve": [
+    "eslabón de cadera"
+   ],
+   "llega": "de la derecha",
+   "antes_de_unir": [
+    "servo de cadera pitch"
+   ]
+  },
+  {
+   "pieza": "muslo",
+   "a": "servo de rodilla",
+   "tornillos": {
+    "caja": 4
+   },
+   "se_mueve": [
+    "servo de rodilla"
+   ],
+   "llega": "de abajo",
+   "antes_de_unir": []
+  },
+  {
+   "pieza": "espinilla",
+   "a": "servo de rodilla",
+   "tornillos": {
+    "bocina": 8,
+    "tornillo central de la bocina": 2
+   },
+   "se_mueve": [
+    "espinilla"
+   ],
+   "llega": "de detrás",
+   "antes_de_unir": []
+  },
+  {
+   "pieza": "pie",
+   "a": "servo de tobillo roll",
+   "tornillos": {
+    "bocina": 8,
+    "tornillo central de la bocina": 2
+   },
+   "se_mueve": [
+    "pie"
+   ],
+   "llega": "de la derecha",
+   "antes_de_unir": [
+    "servo de tobillo pitch"
+   ]
+  },
+  {
+   "pieza": "bloque de tobillo",
+   "a": "servo de tobillo pitch",
+   "tornillos": {
+    "caja": 4
+   },
+   "se_mueve": [
+    "servo de tobillo pitch"
+   ],
+   "llega": "de arriba",
+   "antes_de_unir": []
+  },
+  {
+   "pieza": "espinilla",
+   "a": "servo de tobillo pitch",
+   "tornillos": {
+    "bocina": 8,
+    "tornillo central de la bocina": 2
+   },
+   "se_mueve": [
+    "espinilla",
+    "muslo",
+    "servo de rodilla"
+   ],
+   "llega": "de detrás",
+   "antes_de_unir": []
+  },
+  {
+   "pieza": "tapa delantera del tronco",
+   "a": "tubo del tronco",
+   "tornillos": {
+    "tapa": 2
+   },
+   "se_mueve": [
+    "tubo del tronco"
+   ],
+   "llega": "de detrás",
+   "antes_de_unir": []
+  },
+  {
+   "pieza": "tubo del tronco",
+   "a": "servo de cadera yaw",
+   "tornillos": {
+    "caja": 4
+   },
+   "se_mueve": [
+    "servo de cadera yaw"
+   ],
+   "llega": "de detrás",
+   "antes_de_unir": [
+    "interior del tronco",
+    "servo de hombro pitch"
+   ]
+  },
+  {
+   "pieza": "eslabón de cadera",
+   "a": "servo de cadera yaw",
+   "tornillos": {
+    "bocina": 4,
+    "tornillo central de la bocina": 1
+   },
+   "se_mueve": [
+    "servo de cadera yaw",
+    "tapa delantera del tronco",
+    "tubo del tronco"
+   ],
+   "llega": "de delante",
+   "antes_de_unir": [
+    "servo de cadera pitch"
+   ]
+  },
+  {
+   "pieza": "bloque de cadera",
+   "a": "servo de cadera pitch",
+   "tornillos": {
+    "caja": 4
+   },
+   "se_mueve": [
+    "servo de cadera pitch"
+   ],
+   "llega": "de abajo",
+   "antes_de_unir": [
+    "servo de cadera pitch derecha"
+   ]
+  },
+  {
+   "pieza": "muslo",
+   "a": "servo de cadera pitch",
+   "tornillos": {
+    "bocina": 8,
+    "tornillo central de la bocina": 2
+   },
+   "se_mueve": [
+    "bloque de cadera",
+    "eslabón de cadera",
+    "servo de cadera pitch",
+    "servo de cadera roll",
+    "servo de cadera yaw",
+    "tapa delantera del tronco",
+    "tubo del tronco"
+   ],
+   "llega": "de delante",
+   "antes_de_unir": [
+    "servo de cadera pitch derecha"
+   ]
+  },
+  {
+   "pieza": "tubo del tronco",
+   "a": "servo de hombro pitch",
+   "tornillos": {
+    "caja": 4
+   },
+   "se_mueve": [
+    "servo de hombro pitch"
+   ],
+   "llega": "de detrás, y derecha los últimos 8 mm",
+   "antes_de_unir": [
+    "eslabón de hombro",
+    "servo de hombro roll"
+   ]
+  },
+  {
+   "pieza": "eslabón de hombro",
+   "a": "servo de hombro pitch",
+   "tornillos": {
+    "bocina": 4,
+    "tornillo central de la bocina": 1
+   },
+   "se_mueve": [
+    "eslabón de hombro"
+   ],
+   "llega": "de la izquierda",
+   "antes_de_unir": [
+    "servo de hombro roll"
+   ]
+  },
+  {
+   "pieza": "eslabón de hombro",
+   "a": "servo de hombro roll",
+   "tornillos": {
+    "caja": 4
+   },
+   "se_mueve": [
+    "servo de hombro roll"
+   ],
+   "llega": "de la izquierda, y abajo los últimos 18 mm",
+   "antes_de_unir": []
+  },
+  {
+   "pieza": "brazo",
+   "a": "servo de hombro roll",
+   "tornillos": {
+    "bocina": 8,
+    "tornillo central de la bocina": 2
+   },
+   "se_mueve": [
+    "brazo"
+   ],
+   "llega": "de la izquierda",
+   "antes_de_unir": []
+  },
+  {
+   "pieza": "bloque de cadera derecha",
+   "a": "servo de cadera roll derecha",
+   "tornillos": {
+    "caja": 6
+   },
+   "se_mueve": [
+    "servo de cadera roll derecha"
+   ],
+   "llega": "de la derecha",
+   "antes_de_unir": [
+    "servo de cadera pitch derecha"
+   ]
+  },
+  {
+   "pieza": "bloque de tobillo derecha",
+   "a": "servo de tobillo roll derecha",
+   "tornillos": {
+    "caja": 4
+   },
+   "se_mueve": [
+    "servo de tobillo roll derecha"
+   ],
+   "llega": "de abajo",
+   "antes_de_unir": [
+    "servo de tobillo pitch derecha"
+   ]
+  },
+  {
+   "pieza": "eslabón de cadera derecha",
+   "a": "servo de cadera roll derecha",
+   "tornillos": {
+    "bocina": 8,
+    "tornillo central de la bocina": 2
+   },
+   "se_mueve": [
+    "eslabón de cadera derecha"
+   ],
+   "llega": "de la derecha",
+   "antes_de_unir": [
+    "servo de cadera pitch derecha"
+   ]
+  },
+  {
+   "pieza": "muslo derecha",
+   "a": "servo de rodilla derecha",
+   "tornillos": {
+    "caja": 4
+   },
+   "se_mueve": [
+    "servo de rodilla derecha"
+   ],
+   "llega": "de abajo",
+   "antes_de_unir": []
+  },
+  {
+   "pieza": "espinilla derecha",
+   "a": "servo de rodilla derecha",
+   "tornillos": {
+    "bocina": 8,
+    "tornillo central de la bocina": 2
+   },
+   "se_mueve": [
+    "espinilla derecha"
+   ],
+   "llega": "de detrás",
+   "antes_de_unir": []
+  },
+  {
+   "pieza": "pie derecha",
+   "a": "servo de tobillo roll derecha",
+   "tornillos": {
+    "bocina": 8,
+    "tornillo central de la bocina": 2
+   },
+   "se_mueve": [
+    "pie derecha"
+   ],
+   "llega": "de la derecha",
+   "antes_de_unir": [
+    "servo de tobillo pitch derecha"
+   ]
+  },
+  {
+   "pieza": "bloque de tobillo derecha",
+   "a": "servo de tobillo pitch derecha",
+   "tornillos": {
+    "caja": 4
+   },
+   "se_mueve": [
+    "servo de tobillo pitch derecha"
+   ],
+   "llega": "de arriba",
+   "antes_de_unir": []
+  },
+  {
+   "pieza": "espinilla derecha",
+   "a": "servo de tobillo pitch derecha",
+   "tornillos": {
+    "bocina": 8,
+    "tornillo central de la bocina": 2
+   },
+   "se_mueve": [
+    "espinilla derecha",
+    "muslo derecha",
+    "servo de rodilla derecha"
+   ],
+   "llega": "de detrás",
+   "antes_de_unir": []
+  },
+  {
+   "pieza": "brazo derecha",
+   "a": "servo de hombro roll derecha",
+   "tornillos": {
+    "bocina": 8,
+    "tornillo central de la bocina": 2
+   },
+   "se_mueve": [
+    "servo de hombro roll derecha"
+   ],
+   "llega": "de la izquierda",
+   "antes_de_unir": []
+  },
+  {
+   "pieza": "eslabón de cadera derecha",
+   "a": "servo de cadera yaw derecha",
+   "tornillos": {
+    "bocina": 4,
+    "tornillo central de la bocina": 1
+   },
+   "se_mueve": [
+    "servo de cadera yaw derecha"
+   ],
+   "llega": "de delante",
+   "antes_de_unir": [
+    "servo de cadera pitch derecha"
+   ]
+  },
+  {
+   "pieza": "bloque de cadera derecha",
+   "a": "servo de cadera pitch derecha",
+   "tornillos": {
+    "caja": 4
+   },
+   "se_mueve": [
+    "servo de cadera pitch derecha"
+   ],
+   "llega": "de abajo",
+   "antes_de_unir": [
+    "servo de cadera pitch"
+   ]
+  },
+  {
+   "pieza": "muslo derecha",
+   "a": "servo de cadera pitch derecha",
+   "tornillos": {
+    "bocina": 8,
+    "tornillo central de la bocina": 2
+   },
+   "se_mueve": [
+    "bloque de cadera derecha",
+    "eslabón de cadera derecha",
+    "servo de cadera pitch derecha",
+    "servo de cadera roll derecha",
+    "servo de cadera yaw derecha"
+   ],
+   "llega": "de delante",
+   "antes_de_unir": [
+    "servo de cadera pitch"
+   ]
+  },
+  {
+   "pieza": "tubo del tronco",
+   "a": "servo de cadera yaw derecha",
+   "tornillos": {
+    "caja": 4
+   },
+   "se_mueve": [
+    "bloque de cadera derecha",
+    "bloque de tobillo derecha",
+    "eslabón de cadera derecha",
+    "espinilla derecha",
+    "muslo derecha",
+    "pie derecha",
+    "servo de cadera pitch derecha",
+    "servo de cadera roll derecha",
+    "servo de cadera yaw derecha",
+    "servo de rodilla derecha",
+    "servo de tobillo pitch derecha",
+    "servo de tobillo roll derecha"
+   ],
+   "llega": "de detrás",
+   "antes_de_unir": [
+    "interior del tronco",
+    "servo de hombro pitch derecha"
+   ]
+  },
+  {
+   "pieza": "tubo del tronco",
+   "a": "servo de hombro pitch derecha",
+   "tornillos": {
+    "caja": 4
+   },
+   "se_mueve": [
+    "servo de hombro pitch derecha"
+   ],
+   "llega": "de detrás, y izquierda los últimos 8 mm",
+   "antes_de_unir": [
+    "eslabón de hombro derecha",
+    "servo de hombro roll derecha"
+   ]
+  },
+  {
+   "pieza": "tapa trasera del tronco",
+   "a": "tubo del tronco",
+   "tornillos": {
+    "tapa": 2
+   },
+   "se_mueve": [
+    "tapa trasera del tronco"
+   ],
+   "llega": "de detrás",
+   "antes_de_unir": []
+  },
+  {
+   "pieza": "tubo del tronco",
+   "a": "servo de cuello",
+   "tornillos": {
+    "caja": 4
+   },
+   "se_mueve": [
+    "servo de cuello"
+   ],
+   "llega": "de detrás, y abajo los últimos 8 mm",
+   "antes_de_unir": []
+  },
+  {
+   "pieza": "eslabón de hombro derecha",
+   "a": "servo de hombro pitch derecha",
+   "tornillos": {
+    "bocina": 4,
+    "tornillo central de la bocina": 1
+   },
+   "se_mueve": [
+    "eslabón de hombro derecha"
+   ],
+   "llega": "de la derecha",
+   "antes_de_unir": [
+    "servo de hombro roll derecha"
+   ]
+  },
+  {
+   "pieza": "eslabón de hombro derecha",
+   "a": "servo de hombro roll derecha",
+   "tornillos": {
+    "caja": 4
+   },
+   "se_mueve": [
+    "brazo derecha",
+    "servo de hombro roll derecha"
+   ],
+   "llega": "de la derecha, y abajo los últimos 18 mm",
+   "antes_de_unir": []
+  }
+ ],
+ "cumple": true,
+ "tapados_con_todo_lo_unido": []
+}
