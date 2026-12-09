@@ -1,0 +1,152 @@
+{
+  "masa_total_g": 813.7,
+  "objetivo_g": 800.0,
+  "limite_g": 900.0,
+  "grupos_g": {
+    "batería": 60.0,
+    "servos": 408.0,
+    "estructura impresa": 236.7,
+    "electrónica, cables y tornillos": 109.0
+  },
+  "piezas": [
+    {
+      "pieza": "servo HD-1910 con cable",
+      "unidades": 17,
+      "g": 408.0,
+      "fuente": "V"
+    },
+    {
+      "pieza": "eslabón de cadera yaw",
+      "unidades": 2,
+      "g": 12.8,
+      "fuente": "CAD"
+    },
+    {
+      "pieza": "bloque de cadera (roll y pitch)",
+      "unidades": 2,
+      "g": 17.6,
+      "fuente": "CAD"
+    },
+    {
+      "pieza": "muslo",
+      "unidades": 2,
+      "g": 12.0,
+      "fuente": "CAD"
+    },
+    {
+      "pieza": "espinilla",
+      "unidades": 2,
+      "g": 16.2,
+      "fuente": "CAD"
+    },
+    {
+      "pieza": "bloque de tobillo (pitch y roll)",
+      "unidades": 2,
+      "g": 17.0,
+      "fuente": "CAD"
+    },
+    {
+      "pieza": "pie con suela de TPU",
+      "unidades": 2,
+      "g": 28.8,
+      "fuente": "CAD"
+    },
+    {
+      "pieza": "eslabón de hombro",
+      "unidades": 2,
+      "g": 11.6,
+      "fuente": "CAD"
+    },
+    {
+      "pieza": "brazo de 13 cm",
+      "unidades": 2,
+      "g": 29.2,
+      "fuente": "CAD"
+    },
+    {
+      "pieza": "carcasa del tronco (tubo, dos tapas y placa de caderas)",
+      "unidades": 1,
+      "g": 76.5,
+      "fuente": "CAD"
+    },
+    {
+      "pieza": "carcasa de la cabeza",
+      "unidades": 1,
+      "g": 15,
+      "fuente": "E"
+    },
+    {
+      "pieza": "Orange Pi Zero 3W de 4 GB",
+      "unidades": 1,
+      "g": 14,
+      "fuente": "V, reseñas"
+    },
+    {
+      "pieza": "disipador del ordenador",
+      "unidades": 1,
+      "g": 6,
+      "fuente": "E"
+    },
+    {
+      "pieza": "cámara IMX219 con cable",
+      "unidades": 1,
+      "g": 5,
+      "fuente": "E"
+    },
+    {
+      "pieza": "IMU BNO085 en placa",
+      "unidades": 1,
+      "g": 3,
+      "fuente": "E"
+    },
+    {
+      "pieza": "micrófono, amplificador y altavoz de 20 mm",
+      "unidades": 1,
+      "g": 8,
+      "fuente": "E"
+    },
+    {
+      "pieza": "regulador de 5 V y 3 A",
+      "unidades": 1,
+      "g": 5,
+      "fuente": "E"
+    },
+    {
+      "pieza": "adaptador del bus de servos (semidúplex)",
+      "unidades": 1,
+      "g": 3,
+      "fuente": "E"
+    },
+    {
+      "pieza": "interruptor y conector de batería",
+      "unidades": 1,
+      "g": 5,
+      "fuente": "E"
+    },
+    {
+      "pieza": "cables",
+      "unidades": 1,
+      "g": 30,
+      "fuente": "E"
+    },
+    {
+      "pieza": "tornillos",
+      "unidades": 1,
+      "g": 30,
+      "fuente": "E"
+    }
+  ],
+  "energia": {
+    "servos_marcha_W": 6.18,
+    "margen_servos": 1.5,
+    "ordenador_W": 6.0,
+    "audio_y_sensores_W": 1.0,
+    "total_W": 17.05,
+    "necesaria_Wh": 7.1,
+    "bateria_Wh": 7.4,
+    "autonomia_min": 20.8
+  },
+  "cumple_masa": true,
+  "cumple_objetivo_masa": false,
+  "cumple_R1": true
+}

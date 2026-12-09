@@ -1,0 +1,224 @@
+{
+ "tarea": "girarse de boca arriba y levantarse",
+ "tension_de_busqueda_V": 6.0,
+ "condiciones": {
+  "nominal": {
+   "cumple": true,
+   "caidas_que_se_levantan": 4,
+   "caidas": 4,
+   "corriente_por_rama": {
+    "pierna izquierda": {
+     "pico_A": 1.64,
+     "rms_1s_A": 0.57
+    },
+    "pierna derecha": {
+     "pico_A": 1.63,
+     "rms_1s_A": 0.98
+    },
+    "brazo izquierdo": {
+     "pico_A": 1.02,
+     "rms_1s_A": 0.63
+    },
+    "brazo derecho": {
+     "pico_A": 1.38,
+     "rms_1s_A": 0.63
+    },
+    "cuello": {
+     "pico_A": 0.0,
+     "rms_1s_A": 0.0
+    },
+    "total": {
+     "pico_A": 3.91,
+     "rms_1s_A": 1.96
+    }
+   }
+  },
+  "6 V": {
+   "cumple": true,
+   "caidas_que_se_levantan": 4,
+   "caidas": 4,
+   "corriente_por_rama": {
+    "pierna izquierda": {
+     "pico_A": 1.64,
+     "rms_1s_A": 0.57
+    },
+    "pierna derecha": {
+     "pico_A": 1.63,
+     "rms_1s_A": 0.98
+    },
+    "brazo izquierdo": {
+     "pico_A": 1.02,
+     "rms_1s_A": 0.63
+    },
+    "brazo derecho": {
+     "pico_A": 1.38,
+     "rms_1s_A": 0.63
+    },
+    "cuello": {
+     "pico_A": 0.0,
+     "rms_1s_A": 0.0
+    },
+    "total": {
+     "pico_A": 3.91,
+     "rms_1s_A": 1.96
+    }
+   }
+  },
+  "8,4 V": {
+   "cumple": false,
+   "caidas_que_se_levantan": 0,
+   "caidas": 4,
+   "corriente_por_rama": {
+    "pierna izquierda": {
+     "pico_A": 1.68,
+     "rms_1s_A": 1.08
+    },
+    "pierna derecha": {
+     "pico_A": 2.3,
+     "rms_1s_A": 1.4
+    },
+    "brazo izquierdo": {
+     "pico_A": 1.08,
+     "rms_1s_A": 0.39
+    },
+    "brazo derecho": {
+     "pico_A": 1.94,
+     "rms_1s_A": 0.49
+    },
+    "cuello": {
+     "pico_A": 0.0,
+     "rms_1s_A": 0.0
+    },
+    "total": {
+     "pico_A": 5.1,
+     "rms_1s_A": 2.77
+    }
+   }
+  },
+  "masa +10 %": {
+   "cumple": false,
+   "caidas_que_se_levantan": 0,
+   "caidas": 4,
+   "corriente_por_rama": {
+    "pierna izquierda": {
+     "pico_A": 1.49,
+     "rms_1s_A": 0.54
+    },
+    "pierna derecha": {
+     "pico_A": 1.66,
+     "rms_1s_A": 0.99
+    },
+    "brazo izquierdo": {
+     "pico_A": 1.2,
+     "rms_1s_A": 0.69
+    },
+    "brazo derecho": {
+     "pico_A": 1.46,
+     "rms_1s_A": 0.69
+    },
+    "cuello": {
+     "pico_A": 0.0,
+     "rms_1s_A": 0.0
+    },
+    "total": {
+     "pico_A": 4.05,
+     "rms_1s_A": 2.09
+    }
+   }
+  },
+  "masa −10 %": {
+   "cumple": false,
+   "caidas_que_se_levantan": 3,
+   "caidas": 4,
+   "corriente_por_rama": {
+    "pierna izquierda": {
+     "pico_A": 1.66,
+     "rms_1s_A": 0.57
+    },
+    "pierna derecha": {
+     "pico_A": 1.66,
+     "rms_1s_A": 0.99
+    },
+    "brazo izquierdo": {
+     "pico_A": 0.99,
+     "rms_1s_A": 0.55
+    },
+    "brazo derecho": {
+     "pico_A": 1.33,
+     "rms_1s_A": 0.54
+    },
+    "cuello": {
+     "pico_A": 0.0,
+     "rms_1s_A": 0.0
+    },
+    "total": {
+     "pico_A": 3.88,
+     "rms_1s_A": 1.8
+    }
+   }
+  },
+  "rozamiento 0,5": {
+   "cumple": true,
+   "caidas_que_se_levantan": 4,
+   "caidas": 4,
+   "corriente_por_rama": {
+    "pierna izquierda": {
+     "pico_A": 1.66,
+     "rms_1s_A": 0.57
+    },
+    "pierna derecha": {
+     "pico_A": 1.66,
+     "rms_1s_A": 1.02
+    },
+    "brazo izquierdo": {
+     "pico_A": 1.02,
+     "rms_1s_A": 0.51
+    },
+    "brazo derecho": {
+     "pico_A": 1.33,
+     "rms_1s_A": 0.51
+    },
+    "cuello": {
+     "pico_A": 0.0,
+     "rms_1s_A": 0.0
+    },
+    "total": {
+     "pico_A": 3.91,
+     "rms_1s_A": 1.72
+    }
+   }
+  },
+  "rozamiento 1,2": {
+   "cumple": false,
+   "caidas_que_se_levantan": 0,
+   "caidas": 4,
+   "corriente_por_rama": {
+    "pierna izquierda": {
+     "pico_A": 1.33,
+     "rms_1s_A": 0.52
+    },
+    "pierna derecha": {
+     "pico_A": 1.76,
+     "rms_1s_A": 0.91
+    },
+    "brazo izquierdo": {
+     "pico_A": 1.34,
+     "rms_1s_A": 0.7
+    },
+    "brazo derecho": {
+     "pico_A": 1.56,
+     "rms_1s_A": 0.7
+    },
+    "cuello": {
+     "pico_A": 0.0,
+     "rms_1s_A": 0.0
+    },
+    "total": {
+     "pico_A": 4.15,
+     "rms_1s_A": 2.18
+    }
+   }
+  }
+ },
+ "cumple": true
+}

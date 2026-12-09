@@ -1,54 +1,109 @@
 # Plan del proyecto
 
-Fuente de verdad del estado de cada etapa. Una etapa termina con implementación, validación reproducible, documentación y una
-auditoría independiente. **Nada se compra sin aprobación del dueño.**
+Fuente de verdad del estado. El proyecto va en ocho fases, cada una con sus pasos. Cada paso tiene su criterio, fijado antes de
+hacerlo; cada fase termina en una puerta: lo que tiene que cumplirse para pasar a la siguiente. Una fase termina con implementación,
+validación reproducible, documentación y una auditoría independiente. Las fases 6 a 8 se solapan: el amigo entrena (7) mientras el
+dueño imprime y monta (6 y 8). **Nada se compra sin aprobación del dueño.**
 
-## Etapa 1: requisitos
+Fase actual: **4, CAD**. Las piernas y el tronco se pueden imprimir: la cadera yaw entra en el tronco con la placa de caderas (4.6,
+9 de diciembre). Lo siguiente es la pieza de prueba (6.1), y en paralelo la cabeza (4.10) cuando estén la Orange Pi y la cámara.
 
-| Paso | Trabajo | Estado |
-|---|---|---|
-| 1.1 | Requisitos y criterios | Hecho: aprobados el 6 de diciembre de 2026 ([requirements.md](documentation/requirements.md)) |
-| 1.2 | Servo medido en el banco | Hecho ([servo-hd1910.md](documentation/servo-hd1910.md)) |
-| 1.3 | Estimación con un modelo de cajas: marcha y levantarse | Hecho el 6 de diciembre: M1 cumple, y M2 es posible boca abajo, sin robustez (E) |
-
-## Etapa 2: diseño en Autodesk Fusion (actual)
+## Fase 1: investigación
 
 | Paso | Trabajo | Estado |
 |---|---|---|
-| 2.1 | Arquitectura: medidas, masas, piezas, electrónica, cableado y presupuesto, con números para cada articulación | Pendiente |
-| 2.2 | CAD por scripts (complemento DannyBridge y `analysis/run_fusion_script.py`), con barrido de rangos sin choques | Pendiente |
-| 2.3 | Exportar a MJCF | Pendiente |
+| 1.1 | Referencias: XGO-Duck (mismo servo, código Apache 2.0, piezas sin licencia: no se copian) y Microduck (objetivo de movimiento) | Hecho |
+| 1.2 | Servo HD-1910 medido en el banco: curva par-velocidad, medidas físicas y modelo BAM | Hecho ([servo-hd1910.md](documentation/servo-hd1910.md)) |
 
-**Puerta:** robot completo sin choques y montable, con tornillos y cables comprobados, y masa estimada de 0,9 kg o menos (objetivo 0,8).
+**Puerta:** el servo está medido y su modelo reproduce el banco (`evaluate_servo_model.py`). Cumplida.
 
-## Etapa 3: modelo en MuJoCo
-
-| Paso | Trabajo | Estado |
-|---|---|---|
-| 3.1 | Modelo desde el CAD, con colisiones entre eslabones y el servo medido (`analysis/hd1910.py`) | Pendiente |
-| 3.2 | Comprobar M1, y que M2 a M5 son posibles con los rangos y pares | Pendiente |
-| 3.3 | Modelo de entrenamiento para mjlab | Pendiente |
-
-**Puerta:** M1 cumple en el modelo del CAD, y M2 a M5 son posibles.
-
-## Etapa 4: aprendizaje por refuerzo (el amigo, en paralelo con la etapa 5)
+## Fase 2: definición
 
 | Paso | Trabajo | Estado |
 |---|---|---|
-| 4.1 | Preparar la RTX 3080 Ti con mjlab ([training-setup.md](documentation/training-setup.md)) | Pendiente |
-| 4.2 | Caminar en todas direcciones (M1) | Pendiente |
-| 4.3 | Levantarse (M2) | Pendiente |
-| 4.4 | Sentarse, agacharse, patada, empujones, señalar y mirar (M3 a M5) | Pendiente |
-| 4.5 | Afinar con las masas y medidas del robot montado | Pendiente |
+| 2.1 | Requisitos y criterios: movimiento (M1 a M5), autonomía, visión y conversación | Hecho: aprobados el 6 de diciembre de 2026 ([requirements.md](documentation/requirements.md)) |
+
+**Puerta:** requisitos aprobados por el dueño. Cumplida.
+
+## Fase 3: diseño
+
+| Paso | Trabajo | Estado |
+|---|---|---|
+| 3.1 | Estimación con un modelo de cajas: marcha y levantarse | Hecho el 6 de diciembre: M1 cumple, y M2 es posible boca abajo, sin robustez (E) |
+| 3.2 | Arquitectura: medidas, masas, piezas, electrónica, cableado y presupuesto, con números para cada articulación | Hecho: aprobada el 6 de diciembre con brazos de 13 cm ([architecture.md](documentation/architecture.md)): 809 g (E), M1 cumple, 21 min de batería (E) |
+
+**Puerta:** arquitectura aprobada por el dueño. Cumplida.
+
+## Fase 4: CAD (actual)
+
+Las piezas se dibujan por scripts (`analysis/printed_parts.py`; en Fusion con el complemento DannyBridge y
+`analysis/run_fusion_script.py`). Las STL para imprimir salen de Python.
+
+| Paso | Trabajo | Estado |
+|---|---|---|
+| 4.1 | Los 17 servos colocados sin choques, cada articulación en todo su rango | Hecho (`check_servo_layout.py`, `BuildServoLayout`) |
+| 4.2 | Piezas de la pierna, el tronco (tubo, dos tapas y placa de caderas), el hombro y el brazo, sin choques en todo el recorrido | Hecho (`check_printed_parts.py`, [printed-parts.md](documentation/printed-parts.md)) |
+| 4.3 | Recorrido y largo de cada cable | Hecho salvo cadera pitch → tobillo pitch, que pide uno de 16 cm o más (`check_cable_routes.py`) |
+| 4.4 | Interior del tronco: batería sobre la placa de caderas, componentes con cinta de espuma, corriente por rama del bus | Hecho con medidas de tienda (E); la rama más cargada lleva 1,40 A en 1 s, para 2 A (E) |
+| 4.5 | Montable: cada tornillo se puede atornillar en algún orden de montaje | Hecho el 7 de diciembre: con un destornillador de Ø3,5 × 50 mm (E), los 113 tornillos del lado izquierdo y del tronco (el derecho es simétrico) tienen un orden. Para ello cambiaron el bloque de cadera, el de tobillo, el tubo y la tapa trasera, y el 9 de diciembre se añadió la placa de caderas ([printed-parts.md](documentation/printed-parts.md), `plan_assembly.py`) |
+| 4.6 | Montable: cada servo entra en su sitio, y los brazos de cada U se abren lo bastante para meterlo con sus bocinas | Hecho el 9 de diciembre: cada servo entra con sus bocinas puestas (no se desmontan), deslizando entre sus dos placas por una ranura del ancho de la bocina. La auditoría del 8 encontró que la cadera yaw no entraba en el tubo con su bocina de arriba; ahora la sujeta la placa de caderas, que se atornilla a los dos servos en la mesa y entra con las dos piernas por la boca de atrás. Supone que una U se abre 1 mm (E, se ve en el paso 6.1) |
+| 4.7 | Guía de montaje: ID de cada servo, cable de cada unión, tornillos y orden | Hecho: [assembly.md](documentation/assembly.md), sin probar con piezas |
+| 4.8 | Orientación de impresión de cada pieza | Hecho (`choose_print_orientation.py`) |
+| 4.9 | Exportar a MuJoCo | Hecho: `export_robot_model.py` escribe `model/danny.xml` ([robot-model.md](documentation/robot-model.md)). Se repite al cambiar una pieza, con la fase 5.2 |
+| 4.10 | Cabeza, con el soporte de la Orange Pi y la cámara | Pendiente: espera a tener la Orange Pi y la cámara |
+| 4.11 | Piezas en Fusion, para verlas | Pendiente (`BuildPrintedParts`) |
+
+**Puerta para imprimir las piernas y el tronco:** 4.1 a 4.9 hechas, con el modelo regenerado y 5.2 cumpliendo con él. Se dio por cumplida
+el 7 de diciembre; la auditoría del 8 encontró que la cadera yaw no entraba en el tubo con su bocina de arriba (4.6), y se volvió a
+cumplir el 9 con la placa de caderas.
+
+**Puerta de la fase:** robot completo, cabeza incluida, sin choques y montable, con tornillos y cables comprobados, y masa estimada de
+0,9 kg o menos (objetivo 0,8). Con todo dibujado salvo la cabeza, 814 g.
+
+## Fase 5: simulación en MuJoCo
+
+| Paso | Trabajo | Estado |
+|---|---|---|
+| 5.1 | Modelo desde el CAD, con colisiones entre eslabones y el servo medido (`analysis/hd1910.py`) | Hecho el 6 de diciembre: `model/danny.xml` con los servos BAM de `hd1910.Servos`; el lado derecho gira en espejo |
+| 5.2 | Comprobar M1, y que M2 a M5 son posibles con los rangos y pares; M2 con brazos de 13 cm es el riesgo principal | Hecho. M1 cumple con las masas del CAD, en el modelo de cajas (`results/walking_loads.json`). M2 posible, con poco margen sin realimentación: se levanta boca abajo y se gira desde boca arriba; las dos seguidas, 4 de 4 caídas a las dos tensiones. M3 a M5 posibles a 7,4 y 6 V: en las posturas sostenidas, servos al 38 % como mucho; en el golpe de la patada, al 74 % ([robot-model.md](documentation/robot-model.md)) |
+| 5.3 | Modelo de entrenamiento para mjlab | Pendiente: lo hace el amigo al registrar `model/danny.xml` ([training-setup.md](documentation/training-setup.md)) |
+
+**Puerta:** M1 cumple en el modelo del CAD, y M2 a M5 son posibles. Cumplida para lo dibujado; se repite al cambiar una pieza.
+
+## Fase 6: imprimir y montar las piernas y el tronco
+
+| Paso | Trabajo | Estado |
+|---|---|---|
+| 6.1 | Pieza de prueba (muslo, que lleva una U y una placa con ranura) con dos servos: holguras de 0,5 mm (E), la caja deslizando con sus bocinas por las ranuras, la U abriéndose al meter el servo y los tornillos M2 × 5 y × 6 | Pendiente |
+| 6.2 | Largo de los tornillos | Hecho el 7 de diciembre: del kit del dueño, con la rosca que funcionó en el robot anterior ([printed-parts.md](documentation/printed-parts.md)) |
+| 6.3 | Comprar lo que falte, con aprobación: 4 servos, 2 cables de 16 cm o más, y la batería y la electrónica del tronco | Lista propuesta el 8 de diciembre, sin aprobar ([materials.md](documentation/materials.md#lista-de-compras-propuesta-paso-63-sin-aprobar)) |
+| 6.4 | ID y cero de cada servo antes de atornillarlo | Pendiente |
+| 6.5 | Imprimir y montar las piernas y el tronco; pesar cada sección y pasarla al modelo | Pendiente |
+| 6.6 | Programa básico: leer y mover cada articulación, comprobar su sentido y su rango, con el robot sujeto | Pendiente |
+
+**Puerta:** piernas y tronco montados, cada articulación se mueve en todo su rango en el sentido del modelo, y el modelo lleva las
+masas medidas.
+
+## Fase 7: aprendizaje por refuerzo (el amigo, en paralelo con las fases 6 y 8)
+
+| Paso | Trabajo | Estado |
+|---|---|---|
+| 7.1 | Preparar la RTX 3080 Ti con mjlab ([training-setup.md](documentation/training-setup.md)) | Pendiente |
+| 7.2 | Caminar en todas direcciones (M1) | Pendiente |
+| 7.3 | Levantarse (M2) | Pendiente |
+| 7.4 | Sentarse, agacharse, patada, empujones, señalar y mirar (M3 a M5) | Pendiente |
+| 7.5 | Afinar con las masas y medidas del robot montado | Pendiente |
 
 **Puerta:** políticas robustas a la aleatorización de dominio: tensión de 6 a 8,4 V, masa ±10 % y rozamiento.
 
-## Etapa 5: robot físico (el dueño, mientras se entrena)
+## Fase 8: terminar el montaje y probar
 
 | Paso | Trabajo | Estado |
 |---|---|---|
-| 5.1 | Imprimir y montar; pesar cada sección y pasarla al modelo | Pendiente |
-| 5.2 | Programa del robot: bucle de 50 Hz, ONNX, paro de seguridad y batería | Pendiente |
-| 5.3 | De sujeto a libre: postura, marcha y levantarse | Pendiente |
-| 5.4 | Visión a bordo (R3) y conversación (R4) | Pendiente |
-| 5.5 | Comprobar todos los requisitos | Pendiente |
+| 8.1 | Montar los brazos, la cabeza, la Orange Pi y la cámara | Pendiente |
+| 8.2 | Programa del robot: bucle de 50 Hz, ONNX, paro de seguridad y batería | Pendiente |
+| 8.3 | De sujeto a libre: postura, marcha y levantarse | Pendiente |
+| 8.4 | Visión a bordo (R3) y conversación (R4) | Pendiente |
+| 8.5 | Comprobar todos los requisitos | Pendiente |
+
+**Puerta:** todos los requisitos obligatorios cumplen en el robot.

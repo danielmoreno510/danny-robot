@@ -3,8 +3,8 @@
 Para el amigo del dueño, que entrena el robot con aprendizaje por refuerzo en su computadora con GPU NVIDIA (RTX 3080 Ti), y para su
 Claude.
 
-**Estado:** el robot aún no tiene modelo. Mientras tanto se deja lista la computadora. Cuando exista el modelo de MuJoCo (etapa 3 del
-[ROADMAP](../ROADMAP.md)), esta guía se amplía con las tareas, en el orden de los [requisitos](requirements.md): caminar (M1),
+**Estado:** ya hay un modelo de MuJoCo sacado del CAD, `model/danny.xml` ([robot-model.md](robot-model.md)), con la cabeza aún como
+una caja. Mientras se comprueba en la fase 5 del [ROADMAP](../ROADMAP.md), se deja lista la computadora; después, esta guía se amplía con las tareas, en el orden de los [requisitos](requirements.md): caminar (M1),
 levantarse (M2) y lo demás (M3 a M5). El entrenamiento va en paralelo con el montaje.
 
 ## Preparar
@@ -38,9 +38,15 @@ nvidia-smi
 - **Control:** 50 Hz. En el robot, la política solo tendrá la IMU del torso y la posición y la velocidad de cada servo.
 - **Batería:** 2S, de 8,4 V a unos 6 V bajo carga. Se entrena con la tensión variando en ese rango.
 - **mjlab, no Isaac Lab.**
+- **Simetría:** en el lado derecho, roll y yaw giran con el eje al revés, así que el mismo ángulo es el mismo movimiento en espejo y
+  los rangos valen para los dos lados. Para reflejar una observación o una acción, en las articulaciones basta con intercambiar izquierda y derecha;
+  el cuello cambia de signo, y la IMU se refleja aparte.
+- **Levantarse:** boca arriba, el robot no se incorpora: se gira y se levanta boca abajo. `analysis/search_get_up.py` tiene
+  secuencias fijas que lo hacen en el modelo ([robot-model.md](robot-model.md#levantarse-m2)); sirven de referencia o de postura de
+  partida, no de política.
 
 **Terminado cuando:** un entrenamiento corto de `xgoduck_rl` con su propio robot corre sin errores en la GPU y se ve con `play`.
-Así, cuando llegue el modelo, solo falta registrarlo.
+Después se registra `model/danny.xml`.
 
 ## Reglas
 
@@ -55,7 +61,7 @@ Son las de [CLAUDE.md](../CLAUDE.md). Las más importantes:
 ## Devolver el resultado
 
 Por GitHub, en una rama `entrenamiento`, nunca en `main`, que está protegida: el trabajo entra por pull request aprobado por el
-dueño. Antes, el dueño tiene que añadir a la persona como colaborador.
+dueño. El amigo (`hgomezcoron`) está invitado como colaborador con permiso de escritura: tiene que aceptar la invitación en GitHub.
 
 | Qué | Dónde |
 |---|---|

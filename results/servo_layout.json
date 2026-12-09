@@ -1,0 +1,1011 @@
+{
+ "postura_cero": [],
+ "rangos": {
+  "left_hip_yaw": {
+   "pedido": [
+    -0.5,
+    0.5
+   ],
+   "libre": [
+    -0.5,
+    0.5
+   ],
+   "cumple": true,
+   "choca_en_min": null,
+   "choca_en_max": null
+  },
+  "left_hip_roll": {
+   "pedido": [
+    -0.6,
+    0.6
+   ],
+   "libre": [
+    -0.6,
+    0.6
+   ],
+   "cumple": true,
+   "choca_en_min": null,
+   "choca_en_max": null
+  },
+  "left_hip_pitch": {
+   "pedido": [
+    -1.8,
+    0.8
+   ],
+   "libre": [
+    -1.8,
+    0.8
+   ],
+   "cumple": true,
+   "choca_en_min": null,
+   "choca_en_max": null
+  },
+  "left_knee": {
+   "pedido": [
+    0.0,
+    1.6
+   ],
+   "libre": [
+    0.0,
+    2.0
+   ],
+   "cumple": true,
+   "choca_en_min": null,
+   "choca_en_max": [
+    "left_hip_roll caja",
+    "left_ankle_pitch caja",
+    0.2
+   ]
+  },
+  "left_ankle_pitch": {
+   "pedido": [
+    -1.05,
+    1.0
+   ],
+   "libre": [
+    -1.05,
+    1.0
+   ],
+   "cumple": true,
+   "choca_en_min": null,
+   "choca_en_max": null
+  },
+  "left_ankle_roll": {
+   "pedido": [
+    -0.5,
+    0.5
+   ],
+   "libre": [
+    -0.5,
+    0.5
+   ],
+   "cumple": true,
+   "choca_en_min": null,
+   "choca_en_max": null
+  },
+  "left_shoulder_pitch": {
+   "pedido": [
+    -3.1,
+    1.0
+   ],
+   "libre": [
+    -3.1,
+    1.0
+   ],
+   "cumple": true,
+   "choca_en_min": null,
+   "choca_en_max": null
+  },
+  "left_shoulder_roll": {
+   "pedido": [
+    -0.1,
+    1.6
+   ],
+   "libre": [
+    -0.1,
+    1.6
+   ],
+   "cumple": true,
+   "choca_en_min": null,
+   "choca_en_max": null
+  },
+  "neck_yaw": {
+   "pedido": [
+    -1.4,
+    1.4
+   ],
+   "libre": [
+    -1.4,
+    1.4
+   ],
+   "cumple": true,
+   "choca_en_min": null,
+   "choca_en_max": null
+  }
+ },
+ "posturas": {
+  "sentadilla para levantarse": [],
+  "sentadilla con el tobillo arriba": [],
+  "de rodillas, muslo vertical": [],
+  "pelvis sobre el pie izquierdo, las dos caderas roll 0,1 rad": [],
+  "caderas yaw hacia dentro, las dos, 0,15 rad (girar)": [],
+  "caderas yaw hacia fuera, las dos, 0,15 rad (girar)": [],
+  "cadera roll fuera 0,3 rad con el brazo abierto 0,3": [],
+  "pierna adelante 1,8 rad": [],
+  "señalar adelante": [],
+  "brazo arriba": []
+ },
+ "tronco": [],
+ "altura_mm": 299.5,
+ "cumple": true,
+ "cajas": [
+  {
+   "nombre": "left_hip_yaw caja",
+   "cuerpo": "torso",
+   "centro_m": [
+    -0.0075,
+    0.028,
+    0.184
+   ],
+   "medias_m": [
+    0.017,
+    0.01,
+    0.0115
+   ]
+  },
+  {
+   "nombre": "left_hip_yaw placa",
+   "cuerpo": "left_hip_yaw",
+   "centro_m": [
+    0.0,
+    0.028,
+    0.16825
+   ],
+   "medias_m": [
+    0.01,
+    0.01,
+    0.00125
+   ]
+  },
+  {
+   "nombre": "right_hip_yaw caja",
+   "cuerpo": "torso",
+   "centro_m": [
+    -0.0075,
+    -0.028,
+    0.184
+   ],
+   "medias_m": [
+    0.017,
+    0.01,
+    0.0115
+   ]
+  },
+  {
+   "nombre": "right_hip_yaw placa",
+   "cuerpo": "right_hip_yaw",
+   "centro_m": [
+    0.0,
+    -0.028,
+    0.16825
+   ],
+   "medias_m": [
+    0.01,
+    0.01,
+    0.00125
+   ]
+  },
+  {
+   "nombre": "left_hip_roll caja",
+   "cuerpo": "left_hip_roll",
+   "centro_m": [
+    -0.039,
+    0.028,
+    0.1415
+   ],
+   "medias_m": [
+    0.0115,
+    0.01,
+    0.017
+   ]
+  },
+  {
+   "nombre": "left_hip_roll brazo+",
+   "cuerpo": "left_hip_yaw",
+   "centro_m": [
+    -0.02325,
+    0.028,
+    0.1539
+   ],
+   "medias_m": [
+    0.00125,
+    0.008,
+    0.0129
+   ]
+  },
+  {
+   "nombre": "left_hip_roll brazo-",
+   "cuerpo": "left_hip_yaw",
+   "centro_m": [
+    -0.05475,
+    0.028,
+    0.1539
+   ],
+   "medias_m": [
+    0.00125,
+    0.008,
+    0.0129
+   ]
+  },
+  {
+   "nombre": "left_hip_roll travesaño",
+   "cuerpo": "left_hip_yaw",
+   "centro_m": [
+    -0.039,
+    0.028,
+    0.16555
+   ],
+   "medias_m": [
+    0.017,
+    0.008,
+    0.00125
+   ]
+  },
+  {
+   "nombre": "right_hip_roll caja",
+   "cuerpo": "right_hip_roll",
+   "centro_m": [
+    -0.039,
+    -0.028,
+    0.1415
+   ],
+   "medias_m": [
+    0.0115,
+    0.01,
+    0.017
+   ]
+  },
+  {
+   "nombre": "right_hip_roll brazo+",
+   "cuerpo": "right_hip_yaw",
+   "centro_m": [
+    -0.02325,
+    -0.028,
+    0.1539
+   ],
+   "medias_m": [
+    0.00125,
+    0.008,
+    0.0129
+   ]
+  },
+  {
+   "nombre": "right_hip_roll brazo-",
+   "cuerpo": "right_hip_yaw",
+   "centro_m": [
+    -0.05475,
+    -0.028,
+    0.1539
+   ],
+   "medias_m": [
+    0.00125,
+    0.008,
+    0.0129
+   ]
+  },
+  {
+   "nombre": "right_hip_roll travesaño",
+   "cuerpo": "right_hip_yaw",
+   "centro_m": [
+    -0.039,
+    -0.028,
+    0.16555
+   ],
+   "medias_m": [
+    0.017,
+    0.008,
+    0.00125
+   ]
+  },
+  {
+   "nombre": "left_hip_pitch caja",
+   "cuerpo": "left_hip_roll",
+   "centro_m": [
+    0.0,
+    0.028,
+    0.1405
+   ],
+   "medias_m": [
+    0.01,
+    0.0115,
+    0.017
+   ]
+  },
+  {
+   "nombre": "left_hip_pitch brazo+",
+   "cuerpo": "left_thigh",
+   "centro_m": [
+    0.0,
+    0.04375,
+    0.1281
+   ],
+   "medias_m": [
+    0.008,
+    0.00125,
+    0.0129
+   ]
+  },
+  {
+   "nombre": "left_hip_pitch brazo-",
+   "cuerpo": "left_thigh",
+   "centro_m": [
+    0.0,
+    0.01225,
+    0.1281
+   ],
+   "medias_m": [
+    0.008,
+    0.00125,
+    0.0129
+   ]
+  },
+  {
+   "nombre": "left_hip_pitch travesaño",
+   "cuerpo": "left_thigh",
+   "centro_m": [
+    0.0,
+    0.028,
+    0.11645
+   ],
+   "medias_m": [
+    0.008,
+    0.017,
+    0.00125
+   ]
+  },
+  {
+   "nombre": "right_hip_pitch caja",
+   "cuerpo": "right_hip_roll",
+   "centro_m": [
+    0.0,
+    -0.028,
+    0.1405
+   ],
+   "medias_m": [
+    0.01,
+    0.0115,
+    0.017
+   ]
+  },
+  {
+   "nombre": "right_hip_pitch brazo+",
+   "cuerpo": "right_thigh",
+   "centro_m": [
+    0.0,
+    -0.01225,
+    0.1281
+   ],
+   "medias_m": [
+    0.008,
+    0.00125,
+    0.0129
+   ]
+  },
+  {
+   "nombre": "right_hip_pitch brazo-",
+   "cuerpo": "right_thigh",
+   "centro_m": [
+    0.0,
+    -0.04375,
+    0.1281
+   ],
+   "medias_m": [
+    0.008,
+    0.00125,
+    0.0129
+   ]
+  },
+  {
+   "nombre": "right_hip_pitch travesaño",
+   "cuerpo": "right_thigh",
+   "centro_m": [
+    0.0,
+    -0.028,
+    0.11645
+   ],
+   "medias_m": [
+    0.008,
+    0.017,
+    0.00125
+   ]
+  },
+  {
+   "nombre": "left_knee caja",
+   "cuerpo": "left_thigh",
+   "centro_m": [
+    0.0,
+    0.028,
+    0.0975
+   ],
+   "medias_m": [
+    0.01,
+    0.0115,
+    0.017
+   ]
+  },
+  {
+   "nombre": "left_knee brazo+",
+   "cuerpo": "left_shin",
+   "centro_m": [
+    0.0,
+    0.04375,
+    0.08075
+   ],
+   "medias_m": [
+    0.008,
+    0.00125,
+    0.01725
+   ]
+  },
+  {
+   "nombre": "left_knee brazo-",
+   "cuerpo": "left_shin",
+   "centro_m": [
+    0.0,
+    0.01225,
+    0.08075
+   ],
+   "medias_m": [
+    0.008,
+    0.00125,
+    0.01725
+   ]
+  },
+  {
+   "nombre": "right_knee caja",
+   "cuerpo": "right_thigh",
+   "centro_m": [
+    0.0,
+    -0.028,
+    0.0975
+   ],
+   "medias_m": [
+    0.01,
+    0.0115,
+    0.017
+   ]
+  },
+  {
+   "nombre": "right_knee brazo+",
+   "cuerpo": "right_shin",
+   "centro_m": [
+    0.0,
+    -0.01225,
+    0.08075
+   ],
+   "medias_m": [
+    0.008,
+    0.00125,
+    0.01725
+   ]
+  },
+  {
+   "nombre": "right_knee brazo-",
+   "cuerpo": "right_shin",
+   "centro_m": [
+    0.0,
+    -0.04375,
+    0.08075
+   ],
+   "medias_m": [
+    0.008,
+    0.00125,
+    0.01725
+   ]
+  },
+  {
+   "nombre": "left_ankle_pitch caja",
+   "cuerpo": "left_ankle",
+   "centro_m": [
+    0.0,
+    0.028,
+    0.0275
+   ],
+   "medias_m": [
+    0.01,
+    0.0115,
+    0.017
+   ]
+  },
+  {
+   "nombre": "left_ankle_pitch brazo+",
+   "cuerpo": "left_shin",
+   "centro_m": [
+    0.0,
+    0.04375,
+    0.0399
+   ],
+   "medias_m": [
+    0.008,
+    0.00125,
+    0.0129
+   ]
+  },
+  {
+   "nombre": "left_ankle_pitch brazo-",
+   "cuerpo": "left_shin",
+   "centro_m": [
+    0.0,
+    0.01225,
+    0.0399
+   ],
+   "medias_m": [
+    0.008,
+    0.00125,
+    0.0129
+   ]
+  },
+  {
+   "nombre": "right_ankle_pitch caja",
+   "cuerpo": "right_ankle",
+   "centro_m": [
+    0.0,
+    -0.028,
+    0.0275
+   ],
+   "medias_m": [
+    0.01,
+    0.0115,
+    0.017
+   ]
+  },
+  {
+   "nombre": "right_ankle_pitch brazo+",
+   "cuerpo": "right_shin",
+   "centro_m": [
+    0.0,
+    -0.01225,
+    0.0399
+   ],
+   "medias_m": [
+    0.008,
+    0.00125,
+    0.0129
+   ]
+  },
+  {
+   "nombre": "right_ankle_pitch brazo-",
+   "cuerpo": "right_shin",
+   "centro_m": [
+    0.0,
+    -0.04375,
+    0.0399
+   ],
+   "medias_m": [
+    0.008,
+    0.00125,
+    0.0129
+   ]
+  },
+  {
+   "nombre": "left_ankle_roll caja",
+   "cuerpo": "left_ankle",
+   "centro_m": [
+    0.034,
+    0.028,
+    0.0265
+   ],
+   "medias_m": [
+    0.0115,
+    0.01,
+    0.017
+   ]
+  },
+  {
+   "nombre": "left_ankle_roll brazo+",
+   "cuerpo": "left_foot",
+   "centro_m": [
+    0.04975,
+    0.028,
+    0.01425
+   ],
+   "medias_m": [
+    0.00125,
+    0.008,
+    0.01275
+   ]
+  },
+  {
+   "nombre": "left_ankle_roll brazo-",
+   "cuerpo": "left_foot",
+   "centro_m": [
+    0.01825,
+    0.028,
+    0.01425
+   ],
+   "medias_m": [
+    0.00125,
+    0.008,
+    0.01275
+   ]
+  },
+  {
+   "nombre": "left_ankle_roll travesaño",
+   "cuerpo": "left_foot",
+   "centro_m": [
+    0.034,
+    0.028,
+    0.00275
+   ],
+   "medias_m": [
+    0.017,
+    0.008,
+    0.00125
+   ]
+  },
+  {
+   "nombre": "right_ankle_roll caja",
+   "cuerpo": "right_ankle",
+   "centro_m": [
+    0.034,
+    -0.028,
+    0.0265
+   ],
+   "medias_m": [
+    0.0115,
+    0.01,
+    0.017
+   ]
+  },
+  {
+   "nombre": "right_ankle_roll brazo+",
+   "cuerpo": "right_foot",
+   "centro_m": [
+    0.04975,
+    -0.028,
+    0.01425
+   ],
+   "medias_m": [
+    0.00125,
+    0.008,
+    0.01275
+   ]
+  },
+  {
+   "nombre": "right_ankle_roll brazo-",
+   "cuerpo": "right_foot",
+   "centro_m": [
+    0.01825,
+    -0.028,
+    0.01425
+   ],
+   "medias_m": [
+    0.00125,
+    0.008,
+    0.01275
+   ]
+  },
+  {
+   "nombre": "right_ankle_roll travesaño",
+   "cuerpo": "right_foot",
+   "centro_m": [
+    0.034,
+    -0.028,
+    0.00275
+   ],
+   "medias_m": [
+    0.017,
+    0.008,
+    0.00125
+   ]
+  },
+  {
+   "nombre": "left_shoulder_pitch caja",
+   "cuerpo": "torso",
+   "centro_m": [
+    -0.0075,
+    0.0265,
+    0.248
+   ],
+   "medias_m": [
+    0.017,
+    0.0115,
+    0.01
+   ]
+  },
+  {
+   "nombre": "left_shoulder_pitch placa",
+   "cuerpo": "left_shoulder",
+   "centro_m": [
+    0.0,
+    0.04525,
+    0.248
+   ],
+   "medias_m": [
+    0.01,
+    0.00125,
+    0.01
+   ]
+  },
+  {
+   "nombre": "right_shoulder_pitch caja",
+   "cuerpo": "torso",
+   "centro_m": [
+    -0.0075,
+    -0.0265,
+    0.248
+   ],
+   "medias_m": [
+    0.017,
+    0.0115,
+    0.01
+   ]
+  },
+  {
+   "nombre": "right_shoulder_pitch placa",
+   "cuerpo": "right_shoulder",
+   "centro_m": [
+    0.0,
+    -0.04525,
+    0.248
+   ],
+   "medias_m": [
+    0.01,
+    0.00125,
+    0.01
+   ]
+  },
+  {
+   "nombre": "left_shoulder_roll caja",
+   "cuerpo": "left_shoulder",
+   "centro_m": [
+    0.0,
+    0.0575,
+    0.248
+   ],
+   "medias_m": [
+    0.0115,
+    0.01,
+    0.017
+   ]
+  },
+  {
+   "nombre": "left_shoulder_roll brazo+",
+   "cuerpo": "left_arm",
+   "centro_m": [
+    0.01575,
+    0.0575,
+    0.2356
+   ],
+   "medias_m": [
+    0.00125,
+    0.008,
+    0.0129
+   ]
+  },
+  {
+   "nombre": "left_shoulder_roll brazo-",
+   "cuerpo": "left_arm",
+   "centro_m": [
+    -0.01575,
+    0.0575,
+    0.2356
+   ],
+   "medias_m": [
+    0.00125,
+    0.008,
+    0.0129
+   ]
+  },
+  {
+   "nombre": "left_shoulder_roll travesaño",
+   "cuerpo": "left_arm",
+   "centro_m": [
+    0.0,
+    0.0575,
+    0.22395
+   ],
+   "medias_m": [
+    0.017,
+    0.008,
+    0.00125
+   ]
+  },
+  {
+   "nombre": "right_shoulder_roll caja",
+   "cuerpo": "right_shoulder",
+   "centro_m": [
+    0.0,
+    -0.0575,
+    0.248
+   ],
+   "medias_m": [
+    0.0115,
+    0.01,
+    0.017
+   ]
+  },
+  {
+   "nombre": "right_shoulder_roll brazo+",
+   "cuerpo": "right_arm",
+   "centro_m": [
+    0.01575,
+    -0.0575,
+    0.2356
+   ],
+   "medias_m": [
+    0.00125,
+    0.008,
+    0.0129
+   ]
+  },
+  {
+   "nombre": "right_shoulder_roll brazo-",
+   "cuerpo": "right_arm",
+   "centro_m": [
+    -0.01575,
+    -0.0575,
+    0.2356
+   ],
+   "medias_m": [
+    0.00125,
+    0.008,
+    0.0129
+   ]
+  },
+  {
+   "nombre": "right_shoulder_roll travesaño",
+   "cuerpo": "right_arm",
+   "centro_m": [
+    0.0,
+    -0.0575,
+    0.22395
+   ],
+   "medias_m": [
+    0.017,
+    0.008,
+    0.00125
+   ]
+  },
+  {
+   "nombre": "neck_yaw caja",
+   "cuerpo": "torso",
+   "centro_m": [
+    -0.0075,
+    0.0,
+    0.2465
+   ],
+   "medias_m": [
+    0.017,
+    0.01,
+    0.0115
+   ]
+  },
+  {
+   "nombre": "neck_yaw placa",
+   "cuerpo": "head",
+   "centro_m": [
+    0.0,
+    0.0,
+    0.26225
+   ],
+   "medias_m": [
+    0.01,
+    0.01,
+    0.00125
+   ]
+  },
+  {
+   "nombre": "carcasa",
+   "cuerpo": "torso",
+   "centro_m": [
+    0.0,
+    0.0,
+    0.215
+   ],
+   "medias_m": [
+    0.035,
+    0.04,
+    0.045
+   ]
+  },
+  {
+   "nombre": "cabeza",
+   "cuerpo": "head",
+   "centro_m": [
+    0.0,
+    0.0,
+    0.2815
+   ],
+   "medias_m": [
+    0.02,
+    0.022,
+    0.018
+   ]
+  },
+  {
+   "nombre": "left_lomo de la espinilla",
+   "cuerpo": "left_shin",
+   "centro_m": [
+    -0.00925,
+    0.028,
+    0.0569
+   ],
+   "medias_m": [
+    0.00125,
+    0.017,
+    0.0066
+   ]
+  },
+  {
+   "nombre": "left_planta",
+   "cuerpo": "left_foot",
+   "centro_m": [
+    0.017,
+    0.028,
+    0.002
+   ],
+   "medias_m": [
+    0.034,
+    0.018,
+    0.002
+   ]
+  },
+  {
+   "nombre": "left_barra del brazo",
+   "cuerpo": "left_arm",
+   "centro_m": [
+    0.0,
+    0.0595,
+    0.17035
+   ],
+   "medias_m": [
+    0.006,
+    0.006,
+    0.05235
+   ]
+  },
+  {
+   "nombre": "right_lomo de la espinilla",
+   "cuerpo": "right_shin",
+   "centro_m": [
+    -0.00925,
+    -0.028,
+    0.0569
+   ],
+   "medias_m": [
+    0.00125,
+    0.017,
+    0.0066
+   ]
+  },
+  {
+   "nombre": "right_planta",
+   "cuerpo": "right_foot",
+   "centro_m": [
+    0.017,
+    -0.028,
+    0.002
+   ],
+   "medias_m": [
+    0.034,
+    0.018,
+    0.002
+   ]
+  },
+  {
+   "nombre": "right_barra del brazo",
+   "cuerpo": "right_arm",
+   "centro_m": [
+    0.0,
+    -0.0595,
+    0.17035
+   ],
+   "medias_m": [
+    0.006,
+    0.006,
+    0.05235
+   ]
+  }
+ ]
+}

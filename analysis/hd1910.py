@@ -81,15 +81,21 @@ class Servos:
         position, speed = data.qpos[self.qpos_start:], data.qvel[self.dof_start:]
         duty = np.clip((target - position) * self.gain, -SERVO["max_pwm"], SERVO["max_pwm"])
         torque = SERVO["kt"] * (self.volts * duty - SERVO["kt"] * speed) / SERVO["R"]
+        self.duty = duty
         friction_force = np.zeros(self.model.nv)
-        for index in range(data.nefc):
-            if data.efc_type[index] == FRICTION_CONSTRAINT:
-                friction_force[data.efc_id[index]] += data.efc_force[index]
+        rows = data.efc_type[:data.nefc] == FRICTION_CONSTRAINT
+        np.add.at(friction_force, data.efc_id[:data.nefc][rows], data.efc_force[:data.nefc][rows])
         external = (data.qfrc_constraint - friction_force - data.qfrc_bias)[self.dof_start:]
+        self.external = external  # par de carga en cada articulación, para medir el uso
         motor = data.qfrc_actuator[self.dof_start:]
         self.model.dof_frictionloss[self.dof_start:] = friction_budget(external, motor, speed)
         data.ctrl[:] = torque
         return torque
+
+    def supply_current(self, torque):
+        """Corriente que cada servo toma de la batería, en A, con el par de motor de `control`: la del motor por el ciclo de trabajo
+        (el puente H la conmuta). Negativa al frenar, cuando el motor devuelve. Sin la electrónica del servo (E, unos mA)."""
+        return self.duty * torque / SERVO["kt"]
 
     def step(self, data, target):
         """Avanza un paso de física, y devuelve el par de motor."""
