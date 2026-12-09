@@ -32,7 +32,7 @@ import numpy as np
 import hd1910
 import printed_parts as parts
 import robot_design as design
-from sweep_geometry import OVERLAP, SIDE_BODIES, Poser, drawn_parts, obstacles, sweeps
+from sweep_geometry import OVERLAP, Poser, drawn_parts, obstacles, sweeps
 
 OUTPUT = hd1910.ROOT / "results" / "assembly_plan.json"
 TOOL_RADIUS = 0.00175  # m (E)

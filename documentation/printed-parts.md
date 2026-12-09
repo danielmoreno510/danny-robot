@@ -1,6 +1,6 @@
 # Piezas impresas
 
-**Estado, 7 de diciembre de 2026:** dibujadas y comprobadas las piezas de la pierna, el tronco (tubo y dos tapas), el eslabón de hombro y el brazo,
+**Estado, 9 de diciembre de 2026:** dibujadas y comprobadas las piezas de la pierna, el tronco (tubo, dos tapas y placa de caderas), el eslabón de hombro y el brazo,
 el recorrido de los cables de la pierna, del brazo y de dentro del tronco ([Cables](#cables)), dónde va cada componente del tronco, y
 un orden de montaje en el que cada servo entra y cada tornillo se alcanza ([assembly.md](assembly.md)).
 Falta la cabeza, y en el tronco los soportes: de la Orange Pi (con la placa en mano), de la batería y de los demás componentes.
@@ -32,7 +32,7 @@ el 6 de diciembre), y la cabeza del tornillo central mide Ø5 y sobresale 0,6 o 
 | Salida del cable de las dos tomas de cada servo (toma medida a lo largo; el doblez del cable, E): 0,5 mm o más con todo, también con las piezas de su mismo cuerpo, la batería y la Orange Pi | **Cumple** |
 | Dentro del tronco: ninguna pieza se mete en una caja de servo; cada componente (batería y su conector, Orange Pi, IMU, placa del bus, regulador e interruptor, E) queda a 0,5 mm o más de las piezas, de las cajas de servo, de los demás componentes y de todo lo que se mueve, salvo de la pieza a la que va sujeto, que toca sin meterse en ella. La batería sale por detrás sin tocar nada fijo, cables incluidos (`check_cable_routes.py`) | **Cumple** |
 | La batería sale hacia atrás quitando solo la tapa trasera | **Cumple** |
-| La masa de `robot_design.py` es la del CAD, a 0,5 g o menos | **Cumple**: 53,0 g por pierna, 20,6 por brazo (hombro y brazo) y 71,6 el tronco |
+| La masa de `robot_design.py` es la del CAD, a 0,5 g o menos | **Cumple**: 52,2 g por pierna, 20,4 por brazo (hombro y brazo) y 76,5 el tronco |
 | Paredes de 2,5 mm o más; 2 mm en la carcasa del tronco, la de la arquitectura | **Cumple**: todas las placas tienen 2,5 mm; el puente de la cadera, 5; el tronco y la barra del brazo, sin tornillos, 2; el tronco, 2,5 donde sujeta una caja |
 
 Recorridos: cadera yaw por todo su rango; cadera roll y pitch en rejilla de 0,1 rad; cadera pitch y rodilla en rejilla, con la rodilla
@@ -73,15 +73,24 @@ tobillo pitch y roll en rejilla de 0,05 rad; tobillo pitch por todo su rango en 
   - **Ranuras para la bocina:** los servos que van entre dos placas (tobillo roll y pitch, rodilla, cadera roll y pitch, hombro roll)
     entran deslizando con sus bocinas puestas: cada placa lleva una ranura del ancho del hueco de la bocina hasta un borde, hacia el
     extremo corto de la caja (hacia un lado, en la cadera roll). Los tornillos que caen en la ranura no se ponen: cada caja queda con
-    4 (6 la cadera roll), en el extremo largo, como en el robot anterior, que usaba 4 por servo y se movió bien. Primero se probó
-    con una ranura del ancho del eje, quitando las bocinas, pero el dueño prefiere no desmontarlas (7 de diciembre).
-  - **Cadera yaw atornillada desde dentro:** su placa con tornillos está encima de la caja, dentro del tubo, y los cuatro tornillos
-    entran de arriba abajo por pasos cortados en las guías de la batería; la placa del suelo no lleva tornillos. El suelo tiene una
-    ranura del ancho de la bocina desde el eje hasta la boca de atrás: la segunda pierna entra entera, deslizándose desde detrás.
+    4 (6 la cadera roll), en el extremo largo, como en el robot anterior, que usaba 4 por servo y se movió bien. Donde entre la
+    ranura y el borde quedaría una tira más estrecha que una pared (1,4 mm a los lados; 0,9 en la cadera roll), la ranura llega al
+    borde: esa tira no sujetaba nada y se imprimía en el aire (auditoría del 8 de diciembre). Sin comprobar: que 2 tornillos por
+    placa, en una esquina, aguanten el par de bloqueo (la auditoría estima 27 N por tornillo, E); se ve en el paso 6.1.
+  - **Cadera yaw con placa aparte** (9 de diciembre): hasta entonces su placa de arriba era del tubo y sus tornillos entraban desde
+    dentro, pero la auditoría del 8 encontró que el servo no entraba con la bocina de arriba puesta: chocaba con esa placa y con las
+    guías de la batería (el plan de montaje solo modelaba la bocina de abajo). El dueño no quiere quitar bocinas, y una ranura en esa
+    placa dejaba la mitad de atrás de la caja sin nada encima: con un par de cabeceo de un signo, la caja giraría sobre los dos
+    tornillos de delante. Ahora la sujeta por arriba la **placa de caderas**, una pieza aparte que se atornilla a los dos servos de
+    cadera yaw en la mesa (4 tornillos cada uno) y entra con las dos piernas por la boca de atrás. El suelo conserva su ranura para la
+    bocina de abajo; las de arriba quedan en los huecos de la placa. Por arriba, los bordes de la placa entran 1,5 mm bajo un reborde
+    de cada pared, fuera de la bocina; por abajo, las cajas apoyan en el suelo; dos tornillos, desde la boca de atrás, la fijan hacia
+    delante a dos tacos del tubo. Es también el suelo de la batería, y une las dos caderas: la placa del tubo, en voladizo desde la
+    pared, ya no está. El tronco pasa de 71,6 a 76,5 g, con una ventana entre las cajas para aligerar la placa.
   - **Pared del bloque de cadera** más baja, hasta 9,5 mm por encima del eje de cadera pitch, y **pared del bloque de tobillo** 6 mm
     más baja, con una ventana frente a los tornillos de detrás del pie: tapaban tornillos de la propia pieza.
   - **Tacos de abajo de la tapa trasera** hacia dentro, a 15 mm del centro: chocaban con la caja de cadera yaw al meterla.
-  Con esto y las ranuras, el bloque de cadera pasa de 10,7 a 9,1 g, el de tobillo de 10,3 a 8,8, el muslo de 6,4 a 6,2, el eslabón de hombro de 6,2 a 6,0 y el tronco de 72,7 a 71,6; el robot queda en 811 g.
+  Con esto y las ranuras, el bloque de cadera pasa de 10,7 a 9,1 g, el de tobillo de 10,3 a 8,8, el muslo de 6,4 a 6,2, el eslabón de hombro de 6,2 a 6,0 y el tronco de 72,7 a 71,6; el robot queda en 811 g. Sin las tiras junto a las ranuras (auditoría del 8 de diciembre), el bloque de cadera queda en 8,8 g, el de tobillo en 8,5, el muslo en 6,0 y el eslabón de hombro en 5,8.
 - **Rejilla de cadera pitch y rodilla:** se añadió al dibujar el muslo y la cadera, con las posturas que hacen falta. Con la pierna atrás,
   la rodilla no puede doblarse del todo; queda como límite para el entrenamiento (tabla de abajo).
 
@@ -97,16 +106,17 @@ Masa por lado, salvo las del tronco, que son una sola pieza; en PETG macizo (las
 
 | Pieza | Masa | Qué es | Tornillos por lado |
 |---|---|---|---|
-| Pie | 11,4 g | Planta de 68 × 36 × 3 mm y la U de tobillo roll | 8 M2 × 6 a las bocinas |
+| Pie | 11,4 g | Planta de 68 × 36 × 3 mm y la U de tobillo roll | 8 M2 × 5 a las bocinas |
 | Suela | 3,0 g (TPU) | 1 mm bajo la planta, en la misma impresión (multimaterial) | — |
-| Bloque de tobillo | 8,8 g | Placas de sujeción en las cuatro caras de las dos cajas, pared contra la cara delantera de la caja de pitch con una ventana para los tornillos del pie, cubierta hasta la de roll por encima de lo que barre el brazo del pie, y puente sobre la caja de roll | 8 M2 × 5 a las cajas |
-| Espinilla | 8,1 g | Dos placas de la bocina de rodilla a la de tobillo pitch, unidas por el lomo de atrás | 16 M2 × 6 a las bocinas |
-| Muslo | 6,2 g | La U de cadera pitch con su travesaño, y las placas de sujeción de la caja de rodilla, que suben hasta él | 8 M2 × 6 a las bocinas y 4 M2 × 5 a la caja |
-| Bloque de cadera | 9,1 g | Placas de sujeción en las cuatro caras de las dos cajas, pared detrás de la caja de pitch, puente de 5 mm hasta la de roll y puente sobre la caja de roll | 10 M2 × 5 a las cajas |
-| Eslabón de cadera | 6,4 g | Placa bajo la bocina de cadera yaw, la U de cadera roll con su travesaño arriba y la unión entre las dos | 12 M2 × 6 a las bocinas |
-| Brazo | 14,6 g | La U sobre las bocinas de hombro roll, con el travesaño bajo la caja, y una barra hueca de 12 × 12 mm y 2 mm de pared, cerrada abajo, hasta la mano a 118 mm del suelo | 8 M2 × 6 a las bocinas |
-| Eslabón de hombro | 6,0 g | Placa sobre la bocina de fuera del hombro pitch, 3 mm más lejos de la bocina que en las demás articulaciones (el resalte llena ese hueco y alrededor de él se enrolla el cable del brazo), y placas de sujeción en las dos caras de la caja de hombro roll, unidas a ella | 4 M2 × 8 a la bocina y 4 M2 × 5 a la caja |
-| Tubo del tronco | 54,6 g | Suelo, techo y paredes laterales de 2 mm, abierto por delante y por detrás; placas de sujeción para las cajas de cadera yaw (abajo, con la de los tornillos dentro), hombro pitch (a los lados) y cuello (arriba); ranuras del suelo para la bocina de cadera yaw; tacos de 5 mm en las ocho esquinas; guías de la batería | 20 M2 × 5 a las cajas (pieza entera) |
+| Bloque de tobillo | 8,5 g | Placas de sujeción en las cuatro caras de las dos cajas, pared contra la cara delantera de la caja de pitch con una ventana para los tornillos del pie, cubierta hasta la de roll por encima de lo que barre el brazo del pie, y puente sobre la caja de roll | 8 M2 × 5 a las cajas |
+| Espinilla | 8,1 g | Dos placas de la bocina de rodilla a la de tobillo pitch, unidas por el lomo de atrás | 16 M2 × 5 a las bocinas |
+| Muslo | 6,0 g | La U de cadera pitch con su travesaño, y las placas de sujeción de la caja de rodilla, que suben hasta él | 8 M2 × 5 a las bocinas y 4 a la caja |
+| Bloque de cadera | 8,8 g | Placas de sujeción en las cuatro caras de las dos cajas, pared detrás de la caja de pitch, puente de 5 mm hasta la de roll y puente sobre la caja de roll | 10 M2 × 5 a las cajas |
+| Eslabón de cadera | 6,4 g | Placa bajo la bocina de cadera yaw, la U de cadera roll con su travesaño arriba y la unión entre las dos | 12 M2 × 5 a las bocinas |
+| Brazo | 14,6 g | La U sobre las bocinas de hombro roll, con el travesaño bajo la caja, y una barra hueca de 12 × 12 mm y 2 mm de pared, cerrada abajo, hasta la mano a 118 mm del suelo | 8 M2 × 5 a las bocinas |
+| Eslabón de hombro | 5,8 g | Placa sobre la bocina de fuera del hombro pitch, 3 mm más lejos de la bocina que en las demás articulaciones (el resalte llena ese hueco y alrededor de él se enrolla el cable del brazo), y placas de sujeción en las dos caras de la caja de hombro roll, unidas a ella | 4 M2 × 8 a la bocina y 4 M2 × 5 a la caja |
+| Tubo del tronco | 53,5 g | Suelo, techo y paredes laterales de 2 mm, abierto por delante y por detrás; placas de sujeción para las cajas de cadera yaw (el suelo, sin tornillos), hombro pitch (a los lados) y cuello (arriba); ranuras del suelo para la bocina de cadera yaw; tacos de 5 mm en las ocho esquinas; rebordes para la placa de caderas, con sus dos tacos, y la guía de arriba de la batería | 12 M2 × 5 a las cajas (pieza entera) |
+| Placa de caderas | 6,0 g | Placa de 2,9 mm sobre las dos cajas de cadera yaw, de pared a pared, con los huecos de sus bocinas de arriba y de sus cables, una ventana entre las cajas y dos tacos delante, que son el tope de la batería | 8 M2 × 6 a las cajas y 2 M2 × 5 a los tacos del tubo (pieza entera) |
 | Tapa delantera | 8,8 g | Placa de 2 mm con una ventana de 60 × 58 mm y, encima, el hueco del interruptor (19 × 13 mm, E) | 4 M2 × 6 a los tacos |
 | Tapa trasera | 8,2 g | Placa de 2 mm con una ventana de 60 × 70 mm y dos topes detrás de la batería | 4 M2 × 6 a los tacos |
 
@@ -114,26 +124,31 @@ Masa por lado, salvo las del tronco, que son una sola pieza; en PETG macizo (las
 la cabeza). El fondo de los agujeros de la bocina y de la caja no se ha medido, así que la rosca que entra se toma del robot anterior
 (diciembre de 2026), que se montó y se movió bien: M2 × 6 por placas de 2,8 mm a las bocinas, unos 2,3 mm de rosca, y quizá 3,1 con
 M2 × 8 por 4 mm; M2 × 5 a las cajas; los M2 entraron en las bocinas «con poca presión». `screw_length` en `printed_parts.py` elige el
-más largo del kit que deja de 2,0 a 3,3 mm de rosca, con la cabeza hundida 0,12 mm en el avellanado de Ø3,8:
+más largo del kit que deja 2,0 mm de rosca o más, con la cabeza hundida 0,12 mm en el avellanado de Ø3,8, y como mucho 2,25 mm en la
+bocina, que sobresale 2,55 mm de la caja (0,3 mm de margen, E, para que la punta no llegue a la caja; auditoría del 8 de diciembre) o
+3,3 mm en la caja (E):
 
 | Unión | Placa | Tornillo | Rosca |
 |---|---|---|---|
-| Bocinas (brazo y resalte) | 3,05 mm | M2 × 6 | 3,1 mm |
+| Bocinas (brazo y resalte) | 3,05 mm | M2 × 5 | 2,1 mm |
 | Bocina de hombro pitch (resalte 3 mm más largo) | 6,05 mm | M2 × 8 | 2,1 mm |
 | Cajas de servo (placa de sujeción) | 2,5 mm | M2 × 5 | 2,6 mm |
+| Cajas de cadera yaw (placa de caderas) | 2,9 mm | M2 × 6 | 3,2 mm |
+| Placa de caderas a los tacos del tubo | 2,5 mm | M2 × 5 | 2,6 mm de los 5 del taco |
 | Tapas a los tacos del tubo | 2 mm | M2 × 6 | 4,1 mm de los 5 del taco |
 
-Si uno toca fondo antes de que la cabeza asiente, se cambia por el siguiente más corto (M2 × 5 en las bocinas, M2 × 4 en las cajas).
+Si uno toca fondo antes de que la cabeza asiente, se cambia por el siguiente más corto, M2 × 4 (1,1 mm de rosca en la bocina: avisar si pasa).
 En total, por pierna: 44 a las bocinas y 22 a las cajas (`case_screws` en `printed_parts.py` los cuenta de la geometría).
 
 Las STL, en mm y en su sitio del robot, están en `cad/parts/` (`muslo_izquierda.stl`, `bloque de cadera_derecha.stl`, `tubo del tronco.stl`...).
 
-**El tronco** es un tubo que se imprime de pie sobre su boca de delante, con dos tapas atornilladas. Las cajas de cadera
-yaw se atornillan desde dentro, las de hombro pitch desde fuera y la del cuello desde arriba, cada una con su bocina asomando por un hueco
-de R8,6. Donde sujeta una caja, la pared crece 0,5 mm hasta los 2,5 de una placa de sujeción, y el eslabón que gira queda a 0,5 mm. La
-batería va sobre las cajas de cadera yaw, apoyada en dos guías de 2 mm en cada pared (debajo, con un tope delante, y encima), y la
-sujetan por detrás dos topes de la tapa trasera. Sale por detrás deslizándose por las guías, quitando la tapa y desenchufando su
-conector, que queda por encima de su camino. La guía de abajo se corta donde los cables de cadera yaw cruzan la cara del servo. La
+**El tronco** es un tubo que se imprime de pie sobre su boca de delante, con dos tapas atornilladas y la placa de caderas. Las
+cajas de cadera yaw apoyan en el suelo y las sujeta por arriba la placa de caderas; las de hombro pitch se atornillan desde fuera y la
+del cuello desde arriba, cada una con su bocina asomando por un hueco de R8,6. Donde sujeta una caja, la pared crece 0,5 mm hasta los
+2,5 de una placa de sujeción, y el eslabón que gira queda a 0,5 mm. La batería va sobre la placa de caderas, con los tacos de la placa
+delante, una guía de 2 mm en cada pared por encima, y dos topes de la tapa trasera detrás. Sale por detrás deslizándose sobre la
+placa, quitando la tapa y desenchufando su conector, que queda por encima de su camino. La placa lleva un hueco donde los cables de
+cadera yaw cruzan la cara del servo, y sus tacos quedan fuera de los cables que suben delante de la batería. La
 ventana de la delantera ventila la Orange Pi, y por encima asoma el interruptor. En el suelo van la IMU, en el centro de la pelvis, y
 delante la placa del bus y el regulador (`TORSO_CONTENTS` en `robot_design.py`, medidas de tienda, E), pegados con cinta de doble cara
 de espuma: así el tubo no depende de los agujeros de unas placas que aún no hay, y la espuma aísla la IMU de las vibraciones. La Orange
@@ -142,7 +157,8 @@ Pi irá en la tapa delantera, con tacos que se dibujan con la placa en mano: rei
 ## Cómo imprimirlas
 
 `analysis/choose_print_orientation.py` elige, para cada pieza, la cara de su caja que va sobre la cama: la que deja menos superficie
-con voladizo de más de 45°, entre las que apoyan 150 mm² o más (E); el pie va siempre con la suela abajo, que se imprime con él
+con voladizo de más de 45°, entre las que apoyan 100 mm² o más y 4 mm² por mm de alto (E; hasta el 8 de diciembre era 150 mm² para todas, y el muslo, sin las
+tiras junto a la ranura, apoya 108 con 20 mm de alto y borde de adherencia); el pie va siempre con la suela abajo, que se imprime con él
 (`results/print_orientation.json`). La cara se nombra en la postura del robot, para la pieza izquierda; la derecha es su simétrica
 (si la izquierda va sobre su cara de la derecha, la derecha va sobre la de la izquierda). El soporte cuenta los techos de los
 agujeros, que salen sin soporte, así que es un tope.
@@ -150,19 +166,27 @@ agujeros, que salen sin soporte, así que es un tope.
 | Pieza | Cara sobre la cama | Voladizo | Apoyo | Alto |
 |---|---|---|---|---|
 | Pie | abajo | 66 mm² | 2448 mm² | 26,0 mm |
-| Bloque de tobillo | arriba | 463 mm² | 560 mm² | 36,5 mm |
+| Bloque de tobillo | arriba | 463 mm² | 560 mm² | 35,5 mm |
 | Espinilla | detrás | 398 mm² | 449 mm² | 18,5 mm |
-| Muslo | detrás | 363 mm² | 155 mm² | 20,0 mm |
-| Bloque de cadera | derecha | 579 mm² | 477 mm² | 28,0 mm |
+| Muslo | detrás | 315 mm² | 108 mm² | 20,0 mm |
+| Bloque de cadera | derecha | 552 mm² | 450 mm² | 28,0 mm |
 | Eslabón de cadera | detrás | 388 mm² | 312 mm² | 66,0 mm |
-| Tubo del tronco | delante | 673 mm² | 756 mm² | 66,0 mm |
+| Tubo del tronco | delante | 466 mm² | 756 mm² | 66,0 mm |
+| Placa de caderas | abajo | 5 mm² | 1594 mm² | 8,9 mm |
 | Tapa delantera del tronco | detrás | 0 mm² | 3458 mm² | 2,0 mm |
 | Tapa trasera del tronco | detrás | 0 mm² | 2955 mm² | 13,0 mm |
 | Eslabón de hombro | arriba | 149 mm² | 175 mm² | 34,0 mm |
 | Brazo | izquierda | 916 mm² | 1418 mm² | 16,0 mm |
 
+**Ajustes en ElegooSlicer** (Centauri Carbon 2, boquilla de 0,4): proceso «0.20mm Strength» con 6 paredes y relleno al 100 %, para
+que salgan macizas como se calculó la masa; filamento «Elegoo PETG» (250 °C, cama a 70 °C); soporte normal automático solo desde la
+cama, para que no entre en los agujeros de los tornillos. Los soportes de árbol fallan al cortar por línea de comandos. La pieza de
+prueba (paso 6.1) está preparada así en `~/Downloads/danny_impresion/muslo_prueba_petg.3mf`, fuera del repositorio: el muslo izquierdo
+apoyado por detrás, 27 min y 6,7 g con soporte y borde (ElegooSlicer, 8 de diciembre). El perfil de proceso se guarda con el
+nombre «Danny PETG macizo 0.20 @CC2».
+
 Se imprimen en PETG macizo (paredes de 2,5 mm con boquilla de 0,4), y el pie con su suela de TPU en la misma impresión. Las dos
-piernas son 12 piezas (6 por lado, más la suela con cada pie) y el tronco, 3. Para comprobarlas:
+piernas son 12 piezas (6 por lado, más la suela con cada pie) y el tronco, 4. Para comprobarlas:
 
 ```bash
 .venv/bin/python analysis/choose_print_orientation.py
@@ -172,12 +196,14 @@ Tornillos, todos M2 de cabeza plana, sumados de las piezas de `analysis/printed_
 
 | Dónde | Piernas | Tronco | Brazos | Total |
 |---|---|---|---|---|
-| Bocinas, M2 × 6 | 88 | — | 16 | 104 |
+| Bocinas, M2 × 5 | 88 | — | 16 | 104 |
 | Bocina de hombro pitch, M2 × 8 | — | — | 8 | 8 |
 | Tapas a los tacos del tubo, M2 × 6 | — | 8 | — | 8 |
-| Cajas de servo, M2 × 5 | 44 | 20 | 8 | 72 |
+| Cajas de servo, M2 × 5 | 44 | 12 | 8 | 64 |
+| Cajas de cadera yaw, M2 × 6 | — | 8 | — | 8 |
+| Placa de caderas al tubo, M2 × 5 | — | 2 | — | 2 |
 
-Del kit (3 × 100 de cada largo) se usan 112 M2 × 6, 72 M2 × 5 y 8 M2 × 8: alcanza.
+Del kit (3 × 100 de cada largo) se usan 170 M2 × 5, 16 M2 × 6 y 8 M2 × 8: alcanza.
 
 ## Cables
 
@@ -251,8 +277,11 @@ En total, 13 cables de 15 cm, 2 de 8 y los 2 que faltan de 16 cm o más.
 - Que los brazos de una U se abran 1 mm (E) al meter el servo, como supone el plan de montaje
   ([assembly.md](assembly.md#qué-no-se-ha-comprobado)), y que 4 tornillos por caja basten: no se ha calculado.
 - En el tronco: cómo se sujeta la Orange Pi (hacen falta sus agujeros, con la placa en mano). La IMU queda en parte sobre el agujero
-  del suelo por el que baja el cable de cadera yaw: la cinta va fuera de él. Que la batería real mida 70 × 35 × 15 mm (E): las guías
-  y los topes están hechos a esa medida.
+  del suelo por el que baja el cable de cadera yaw: la cinta va fuera de él. Que la batería real mida 70 × 35 × 15 mm (E): la placa de
+  caderas, la guía y los topes están hechos a esa medida.
+- La placa de caderas: que los rebordes de 1,5 mm de las paredes aguanten lo que empuja la pierna hacia arriba, y el juego entre las
+  cajas, el suelo y la placa (las cajas miden 22,8 mm y el CAD usa 23: unos 0,2 mm). Ni resistencia ni rigidez calculadas; la
+  placa del tubo a la que sustituye, en voladizo, tampoco lo estaba.
 - Choques del brazo con la pierna con las piezas reales. `check_servo_layout.py` los busca con cajas: el brazo cabe en las suyas, pero
   las piezas de la pierna salen algo de las de la pierna. Tampoco la cabeza con el tronco: la cabeza no está dibujada.
 - Resistencia del brazo: con medio robot apoyado en la mano (4 N a 122,5 mm del eje de hombro roll), la barra trabaja a 2,1 MPa (E,

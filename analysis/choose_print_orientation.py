@@ -5,7 +5,9 @@ ejes), la que deja menos superficie que necesita soporte. Escribe `results/print
 Criterios, fijados el 7 de diciembre antes de calcular:
 - Necesita soporte una cara que mira hacia abajo a más de 45° de la vertical (voladizo) y no está sobre la cama. Se mide su área
   proyectada en la cama, en mm².
-- Solo valen las que apoyan 150 mm² o más en la cama (E: menos se despega, sobre todo en piezas altas como el brazo).
+- Solo valen las que apoyan en la cama 100 mm² o más, y 4 mm² o más por cada mm de alto (E: menos se despega, más en una pieza alta).
+  Era 150 mm² para todas; se cambió el 8 de diciembre porque el muslo, sin las tiras junto a la ranura, apoya 108 mm² por detrás, con
+  20 mm de alto, y de lado pide tres veces más soporte. El laminador añade un borde de adherencia.
 - De esas, la de menos área de soporte; si dos se quedan a 1 mm² o menos, la de más apoyo.
 - El pie va siempre con la suela abajo: la suela de TPU se imprime con él, debajo (multimaterial).
 Lo que no comprueba: puentes cortos (los techos de los agujeros de los tornillos cuentan como voladizo aunque se imprimen sin soporte),
@@ -25,7 +27,8 @@ OUTPUT = hd1910.ROOT / "results" / "print_orientation.json"
 OVERHANG = np.cos(np.radians(45))
 ON_BED = 0.05  # mm: lo que está a esta altura o menos de la cama, apoya
 TIE = 1.0  # mm²
-MIN_BED = 150.0  # mm² (E)
+MIN_BED = 100.0  # mm² (E)
+BED_PER_HEIGHT = 4.0  # mm² por mm de alto (E)
 DOWN = {"−z": (0, 0, -1), "+z": (0, 0, 1), "−x": (-1, 0, 0), "+x": (1, 0, 0), "−y": (0, -1, 0), "+y": (0, 1, 0)}
 NAMES = {"−z": "abajo", "+z": "arriba", "−x": "detrás", "+x": "delante", "−y": "derecha", "+y": "izquierda"}
 FIXED = {"pie": "−z"}  # la suela, debajo
@@ -53,7 +56,8 @@ def score(corners, down):
 
 
 def main():
-    report = {"criterio": {"voladizo_grados": 45, "apoyo_minimo_mm2": MIN_BED, "empate_mm2": TIE}, "piezas": {}}
+    report = {"criterio": {"voladizo_grados": 45, "apoyo_minimo_mm2": MIN_BED, "apoyo_por_mm_de_alto_mm2": BED_PER_HEIGHT,
+                           "empate_mm2": TIE}, "piezas": {}}
     for part in parts.PARTS:
         if part.name == "suela":
             continue
@@ -62,7 +66,7 @@ def main():
         if part.name in FIXED:
             best = FIXED[part.name]
         else:
-            stable = {label: option for label, option in options.items() if option[1] >= MIN_BED}
+            stable = {label: option for label, option in options.items() if option[1] >= max(MIN_BED, BED_PER_HEIGHT * option[2])}
             least = min(support for support, _, _ in stable.values())
             best = max((label for label, (support, _, _) in stable.items() if support <= least + TIE), key=lambda label: options[label][1])
         support, bed, height = options[best]

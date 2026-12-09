@@ -150,14 +150,14 @@ class Part:
 # Lo que no es servo. Piezas impresas: las de la pierna, el tronco, el hombro y el brazo, del CAD (printed_parts.py, PETG macizo; las comprueba check_printed_parts.py); el resto, estimadas (E)
 PARTS = (
     Part("eslabón de cadera yaw", 6.4, "{side}_hip_yaw", "CAD", "estructura impresa", per_side=True),
-    Part("bloque de cadera (roll y pitch)", 9.1, "{side}_hip_roll", "CAD", "estructura impresa", per_side=True),
-    Part("muslo", 6.2, "{side}_thigh", "CAD", "estructura impresa", per_side=True),
+    Part("bloque de cadera (roll y pitch)", 8.8, "{side}_hip_roll", "CAD", "estructura impresa", per_side=True),
+    Part("muslo", 6.0, "{side}_thigh", "CAD", "estructura impresa", per_side=True),
     Part("espinilla", 8.1, "{side}_shin", "CAD", "estructura impresa", per_side=True),
-    Part("bloque de tobillo (pitch y roll)", 8.8, "{side}_ankle", "CAD", "estructura impresa", per_side=True),
+    Part("bloque de tobillo (pitch y roll)", 8.5, "{side}_ankle", "CAD", "estructura impresa", per_side=True),
     Part("pie con suela de TPU", 14.4, "{side}_foot", "CAD", "estructura impresa", per_side=True),
-    Part("eslabón de hombro", 6.0, "{side}_shoulder", "CAD", "estructura impresa", per_side=True),
+    Part("eslabón de hombro", 5.8, "{side}_shoulder", "CAD", "estructura impresa", per_side=True),
     Part("brazo de 13 cm", 14.6, "{side}_arm", "CAD", "estructura impresa", per_side=True),
-    Part("carcasa del tronco (tubo y dos tapas)", 71.6, "torso", "CAD", "estructura impresa"),
+    Part("carcasa del tronco (tubo, dos tapas y placa de caderas)", 76.5, "torso", "CAD", "estructura impresa"),
     Part("carcasa de la cabeza", 15, "head", "E", "estructura impresa"),
     Part("Orange Pi Zero 3W de 4 GB", 14, "torso", "V, reseñas", "electrónica, cables y tornillos"),
     Part("disipador del ordenador", 6, "torso", "E", "electrónica, cables y tornillos"),
@@ -183,16 +183,16 @@ class TorsoItem:
 
 
 FLOOR_TOP = TORSO_BOTTOM_Z + SHELL_WALL
-SWITCH_CENTER = (0.024, 0.022, 0.2485)  # interruptor de balancín, tipo KCD11 (E)
+SWITCH_CENTER = (0.024, 0.022, 0.2485)  # interruptor de balancín KCD1 de 10 A: caja de 21 × 15 mm (E)
 SWITCH_OPENING = ((SWITCH_CENTER[1] - 0.0095, SWITCH_CENTER[1] + 0.0095), (SWITCH_CENTER[2] - 0.0065, SWITCH_CENTER[2] + 0.0065))  # (y, z), m: hueco de 19 × 13 mm en la tapa delantera
 FRONT_WINDOW_TOP = 0.238  # la ventana de la tapa delantera acaba por debajo del interruptor
 BATTERY_OUT = 0.05  # m que se desliza la batería hacia atrás para sacarla
 
 TORSO_CONTENTS = (
-    # sobre las cajas de cadera yaw, por encima de la salida del cable de su bocina libre, con 0,5 mm de holgura; apoyada en las guías
-    # del tubo y sujeta por detrás con los topes de la tapa trasera, que se quita para sacarla
+    # sobre las cajas de cadera yaw, por encima de la salida del cable de su bocina libre, con 0,5 mm de holgura; apoyada en la placa
+    # de caderas, bajo la guía del tubo, y sujeta por detrás con los topes de la tapa trasera, que se quita para sacarla
     TorsoItem("batería 2S 1000 mAh", (-0.004, 0.0, HIP_YAW_Z + CASE_FACE + CABLE_EXIT_HEIGHT + 0.0005 + 0.0075), (0.0175, 0.035, 0.0075),
-              mount="tubo del tronco"),
+              mount="placa de caderas"),
     TorsoItem("Orange Pi con disipador", (0.026, 0.0, TORSO_CENTER_Z + 0.009), (0.006, 0.0325, 0.016),
               ("Orange Pi Zero 3W de 4 GB", "disipador del ordenador")),
     # en el centro de la pelvis, pegada con 3 mm de cinta de espuma (la caja es la placa de 25,4 × 17,8 mm con sus chips, Adafruit 4754)

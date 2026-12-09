@@ -5,8 +5,8 @@ hacerlo; cada fase termina en una puerta: lo que tiene que cumplirse para pasar 
 validación reproducible, documentación y una auditoría independiente. Las fases 6 a 8 se solapan: el amigo entrena (7) mientras el
 dueño imprime y monta (6 y 8). **Nada se compra sin aprobación del dueño.**
 
-Fase actual: **4, CAD**. La puerta para imprimir las piernas y el tronco se cumple en el CAD (7 de diciembre); lo siguiente es
-la pieza de prueba (6.1), y en paralelo la cabeza (4.10) cuando estén la Orange Pi y la cámara.
+Fase actual: **4, CAD**. Las piernas y el tronco se pueden imprimir: la cadera yaw entra en el tronco con la placa de caderas (4.6,
+9 de diciembre). Lo siguiente es la pieza de prueba (6.1), y en paralelo la cabeza (4.10) cuando estén la Orange Pi y la cámara.
 
 ## Fase 1: investigación
 
@@ -42,28 +42,30 @@ Las piezas se dibujan por scripts (`analysis/printed_parts.py`; en Fusion con el
 | Paso | Trabajo | Estado |
 |---|---|---|
 | 4.1 | Los 17 servos colocados sin choques, cada articulación en todo su rango | Hecho (`check_servo_layout.py`, `BuildServoLayout`) |
-| 4.2 | Piezas de la pierna, el tronco (tubo y dos tapas), el hombro y el brazo, sin choques en todo el recorrido | Hecho (`check_printed_parts.py`, [printed-parts.md](documentation/printed-parts.md)) |
+| 4.2 | Piezas de la pierna, el tronco (tubo, dos tapas y placa de caderas), el hombro y el brazo, sin choques en todo el recorrido | Hecho (`check_printed_parts.py`, [printed-parts.md](documentation/printed-parts.md)) |
 | 4.3 | Recorrido y largo de cada cable | Hecho salvo cadera pitch → tobillo pitch, que pide uno de 16 cm o más (`check_cable_routes.py`) |
-| 4.4 | Interior del tronco: batería en guías, componentes con cinta de espuma, corriente por rama del bus | Hecho con medidas de tienda (E); la rama más cargada lleva 1,40 A en 1 s, para 2 A (E) |
-| 4.5 | Montable: cada tornillo se puede atornillar en algún orden de montaje | Hecho el 7 de diciembre: con un destornillador de Ø3,5 × 50 mm (E), los 112 tornillos del lado izquierdo y del tronco (el derecho es simétrico) tienen un orden. Para ello cambiaron el bloque de cadera, el de tobillo, el tubo y la tapa trasera ([printed-parts.md](documentation/printed-parts.md), `plan_assembly.py`) |
-| 4.6 | Montable: cada servo entra en su sitio, y los brazos de cada U se abren lo bastante para meterlo con sus bocinas | Hecho en el mismo orden: cada servo entra con sus bocinas puestas (no se desmontan), deslizando entre sus dos placas por una ranura del ancho de la bocina, y la segunda pierna entra entera por detrás. Supone que una U se abre 1 mm (E, se ve en el paso 6.1) |
+| 4.4 | Interior del tronco: batería sobre la placa de caderas, componentes con cinta de espuma, corriente por rama del bus | Hecho con medidas de tienda (E); la rama más cargada lleva 1,40 A en 1 s, para 2 A (E) |
+| 4.5 | Montable: cada tornillo se puede atornillar en algún orden de montaje | Hecho el 7 de diciembre: con un destornillador de Ø3,5 × 50 mm (E), los 113 tornillos del lado izquierdo y del tronco (el derecho es simétrico) tienen un orden. Para ello cambiaron el bloque de cadera, el de tobillo, el tubo y la tapa trasera, y el 9 de diciembre se añadió la placa de caderas ([printed-parts.md](documentation/printed-parts.md), `plan_assembly.py`) |
+| 4.6 | Montable: cada servo entra en su sitio, y los brazos de cada U se abren lo bastante para meterlo con sus bocinas | Hecho el 9 de diciembre: cada servo entra con sus bocinas puestas (no se desmontan), deslizando entre sus dos placas por una ranura del ancho de la bocina. La auditoría del 8 encontró que la cadera yaw no entraba en el tubo con su bocina de arriba; ahora la sujeta la placa de caderas, que se atornilla a los dos servos en la mesa y entra con las dos piernas por la boca de atrás. Supone que una U se abre 1 mm (E, se ve en el paso 6.1) |
 | 4.7 | Guía de montaje: ID de cada servo, cable de cada unión, tornillos y orden | Hecho: [assembly.md](documentation/assembly.md), sin probar con piezas |
 | 4.8 | Orientación de impresión de cada pieza | Hecho (`choose_print_orientation.py`) |
 | 4.9 | Exportar a MuJoCo | Hecho: `export_robot_model.py` escribe `model/danny.xml` ([robot-model.md](documentation/robot-model.md)). Se repite al cambiar una pieza, con la fase 5.2 |
 | 4.10 | Cabeza, con el soporte de la Orange Pi y la cámara | Pendiente: espera a tener la Orange Pi y la cámara |
 | 4.11 | Piezas en Fusion, para verlas | Pendiente (`BuildPrintedParts`) |
 
-**Puerta para imprimir las piernas y el tronco:** 4.1 a 4.9 hechas, con el modelo regenerado y 5.2 cumpliendo con él. Cumplida el 7 de diciembre.
+**Puerta para imprimir las piernas y el tronco:** 4.1 a 4.9 hechas, con el modelo regenerado y 5.2 cumpliendo con él. Se dio por cumplida
+el 7 de diciembre; la auditoría del 8 encontró que la cadera yaw no entraba en el tubo con su bocina de arriba (4.6), y se volvió a
+cumplir el 9 con la placa de caderas.
 
 **Puerta de la fase:** robot completo, cabeza incluida, sin choques y montable, con tornillos y cables comprobados, y masa estimada de
-0,9 kg o menos (objetivo 0,8). Con todo dibujado salvo la cabeza, 811 g.
+0,9 kg o menos (objetivo 0,8). Con todo dibujado salvo la cabeza, 814 g.
 
 ## Fase 5: simulación en MuJoCo
 
 | Paso | Trabajo | Estado |
 |---|---|---|
 | 5.1 | Modelo desde el CAD, con colisiones entre eslabones y el servo medido (`analysis/hd1910.py`) | Hecho el 6 de diciembre: `model/danny.xml` con los servos BAM de `hd1910.Servos`; el lado derecho gira en espejo |
-| 5.2 | Comprobar M1, y que M2 a M5 son posibles con los rangos y pares; M2 con brazos de 13 cm es el riesgo principal | Hecho. M1 cumple con las masas del CAD, en el modelo de cajas (`results/walking_loads.json`). M2 posible, con poco margen sin realimentación: se levanta boca abajo y se gira desde boca arriba; las dos seguidas, 4 de 4 caídas a las dos tensiones. M3 a M5 posibles a 7,4 y 6 V: en las posturas sostenidas, servos al 39 % como mucho; en el golpe de la patada, al 74 % ([robot-model.md](documentation/robot-model.md)) |
+| 5.2 | Comprobar M1, y que M2 a M5 son posibles con los rangos y pares; M2 con brazos de 13 cm es el riesgo principal | Hecho. M1 cumple con las masas del CAD, en el modelo de cajas (`results/walking_loads.json`). M2 posible, con poco margen sin realimentación: se levanta boca abajo y se gira desde boca arriba; las dos seguidas, 4 de 4 caídas a las dos tensiones. M3 a M5 posibles a 7,4 y 6 V: en las posturas sostenidas, servos al 38 % como mucho; en el golpe de la patada, al 74 % ([robot-model.md](documentation/robot-model.md)) |
 | 5.3 | Modelo de entrenamiento para mjlab | Pendiente: lo hace el amigo al registrar `model/danny.xml` ([training-setup.md](documentation/training-setup.md)) |
 
 **Puerta:** M1 cumple en el modelo del CAD, y M2 a M5 son posibles. Cumplida para lo dibujado; se repite al cambiar una pieza.
@@ -74,7 +76,7 @@ Las piezas se dibujan por scripts (`analysis/printed_parts.py`; en Fusion con el
 |---|---|---|
 | 6.1 | Pieza de prueba (muslo, que lleva una U y una placa con ranura) con dos servos: holguras de 0,5 mm (E), la caja deslizando con sus bocinas por las ranuras, la U abriéndose al meter el servo y los tornillos M2 × 5 y × 6 | Pendiente |
 | 6.2 | Largo de los tornillos | Hecho el 7 de diciembre: del kit del dueño, con la rosca que funcionó en el robot anterior ([printed-parts.md](documentation/printed-parts.md)) |
-| 6.3 | Comprar lo que falte, con aprobación: 4 servos, 2 cables de 16 cm o más, y la batería y la electrónica del tronco | Pendiente |
+| 6.3 | Comprar lo que falte, con aprobación: 4 servos, 2 cables de 16 cm o más, y la batería y la electrónica del tronco | Lista propuesta el 8 de diciembre, sin aprobar ([materials.md](documentation/materials.md#lista-de-compras-propuesta-paso-63-sin-aprobar)) |
 | 6.4 | ID y cero de cada servo antes de atornillarlo | Pendiente |
 | 6.5 | Imprimir y montar las piernas y el tronco; pesar cada sección y pasarla al modelo | Pendiente |
 | 6.6 | Programa básico: leer y mover cada articulación, comprobar su sentido y su rango, con el robot sujeto | Pendiente |

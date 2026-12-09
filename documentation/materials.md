@@ -20,9 +20,29 @@ Lo que ya hay en casa, a 6 de diciembre de 2026. **No se compra nada sin aprobac
 
 **Sin decidir ni comprar:** el ordenador de a bordo, la cámara (IMX219 prevista), el micrófono, el altavoz, la IMU, la batería 2S y
 su electrónica. El tronco está dibujado con medidas de tienda (E, [architecture.md](architecture.md#electrónica)) para: IMU BNO085 en
-placa de 25,4 × 17,8 mm (tipo Adafruit 4754), regulador de 5 V y 3 A de 22 × 17 mm, interruptor de balancín de 10 A con hueco de 19 × 13
-mm (tipo KCD11), conector XT30, cable de silicona de 18 AWG y una placa del bus de 20 × 30 mm con cinco tomas AMP 2.0 de 3 pines.
+placa de 25,4 × 17,8 mm (tipo Adafruit 4754), regulador de 5 V y 3 A de 22 × 17 mm, interruptor de balancín KCD1 de 10 A (21 × 15 mm, hueco de
+19 × 13 mm), conector XT30, cable de silicona de 18 AWG y una placa del bus de 20 × 30 mm con cinco tomas AMP 2.0 de 3 pines.
 Si se compra otra cosa, se cambian sus medidas en `robot_design.TORSO_CONTENTS` y se repiten las comprobaciones.
+
+## Lista de compras propuesta (paso 6.3, sin aprobar)
+
+Para imprimir y montar las piernas y el tronco (fase 6). Precios de AliExpress vistos el 8 de diciembre de 2026 desde la tienda de
+España, en euros con IVA: en Colombia cambian el precio, el envío y los aranceles (E). **Nada se compra sin aprobación del dueño.**
+
+| Qué | Cuántos | Precio visto | Enlace | Nota |
+|---|---|---|---|---|
+| Servo Feetech **HD-1910-C001** (12 kg) | 4 | 17 a 31 € cada uno (lote de 5: 155 €) | [búsqueda](https://es.aliexpress.com/w/wholesale-feetech-hd-1910.html) | El enlace de la compra anterior ya no existe. Ojo: hay anuncios de 9 kg; tiene que ser el C001 de 12 kg, como los 13 que hay |
+| Cable AMP 2.0 a AMP 2.0 de **20 cm** para HD-1910 | 1 lote de 5 | 7,19 € | [DIYmalls](https://es.aliexpress.com/item/1005013536888526.html) | Hacen falta 2 (cadera pitch → tobillo pitch, que pide 16 cm o más). «Doble extremo inverso», como los de 15 cm que hay (sin comprobar que sean iguales) |
+| Batería LiPo **2S 1000 mAh con XT30** | 1 (2 para turnarlas) | 9,99 € | [TERANTY](https://es.aliexpress.com/item/1005008363200679.html) | Mide 60 × 30 × **16** mm y el tronco está dibujado para 70 × 35 × 15 (E): 1 mm más alta. Antes de comprar, se mete su medida en `robot_design.TORSO_CONTENTS` y se repiten las comprobaciones |
+| IMU **BNO085** en placa | 1 | 18 a 32 € | [Adafruit 4754](https://es.aliexpress.com/item/1005010533705883.html) | La Adafruit es la de 25,4 × 17,8 mm del dibujo; la GY-BNO085 (17,69 €, [enlace](https://es.aliexpress.com/item/32910814295.html)) es más barata pero de otra medida |
+| Regulador **5 V y 3 A** (MINI560) | 1 (vienen varios) | — | [búsqueda](https://es.aliexpress.com/w/wholesale-mini560-5v-3a.html) | Para la Orange Pi; se puede esperar a tenerla (fase 8) |
+| Interruptor de balancín **KCD1** de 2 pines (ON-OFF), 21 × 15 mm | 1 (vienen 10) | 4,79 € el lote de 10 | [KCD1](https://es.aliexpress.com/item/1005006332969902.html) | 10 A a 125 V CA (a 8,4 V en continua, sin dato, E); el robot pide 6 A de pico. Es la medida del hueco de la tapa delantera. No el KCD11 de 10 × 15 mm, que aguanta 3 A (dueño, 8 de diciembre) |
+| Conectores XT30 macho y hembra y cable de silicona de 18 AWG | Unos pocos | — | — | Para el reparto de la batería |
+
+**Se queda para la fase 8:** la Orange Pi Zero 3W, la cámara, el audio y la placa del bus, que lleva el adaptador semidúplex entre la
+UART de la Orange Pi y el bus de servos y aún no está diseñada. Para las pruebas de la fase 6 basta la FE-URT-2 y la fuente que ya hay.
+
+**Falta saber del dueño:** si tiene cargador de LiPo 2S con balanceo.
 
 ## Ordenador de a bordo: Orange Pi Zero 3W (propuesta del dueño, 6 de diciembre)
 

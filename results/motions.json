@@ -16,19 +16,19 @@
      "inclinacion_final_rad": 0.012,
      "otros_contactos_con_el_suelo": [],
      "contactos_entre_piezas": [],
-     "uso_max_en_espera": 0.178,
+     "uso_max_en_espera": 0.179,
      "servo": "right_knee",
-     "uso_max_en_todo": 0.178,
+     "uso_max_en_todo": 0.179,
      "servo_en_todo": "right_knee",
      "pies_se_mueven_mm_max": 0.067,
      "tronco_gira_rad_max": 1e-05,
      "corriente_por_rama": {
       "pierna izquierda": {
-       "pico_A": 0.07,
+       "pico_A": 0.08,
        "rms_1s_A": 0.04
       },
       "pierna derecha": {
-       "pico_A": 0.07,
+       "pico_A": 0.08,
        "rms_1s_A": 0.04
       },
       "brazo izquierdo": {
@@ -63,13 +63,13 @@
      "contactos_entre_piezas": [],
      "uso_max_en_espera": 0.116,
      "servo": "right_hip_pitch",
-     "uso_max_en_todo": 0.215,
+     "uso_max_en_todo": 0.216,
      "servo_en_todo": "right_knee",
      "pies_se_mueven_mm_max": 0.091,
      "tronco_gira_rad_max": 1e-05,
      "corriente_por_rama": {
       "pierna izquierda": {
-       "pico_A": 0.12,
+       "pico_A": 0.13,
        "rms_1s_A": 0.07
       },
       "pierna derecha": {
@@ -107,12 +107,12 @@
     "inclinacion_final_rad": 0.012,
     "otros_contactos_con_el_suelo": [],
     "contactos_entre_piezas": [],
-    "uso_max_en_espera": 0.311,
+    "uso_max_en_espera": 0.312,
     "servo": "left_hip_roll",
     "uso_max_en_todo": 0.601,
     "servo_en_todo": "left_hip_roll",
-    "pies_se_mueven_mm_max": 98.598,
-    "tronco_gira_rad_max": 0.01722,
+    "pies_se_mueven_mm_max": 98.604,
+    "tronco_gira_rad_max": 0.01711,
     "corriente_por_rama": {
      "pierna izquierda": {
       "pico_A": 0.36,
@@ -141,21 +141,21 @@
     },
     "pie_de_la_patada_toca_el_suelo": false,
     "cadera_roll_para_pasar_el_peso_rad": -0.282,
-    "pie_levantado_mm": 28.5,
+    "pie_levantado_mm": 28.6,
     "pie_al_patear_mm": 63.3,
     "cumple": true
    },
    "empujon_sin_realimentacion": {
     "adelante": {
-     "impulso_Ns": 0.22,
-     "velocidad_m_s": 0.272
+     "impulso_Ns": 0.223,
+     "velocidad_m_s": 0.274
     },
     "atrás": {
-     "impulso_Ns": 0.109,
-     "velocidad_m_s": 0.135
+     "impulso_Ns": 0.11,
+     "velocidad_m_s": 0.136
     },
     "al lado": {
-     "impulso_Ns": 0.323,
+     "impulso_Ns": 0.324,
      "velocidad_m_s": 0.398
     }
    },
@@ -206,7 +206,7 @@
      "contactos_entre_piezas": [],
      "uso_max_en_espera": 0.057,
      "servo": "right_ankle_pitch",
-     "uso_max_en_todo": 0.059,
+     "uso_max_en_todo": 0.058,
      "servo_en_todo": "right_ankle_pitch",
      "pies_se_mueven_mm_max": 0.007,
      "tronco_gira_rad_max": 0.00011,
@@ -282,7 +282,7 @@
      "inclinacion_final_rad": 0.008,
      "otros_contactos_con_el_suelo": [],
      "contactos_entre_piezas": [],
-     "uso_max_en_espera": 0.051,
+     "uso_max_en_espera": 0.05,
      "servo": "right_ankle_pitch",
      "uso_max_en_todo": 0.054,
      "servo_en_todo": "left_ankle_pitch",
@@ -323,7 +323,7 @@
      "contactos_entre_piezas": [],
      "uso_max_en_espera": 0.044,
      "servo": "right_ankle_pitch",
-     "uso_max_en_todo": 0.056,
+     "uso_max_en_todo": 0.055,
      "servo_en_todo": "left_ankle_pitch",
      "pies_se_mueven_mm_max": 0.004,
      "tronco_gira_rad_max": 7e-05,
@@ -362,7 +362,7 @@
      "contactos_entre_piezas": [],
      "uso_max_en_espera": 0.057,
      "servo": "left_ankle_pitch",
-     "uso_max_en_todo": 0.059,
+     "uso_max_en_todo": 0.058,
      "servo_en_todo": "left_ankle_pitch",
      "pies_se_mueven_mm_max": 0.007,
      "tronco_gira_rad_max": 0.00011,
@@ -438,7 +438,7 @@
      "inclinacion_final_rad": 0.008,
      "otros_contactos_con_el_suelo": [],
      "contactos_entre_piezas": [],
-     "uso_max_en_espera": 0.051,
+     "uso_max_en_espera": 0.05,
      "servo": "left_ankle_pitch",
      "uso_max_en_todo": 0.054,
      "servo_en_todo": "right_ankle_pitch",
@@ -546,9 +546,9 @@
      "inclinacion_final_rad": 0.015,
      "otros_contactos_con_el_suelo": [],
      "contactos_entre_piezas": [],
-     "uso_max_en_espera": 0.222,
+     "uso_max_en_espera": 0.224,
      "servo": "right_knee",
-     "uso_max_en_todo": 0.222,
+     "uso_max_en_todo": 0.224,
      "servo_en_todo": "right_knee",
      "pies_se_mueven_mm_max": 0.069,
      "tronco_gira_rad_max": 1e-05,
@@ -588,12 +588,12 @@
     },
     "en cuclillas": {
      "inclinacion_max_rad": 0.189,
-     "inclinacion_final_rad": 0.017,
+     "inclinacion_final_rad": 0.016,
      "otros_contactos_con_el_suelo": [],
      "contactos_entre_piezas": [],
-     "uso_max_en_espera": 0.142,
+     "uso_max_en_espera": 0.143,
      "servo": "right_hip_pitch",
-     "uso_max_en_todo": 0.268,
+     "uso_max_en_todo": 0.269,
      "servo_en_todo": "right_knee",
      "pies_se_mueven_mm_max": 0.09,
      "tronco_gira_rad_max": 1e-05,
@@ -633,16 +633,16 @@
     }
    },
    "patada": {
-    "inclinacion_max_rad": 0.084,
+    "inclinacion_max_rad": 0.085,
     "inclinacion_final_rad": 0.016,
     "otros_contactos_con_el_suelo": [],
     "contactos_entre_piezas": [],
-    "uso_max_en_espera": 0.39,
+    "uso_max_en_espera": 0.38,
     "servo": "left_hip_roll",
-    "uso_max_en_todo": 0.74,
+    "uso_max_en_todo": 0.742,
     "servo_en_todo": "left_hip_roll",
-    "pies_se_mueven_mm_max": 97.868,
-    "tronco_gira_rad_max": 0.014,
+    "pies_se_mueven_mm_max": 97.877,
+    "tronco_gira_rad_max": 0.01449,
     "corriente_por_rama": {
      "pierna izquierda": {
       "pico_A": 0.34,
@@ -671,21 +671,21 @@
     },
     "pie_de_la_patada_toca_el_suelo": false,
     "cadera_roll_para_pasar_el_peso_rad": -0.282,
-    "pie_levantado_mm": 28.5,
+    "pie_levantado_mm": 28.6,
     "pie_al_patear_mm": 63.3,
     "cumple": true
    },
    "empujon_sin_realimentacion": {
     "adelante": {
-     "impulso_Ns": 0.229,
+     "impulso_Ns": 0.23,
      "velocidad_m_s": 0.283
     },
     "atrás": {
-     "impulso_Ns": 0.109,
-     "velocidad_m_s": 0.134
+     "impulso_Ns": 0.11,
+     "velocidad_m_s": 0.135
     },
     "al lado": {
-     "impulso_Ns": 0.322,
+     "impulso_Ns": 0.323,
      "velocidad_m_s": 0.397
     }
    },
@@ -812,7 +812,7 @@
      "inclinacion_final_rad": 0.008,
      "otros_contactos_con_el_suelo": [],
      "contactos_entre_piezas": [],
-     "uso_max_en_espera": 0.063,
+     "uso_max_en_espera": 0.062,
      "servo": "right_ankle_pitch",
      "uso_max_en_todo": 0.066,
      "servo_en_todo": "left_ankle_pitch",
@@ -894,7 +894,7 @@
      "servo": "left_ankle_pitch",
      "uso_max_en_todo": 0.071,
      "servo_en_todo": "left_ankle_pitch",
-     "pies_se_mueven_mm_max": 0.007,
+     "pies_se_mueven_mm_max": 0.006,
      "tronco_gira_rad_max": 0.0001,
      "corriente_por_rama": {
       "pierna izquierda": {
@@ -968,11 +968,11 @@
      "inclinacion_final_rad": 0.008,
      "otros_contactos_con_el_suelo": [],
      "contactos_entre_piezas": [],
-     "uso_max_en_espera": 0.063,
+     "uso_max_en_espera": 0.062,
      "servo": "left_ankle_pitch",
      "uso_max_en_todo": 0.066,
      "servo_en_todo": "right_ankle_pitch",
-     "pies_se_mueven_mm_max": 0.003,
+     "pies_se_mueven_mm_max": 0.004,
      "tronco_gira_rad_max": 6e-05,
      "corriente_por_rama": {
       "pierna izquierda": {

@@ -1,11 +1,11 @@
 {
-  "masa_total_g": 810.8000000000001,
+  "masa_total_g": 813.7,
   "objetivo_g": 800.0,
   "limite_g": 900.0,
   "grupos_g": {
     "batería": 60.0,
     "servos": 408.0,
-    "estructura impresa": 233.8,
+    "estructura impresa": 236.7,
     "electrónica, cables y tornillos": 109.0
   },
   "piezas": [
@@ -24,13 +24,13 @@
     {
       "pieza": "bloque de cadera (roll y pitch)",
       "unidades": 2,
-      "g": 18.2,
+      "g": 17.6,
       "fuente": "CAD"
     },
     {
       "pieza": "muslo",
       "unidades": 2,
-      "g": 12.4,
+      "g": 12.0,
       "fuente": "CAD"
     },
     {
@@ -42,7 +42,7 @@
     {
       "pieza": "bloque de tobillo (pitch y roll)",
       "unidades": 2,
-      "g": 17.6,
+      "g": 17.0,
       "fuente": "CAD"
     },
     {
@@ -54,7 +54,7 @@
     {
       "pieza": "eslabón de hombro",
       "unidades": 2,
-      "g": 12.0,
+      "g": 11.6,
       "fuente": "CAD"
     },
     {
@@ -64,9 +64,9 @@
       "fuente": "CAD"
     },
     {
-      "pieza": "carcasa del tronco (tubo y dos tapas)",
+      "pieza": "carcasa del tronco (tubo, dos tapas y placa de caderas)",
       "unidades": 1,
-      "g": 71.6,
+      "g": 76.5,
       "fuente": "CAD"
     },
     {
@@ -137,14 +137,14 @@
     }
   ],
   "energia": {
-    "servos_marcha_W": 6.17,
+    "servos_marcha_W": 6.18,
     "margen_servos": 1.5,
     "ordenador_W": 6.0,
     "audio_y_sensores_W": 1.0,
-    "total_W": 17.03,
+    "total_W": 17.05,
     "necesaria_Wh": 7.1,
     "bateria_Wh": 7.4,
-    "autonomia_min": 20.9
+    "autonomia_min": 20.8
   },
   "cumple_masa": true,
   "cumple_objetivo_masa": false,

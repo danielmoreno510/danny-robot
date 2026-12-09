@@ -70,18 +70,17 @@ def obstacles():
             continue
         found.append((name, bare, None, box_solid(center, half)))
     for servo in design.SERVOS:
-        if servo.case_body not in BODIES or servo.joint not in design.LEG_JOINTS + design.ARM_JOINTS:
+        if servo.case_body not in BODIES:
             continue
         axis = np.array(design.JOINT_AXES[servo.joint], dtype=float)
-        for side in (1, -1):
-            if servo.plate_side and side != np.sign(np.dot(servo.plate_side, axis)):
-                continue
+        for side in (1, -1):  # el HD-1910 lleva bocina en las dos caras, y entra con las dos puestas
             shaft = np.array(servo.shaft)
             disc = parts.cylinder(shaft + axis * side * (design.CASE_FACE + parts.HORN_GAP),
                                   shaft + axis * side * design.HORN_TOP, design.HORN_RADIUS)
             label = {(0, 0, 1): "arriba", (0, 0, -1): "abajo", (0, 1, 0): "izquierda", (0, -1, 0): "derecha", (1, 0, 0): "delante",
                      (-1, 0, 0): "detrás"}[tuple(int(v) for v in axis * side)]
-            found.append((f"bocina de {servo.joint} {label}", servo.bracket_body, servo.joint, parts.primitive_solid(disc)))
+            body = servo.bracket_body if servo.bracket_body in BODIES else servo.case_body  # el cuello, mientras no haya cabeza
+            found.append((f"bocina de {servo.joint} {label}", body, servo.joint, parts.primitive_solid(disc)))
     for servo in design.SERVOS:
         if servo.case_body in BODIES:
             for exit_box, label in zip(parts.cable_exits(servo.joint), ("+", "−") if not servo.cable_edge else ("salida", "cruce")):

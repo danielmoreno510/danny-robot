@@ -4,8 +4,8 @@
   "destornillador_largo_mm": 50.0,
   "posturas": "cero y una de cada 4 del recorrido"
  },
- "tornillos": 112,
- "uniones": 19,
+ "tornillos": 113,
+ "uniones": 20,
  "sin_orden_posible": [],
  "orden": [
   {
@@ -119,19 +119,7 @@
    "antes_de_unir": []
   },
   {
-   "pieza": "tapa delantera del tronco",
-   "a": "tubo del tronco",
-   "tornillos": {
-    "tapa": 2
-   },
-   "se_mueve": [
-    "tubo del tronco"
-   ],
-   "llega": "de detrás",
-   "antes_de_unir": []
-  },
-  {
-   "pieza": "tubo del tronco",
+   "pieza": "placa de caderas",
    "a": "servo de cadera yaw",
    "tornillos": {
     "caja": 4
@@ -139,10 +127,11 @@
    "se_mueve": [
     "servo de cadera yaw"
    ],
-   "llega": "de detrás",
+   "llega": "de abajo",
    "antes_de_unir": [
     "interior del tronco",
-    "servo de hombro pitch"
+    "servo de hombro pitch",
+    "tubo del tronco"
    ]
   },
   {
@@ -153,9 +142,8 @@
     "tornillo central de la bocina": 1
    },
    "se_mueve": [
-    "servo de cadera yaw",
-    "tapa delantera del tronco",
-    "tubo del tronco"
+    "placa de caderas",
+    "servo de cadera yaw"
    ],
    "llega": "de delante",
    "antes_de_unir": [
@@ -186,16 +174,27 @@
    "se_mueve": [
     "bloque de cadera",
     "eslabón de cadera",
+    "placa de caderas",
     "servo de cadera pitch",
     "servo de cadera roll",
-    "servo de cadera yaw",
-    "tapa delantera del tronco",
-    "tubo del tronco"
+    "servo de cadera yaw"
    ],
    "llega": "de delante",
    "antes_de_unir": [
     "servo de cadera pitch derecha"
    ]
+  },
+  {
+   "pieza": "tapa delantera del tronco",
+   "a": "tubo del tronco",
+   "tornillos": {
+    "tapa": 2
+   },
+   "se_mueve": [
+    "tubo del tronco"
+   ],
+   "llega": "de detrás",
+   "antes_de_unir": []
   },
   {
    "pieza": "tubo del tronco",
@@ -236,7 +235,7 @@
    "se_mueve": [
     "servo de hombro roll"
    ],
-   "llega": "de la izquierda, y abajo los últimos 18 mm",
+   "llega": "de abajo",
    "antes_de_unir": []
   },
   {
@@ -363,6 +362,60 @@
    "antes_de_unir": []
   },
   {
+   "pieza": "tubo del tronco",
+   "a": "servo de hombro pitch derecha",
+   "tornillos": {
+    "caja": 4
+   },
+   "se_mueve": [
+    "servo de hombro pitch derecha"
+   ],
+   "llega": "de detrás, y izquierda los últimos 8 mm",
+   "antes_de_unir": [
+    "eslabón de hombro derecha",
+    "servo de hombro roll derecha"
+   ]
+  },
+  {
+   "pieza": "tubo del tronco",
+   "a": "servo de cuello",
+   "tornillos": {
+    "caja": 4
+   },
+   "se_mueve": [
+    "servo de cuello"
+   ],
+   "llega": "de detrás, y abajo los últimos 4 mm",
+   "antes_de_unir": []
+  },
+  {
+   "pieza": "eslabón de hombro derecha",
+   "a": "servo de hombro pitch derecha",
+   "tornillos": {
+    "bocina": 4,
+    "tornillo central de la bocina": 1
+   },
+   "se_mueve": [
+    "eslabón de hombro derecha"
+   ],
+   "llega": "de la derecha",
+   "antes_de_unir": [
+    "servo de hombro roll derecha"
+   ]
+  },
+  {
+   "pieza": "eslabón de hombro derecha",
+   "a": "servo de hombro roll derecha",
+   "tornillos": {
+    "caja": 4
+   },
+   "se_mueve": [
+    "servo de hombro roll derecha"
+   ],
+   "llega": "de abajo",
+   "antes_de_unir": []
+  },
+  {
    "pieza": "brazo derecha",
    "a": "servo de hombro roll derecha",
    "tornillos": {
@@ -370,9 +423,9 @@
     "tornillo central de la bocina": 2
    },
    "se_mueve": [
-    "servo de hombro roll derecha"
+    "brazo derecha"
    ],
-   "llega": "de la izquierda",
+   "llega": "de la derecha",
    "antes_de_unir": []
   },
   {
@@ -424,7 +477,7 @@
    ]
   },
   {
-   "pieza": "tubo del tronco",
+   "pieza": "placa de caderas",
    "a": "servo de cadera yaw derecha",
    "tornillos": {
     "caja": 4
@@ -443,25 +496,36 @@
     "servo de tobillo pitch derecha",
     "servo de tobillo roll derecha"
    ],
-   "llega": "de detrás",
+   "llega": "de abajo",
    "antes_de_unir": [
     "interior del tronco",
-    "servo de hombro pitch derecha"
+    "servo de hombro pitch derecha",
+    "tubo del tronco"
    ]
   },
   {
-   "pieza": "tubo del tronco",
-   "a": "servo de hombro pitch derecha",
+   "pieza": "placa de caderas",
+   "a": "tubo del tronco",
    "tornillos": {
-    "caja": 4
+    "tapa": 1
    },
    "se_mueve": [
-    "servo de hombro pitch derecha"
-   ],
-   "llega": "de detrás, y izquierda los últimos 8 mm",
-   "antes_de_unir": [
+    "brazo",
+    "brazo derecha",
+    "eslabón de hombro",
     "eslabón de hombro derecha",
-    "servo de hombro roll derecha"
+    "servo de cuello",
+    "servo de hombro pitch",
+    "servo de hombro pitch derecha",
+    "servo de hombro roll",
+    "servo de hombro roll derecha",
+    "tapa delantera del tronco",
+    "tubo del tronco"
+   ],
+   "llega": "de delante",
+   "antes_de_unir": [
+    "interior del tronco",
+    "tapa trasera del tronco"
    ]
   },
   {
@@ -474,46 +538,6 @@
     "tapa trasera del tronco"
    ],
    "llega": "de detrás",
-   "antes_de_unir": []
-  },
-  {
-   "pieza": "tubo del tronco",
-   "a": "servo de cuello",
-   "tornillos": {
-    "caja": 4
-   },
-   "se_mueve": [
-    "servo de cuello"
-   ],
-   "llega": "de detrás, y abajo los últimos 8 mm",
-   "antes_de_unir": []
-  },
-  {
-   "pieza": "eslabón de hombro derecha",
-   "a": "servo de hombro pitch derecha",
-   "tornillos": {
-    "bocina": 4,
-    "tornillo central de la bocina": 1
-   },
-   "se_mueve": [
-    "eslabón de hombro derecha"
-   ],
-   "llega": "de la derecha",
-   "antes_de_unir": [
-    "servo de hombro roll derecha"
-   ]
-  },
-  {
-   "pieza": "eslabón de hombro derecha",
-   "a": "servo de hombro roll derecha",
-   "tornillos": {
-    "caja": 4
-   },
-   "se_mueve": [
-    "brazo derecha",
-    "servo de hombro roll derecha"
-   ],
-   "llega": "de la derecha, y abajo los últimos 18 mm",
    "antes_de_unir": []
   }
  ],

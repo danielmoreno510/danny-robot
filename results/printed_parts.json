@@ -77,6 +77,13 @@
     "hip_yaw": -0.5
    }
   },
+  "pie / bocina de hip_yaw arriba": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
   "pie / bocina de hip_yaw abajo": {
    "mm": 2.5,
    "postura": "cadera yaw",
@@ -134,6 +141,20 @@
    }
   },
   "pie / bocina de ankle_pitch derecha": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "pie / bocina de neck_yaw arriba": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "pie / bocina de neck_yaw abajo": {
    "mm": 2.5,
    "postura": "cadera yaw",
    "rad": {
@@ -348,6 +369,13 @@
     "hip_yaw": -0.5
    }
   },
+  "placa de caderas / pie": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
   "tapa delantera del tronco / pie": {
    "mm": 2.5,
    "postura": "cadera yaw",
@@ -434,6 +462,13 @@
     "hip_yaw": -0.5
    }
   },
+  "suela / bocina de hip_yaw arriba": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
   "suela / bocina de hip_yaw abajo": {
    "mm": 2.5,
    "postura": "cadera yaw",
@@ -491,6 +526,20 @@
    }
   },
   "suela / bocina de ankle_pitch derecha": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "suela / bocina de neck_yaw arriba": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "suela / bocina de neck_yaw abajo": {
    "mm": 2.5,
    "postura": "cadera yaw",
    "rad": {
@@ -702,6 +751,13 @@
     "hip_yaw": -0.5
    }
   },
+  "placa de caderas / suela": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
   "tapa delantera del tronco / suela": {
    "mm": 2.5,
    "postura": "cadera yaw",
@@ -766,6 +822,13 @@
    }
   },
   "bloque de tobillo / neck_yaw caja": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "bloque de tobillo / bocina de hip_yaw arriba": {
    "mm": 2.5,
    "postura": "cadera yaw",
    "rad": {
@@ -851,6 +914,20 @@
    "rad": {
     "ankle_pitch": -1.05,
     "ankle_roll": -0.45
+   }
+  },
+  "bloque de tobillo / bocina de neck_yaw arriba": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "bloque de tobillo / bocina de neck_yaw abajo": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
    }
   },
   "bloque de tobillo / salida de cable de hip_yaw salida": {
@@ -1023,6 +1100,13 @@
     "hip_yaw": -0.5
    }
   },
+  "placa de caderas / bloque de tobillo": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
   "tapa delantera del tronco / bloque de tobillo": {
    "mm": 2.5,
    "postura": "cadera yaw",
@@ -1111,6 +1195,13 @@
     "hip_yaw": -0.5
    }
   },
+  "espinilla / bocina de hip_yaw arriba": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
   "espinilla / bocina de hip_yaw abajo": {
    "mm": 2.5,
    "postura": "cadera yaw",
@@ -1154,6 +1245,20 @@
    }
   },
   "espinilla / bocina de ankle_roll detrás": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "espinilla / bocina de neck_yaw arriba": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "espinilla / bocina de neck_yaw abajo": {
    "mm": 2.5,
    "postura": "cadera yaw",
    "rad": {
@@ -1359,6 +1464,13 @@
     "hip_yaw": -0.5
    }
   },
+  "placa de caderas / espinilla": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
   "tapa delantera del tronco / espinilla": {
    "mm": 2.5,
    "postura": "cadera yaw",
@@ -1437,6 +1549,13 @@
     "hip_yaw": -0.5
    }
   },
+  "muslo / bocina de hip_yaw arriba": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
   "muslo / bocina de hip_yaw abajo": {
    "mm": 2.5,
    "postura": "cadera yaw",
@@ -1496,6 +1615,20 @@
    }
   },
   "muslo / bocina de ankle_roll detrás": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "muslo / bocina de neck_yaw arriba": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "muslo / bocina de neck_yaw abajo": {
    "mm": 2.5,
    "postura": "cadera yaw",
    "rad": {
@@ -1674,6 +1807,13 @@
     "hip_yaw": -0.5
    }
   },
+  "placa de caderas / muslo": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
   "tapa delantera del tronco / muslo": {
    "mm": 2.5,
    "postura": "cadera yaw",
@@ -1739,6 +1879,13 @@
    }
   },
   "bloque de cadera / neck_yaw caja": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "bloque de cadera / bocina de hip_yaw arriba": {
    "mm": 2.5,
    "postura": "cadera yaw",
    "rad": {
@@ -1820,6 +1967,20 @@
    }
   },
   "bloque de cadera / bocina de ankle_roll detrás": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "bloque de cadera / bocina de neck_yaw arriba": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "bloque de cadera / bocina de neck_yaw abajo": {
    "mm": 2.5,
    "postura": "cadera yaw",
    "rad": {
@@ -1975,6 +2136,13 @@
     "hip_yaw": -0.5
    }
   },
+  "placa de caderas / bloque de cadera": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
   "tapa delantera del tronco / bloque de cadera": {
    "mm": 2.5,
    "postura": "cadera yaw",
@@ -2113,6 +2281,20 @@
    }
   },
   "eslabón de cadera / bocina de ankle_roll detrás": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "eslabón de cadera / bocina de neck_yaw arriba": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "eslabón de cadera / bocina de neck_yaw abajo": {
    "mm": 2.5,
    "postura": "cadera yaw",
    "rad": {
@@ -2289,6 +2471,13 @@
     "hip_yaw": -0.5
    }
   },
+  "placa de caderas / eslabón de cadera": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
   "tapa delantera del tronco / eslabón de cadera": {
    "mm": 2.5,
    "postura": "cadera yaw",
@@ -2333,6 +2522,13 @@
   },
   "tubo del tronco / left_ankle_roll caja": {
    "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "tubo del tronco / bocina de hip_yaw arriba": {
+   "mm": 0.67,
    "postura": "cadera yaw",
    "rad": {
     "hip_yaw": -0.5
@@ -2485,6 +2681,195 @@
     "hip_yaw": -0.5
    }
   },
+  "placa de caderas / left_hip_roll caja": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "placa de caderas / left_hip_pitch caja": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "placa de caderas / left_knee caja": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "placa de caderas / left_ankle_pitch caja": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "placa de caderas / left_ankle_roll caja": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "placa de caderas / bocina de hip_yaw arriba": {
+   "mm": 0.58,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.45
+   }
+  },
+  "placa de caderas / bocina de hip_yaw abajo": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "placa de caderas / bocina de hip_roll delante": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "placa de caderas / bocina de hip_roll detrás": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "placa de caderas / bocina de hip_pitch izquierda": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "placa de caderas / bocina de hip_pitch derecha": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "placa de caderas / bocina de knee izquierda": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "placa de caderas / bocina de knee derecha": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "placa de caderas / bocina de ankle_pitch izquierda": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "placa de caderas / bocina de ankle_pitch derecha": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "placa de caderas / bocina de ankle_roll delante": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "placa de caderas / bocina de ankle_roll detrás": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "placa de caderas / salida de cable de hip_roll +": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "placa de caderas / salida de cable de hip_roll −": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "placa de caderas / salida de cable de hip_pitch +": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "placa de caderas / salida de cable de hip_pitch −": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "placa de caderas / salida de cable de knee +": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "placa de caderas / salida de cable de knee −": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "placa de caderas / salida de cable de ankle_pitch +": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "placa de caderas / salida de cable de ankle_pitch −": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "placa de caderas / salida de cable de ankle_roll +": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "placa de caderas / salida de cable de ankle_roll −": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
   "tapa delantera del tronco / left_hip_roll caja": {
    "mm": 2.5,
    "postura": "cadera yaw",
@@ -2514,6 +2899,13 @@
    }
   },
   "tapa delantera del tronco / left_ankle_roll caja": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
+  "tapa delantera del tronco / bocina de hip_yaw arriba": {
    "mm": 2.5,
    "postura": "cadera yaw",
    "rad": {
@@ -2702,6 +3094,13 @@
     "hip_yaw": -0.5
    }
   },
+  "tapa trasera del tronco / bocina de hip_yaw arriba": {
+   "mm": 2.5,
+   "postura": "cadera yaw",
+   "rad": {
+    "hip_yaw": -0.5
+   }
+  },
   "tapa trasera del tronco / bocina de hip_yaw abajo": {
    "mm": 2.5,
    "postura": "cadera yaw",
@@ -2865,6 +3264,14 @@
     "shoulder_roll": -0.1
    }
   },
+  "tubo del tronco / bocina de shoulder_pitch derecha": {
+   "mm": 2.0,
+   "postura": "hombro pitch y roll",
+   "rad": {
+    "shoulder_pitch": -3.0,
+    "shoulder_roll": -0.1
+   }
+  },
   "tubo del tronco / bocina de shoulder_roll delante": {
    "mm": 2.5,
    "postura": "hombro pitch y roll",
@@ -2913,6 +3320,78 @@
     "shoulder_roll": -0.1
    }
   },
+  "placa de caderas / left_shoulder_roll caja": {
+   "mm": 2.5,
+   "postura": "hombro pitch y roll",
+   "rad": {
+    "shoulder_pitch": -3.1,
+    "shoulder_roll": -0.1
+   }
+  },
+  "placa de caderas / bocina de shoulder_pitch izquierda": {
+   "mm": 2.5,
+   "postura": "hombro pitch y roll",
+   "rad": {
+    "shoulder_pitch": -3.1,
+    "shoulder_roll": -0.1
+   }
+  },
+  "placa de caderas / bocina de shoulder_pitch derecha": {
+   "mm": 2.5,
+   "postura": "hombro pitch y roll",
+   "rad": {
+    "shoulder_pitch": -3.1,
+    "shoulder_roll": -0.1
+   }
+  },
+  "placa de caderas / bocina de shoulder_roll delante": {
+   "mm": 2.5,
+   "postura": "hombro pitch y roll",
+   "rad": {
+    "shoulder_pitch": -3.1,
+    "shoulder_roll": -0.1
+   }
+  },
+  "placa de caderas / bocina de shoulder_roll detrás": {
+   "mm": 2.5,
+   "postura": "hombro pitch y roll",
+   "rad": {
+    "shoulder_pitch": -3.1,
+    "shoulder_roll": -0.1
+   }
+  },
+  "placa de caderas / salida de cable de shoulder_roll +": {
+   "mm": 2.5,
+   "postura": "hombro pitch y roll",
+   "rad": {
+    "shoulder_pitch": -3.1,
+    "shoulder_roll": -0.1
+   }
+  },
+  "placa de caderas / salida de cable de shoulder_roll −": {
+   "mm": 2.5,
+   "postura": "hombro pitch y roll",
+   "rad": {
+    "shoulder_pitch": -3.1,
+    "shoulder_roll": -0.1
+   }
+  },
+  "eslabón de hombro / placa de caderas": {
+   "mm": 2.5,
+   "postura": "hombro pitch y roll",
+   "rad": {
+    "shoulder_pitch": -3.1,
+    "shoulder_roll": -0.1
+   }
+  },
+  "brazo / placa de caderas": {
+   "mm": 2.5,
+   "postura": "hombro pitch y roll",
+   "rad": {
+    "shoulder_pitch": -3.1,
+    "shoulder_roll": -0.1
+   }
+  },
   "tapa delantera del tronco / left_shoulder_roll caja": {
    "mm": 2.5,
    "postura": "hombro pitch y roll",
@@ -2922,6 +3401,14 @@
    }
   },
   "tapa delantera del tronco / bocina de shoulder_pitch izquierda": {
+   "mm": 2.5,
+   "postura": "hombro pitch y roll",
+   "rad": {
+    "shoulder_pitch": -3.1,
+    "shoulder_roll": -0.1
+   }
+  },
+  "tapa delantera del tronco / bocina de shoulder_pitch derecha": {
    "mm": 2.5,
    "postura": "hombro pitch y roll",
    "rad": {
@@ -2986,6 +3473,14 @@
    }
   },
   "tapa trasera del tronco / bocina de shoulder_pitch izquierda": {
+   "mm": 2.5,
+   "postura": "hombro pitch y roll",
+   "rad": {
+    "shoulder_pitch": -3.1,
+    "shoulder_roll": -0.1
+   }
+  },
+  "tapa trasera del tronco / bocina de shoulder_pitch derecha": {
    "mm": 2.5,
    "postura": "hombro pitch y roll",
    "rad": {
@@ -3095,6 +3590,22 @@
    "rad": {
     "shoulder_pitch": -3.1,
     "shoulder_roll": 0.2
+   }
+  },
+  "eslabón de hombro / bocina de neck_yaw arriba": {
+   "mm": 2.5,
+   "postura": "hombro pitch y roll",
+   "rad": {
+    "shoulder_pitch": -3.1,
+    "shoulder_roll": -0.1
+   }
+  },
+  "eslabón de hombro / bocina de neck_yaw abajo": {
+   "mm": 2.5,
+   "postura": "hombro pitch y roll",
+   "rad": {
+    "shoulder_pitch": -3.1,
+    "shoulder_roll": -0.1
    }
   },
   "eslabón de hombro / salida de cable de hip_yaw salida": {
@@ -3265,6 +3776,30 @@
     "shoulder_roll": -0.1
    }
   },
+  "brazo / bocina de shoulder_pitch derecha": {
+   "mm": 2.5,
+   "postura": "hombro pitch y roll",
+   "rad": {
+    "shoulder_pitch": -3.1,
+    "shoulder_roll": -0.1
+   }
+  },
+  "brazo / bocina de neck_yaw arriba": {
+   "mm": 2.5,
+   "postura": "hombro pitch y roll",
+   "rad": {
+    "shoulder_pitch": -3.1,
+    "shoulder_roll": -0.1
+   }
+  },
+  "brazo / bocina de neck_yaw abajo": {
+   "mm": 2.5,
+   "postura": "hombro pitch y roll",
+   "rad": {
+    "shoulder_pitch": -3.1,
+    "shoulder_roll": -0.1
+   }
+  },
   "brazo / salida de cable de hip_yaw salida": {
    "mm": 2.5,
    "postura": "hombro pitch y roll",
@@ -3389,11 +3924,11 @@
  "falla": {},
  "dentro_del_tronco": {
   "tubo del tronco / left_hip_yaw caja": {
-   "mm3_dentro": -0.0,
+   "mm3_dentro": 0.0,
    "cumple": true
   },
   "tubo del tronco / right_hip_yaw caja": {
-   "mm3_dentro": -0.0,
+   "mm3_dentro": 0.0,
    "cumple": true
   },
   "tubo del tronco / left_shoulder_pitch caja": {
@@ -3401,7 +3936,7 @@
    "cumple": true
   },
   "tubo del tronco / right_shoulder_pitch caja": {
-   "mm3_dentro": -0.0,
+   "mm3_dentro": 0.0,
    "cumple": true
   },
   "tubo del tronco / neck_yaw caja": {
@@ -3409,7 +3944,7 @@
    "cumple": true
   },
   "tubo del tronco / batería 2S 1000 mAh": {
-   "mm3_dentro": 0.0,
+   "mm": 0.5,
    "cumple": true
   },
   "tubo del tronco / Orange Pi con disipador": {
@@ -3433,6 +3968,54 @@
    "cumple": true
   },
   "tubo del tronco / conector de la batería": {
+   "mm": 2.5,
+   "cumple": true
+  },
+  "placa de caderas / left_hip_yaw caja": {
+   "mm3_dentro": -0.0,
+   "cumple": true
+  },
+  "placa de caderas / right_hip_yaw caja": {
+   "mm3_dentro": -0.0,
+   "cumple": true
+  },
+  "placa de caderas / left_shoulder_pitch caja": {
+   "mm3_dentro": 0.0,
+   "cumple": true
+  },
+  "placa de caderas / right_shoulder_pitch caja": {
+   "mm3_dentro": 0.0,
+   "cumple": true
+  },
+  "placa de caderas / neck_yaw caja": {
+   "mm3_dentro": 0.0,
+   "cumple": true
+  },
+  "placa de caderas / batería 2S 1000 mAh": {
+   "mm3_dentro": -0.0,
+   "cumple": true
+  },
+  "placa de caderas / Orange Pi con disipador": {
+   "mm": 2.5,
+   "cumple": true
+  },
+  "placa de caderas / IMU": {
+   "mm": 2.5,
+   "cumple": true
+  },
+  "placa de caderas / placa del bus": {
+   "mm": 2.5,
+   "cumple": true
+  },
+  "placa de caderas / regulador de 5 V": {
+   "mm": 2.5,
+   "cumple": true
+  },
+  "placa de caderas / interruptor": {
+   "mm": 2.5,
+   "cumple": true
+  },
+  "placa de caderas / conector de la batería": {
    "mm": 2.5,
    "cumple": true
   },
@@ -3763,6 +4346,10 @@
  },
  "salidas_de_cable": {
   "salida de cable de hip_yaw salida / tubo del tronco": {
+   "mm": 2.5,
+   "cumple": true
+  },
+  "salida de cable de hip_yaw salida / placa de caderas": {
    "mm": 0.5,
    "cumple": true
   },
@@ -3803,6 +4390,10 @@
    "cumple": true
   },
   "salida de cable de hip_yaw cruce / tubo del tronco": {
+   "mm": 0.5,
+   "cumple": true
+  },
+  "salida de cable de hip_yaw cruce / placa de caderas": {
    "mm": 0.5,
    "cumple": true
   },
@@ -3886,6 +4477,10 @@
    "mm": 2.5,
    "cumple": true
   },
+  "salida de cable de shoulder_pitch salida / placa de caderas": {
+   "mm": 2.5,
+   "cumple": true
+  },
   "salida de cable de shoulder_pitch salida / tapa delantera del tronco": {
    "mm": 2.5,
    "cumple": true
@@ -3924,6 +4519,10 @@
   },
   "salida de cable de shoulder_pitch cruce / tubo del tronco": {
    "mm": 0.5,
+   "cumple": true
+  },
+  "salida de cable de shoulder_pitch cruce / placa de caderas": {
+   "mm": 2.5,
    "cumple": true
   },
   "salida de cable de shoulder_pitch cruce / tapa delantera del tronco": {
@@ -3974,6 +4573,10 @@
    "mm": 2.5,
    "cumple": true
   },
+  "salida de cable de neck_yaw + / placa de caderas": {
+   "mm": 2.5,
+   "cumple": true
+  },
   "salida de cable de neck_yaw + / tapa delantera del tronco": {
    "mm": 2.5,
    "cumple": true
@@ -4011,6 +4614,10 @@
    "cumple": true
   },
   "salida de cable de neck_yaw − / tubo del tronco": {
+   "mm": 2.5,
+   "cumple": true
+  },
+  "salida de cable de neck_yaw − / placa de caderas": {
    "mm": 2.5,
    "cumple": true
   },
@@ -4053,8 +4660,8 @@
  },
  "masas": {
   "ankle": {
-   "cad_g": 8.8,
-   "en_robot_design_g": 8.8,
+   "cad_g": 8.5,
+   "en_robot_design_g": 8.5,
    "cumple": true
   },
   "arm": {
@@ -4068,8 +4675,8 @@
    "cumple": true
   },
   "hip_roll": {
-   "cad_g": 9.1,
-   "en_robot_design_g": 9.1,
+   "cad_g": 8.8,
+   "en_robot_design_g": 8.8,
    "cumple": true
   },
   "hip_yaw": {
@@ -4083,18 +4690,18 @@
    "cumple": true
   },
   "shoulder": {
+   "cad_g": 5.8,
+   "en_robot_design_g": 5.8,
+   "cumple": true
+  },
+  "thigh": {
    "cad_g": 6.0,
    "en_robot_design_g": 6.0,
    "cumple": true
   },
-  "thigh": {
-   "cad_g": 6.2,
-   "en_robot_design_g": 6.2,
-   "cumple": true
-  },
   "torso": {
-   "cad_g": 71.6,
-   "en_robot_design_g": 71.6,
+   "cad_g": 76.5,
+   "en_robot_design_g": 76.5,
    "cumple": true
   }
  },
@@ -4108,7 +4715,7 @@
    "tornillos": [
     [
      8,
-     "M2 × 6 de cabeza plana, bocinas de tobillo roll"
+     "M2 × 5 de cabeza plana, bocinas de tobillo roll"
     ]
    ],
    "primitivas": [
@@ -4168,7 +4775,7 @@
       0.019
      ],
      "hasta_m": [
-      0.0485,
+      0.049,
       0.028,
       0.019
      ],
@@ -4360,7 +4967,7 @@
       0.019
      ],
      "hasta_m": [
-      0.019500000000000003,
+      0.019000000000000003,
       0.028,
       0.019
      ],
@@ -4545,7 +5152,7 @@
    "cuerpo": "ankle",
    "material": "PETG",
    "por_lado": true,
-   "volumen_mm3": 6931.2,
+   "volumen_mm3": 6654.7,
    "tornillos": [
     [
      8,
@@ -4780,12 +5387,12 @@
     {
      "forma": "caja",
      "desde_m": [
-      -0.0086,
+      -0.0105,
       0.039,
       0.035
      ],
      "hasta_m": [
-      0.0086,
+      0.0105,
       0.0425,
       0.045000000000000005
      ],
@@ -4876,12 +5483,12 @@
     {
      "forma": "caja",
      "desde_m": [
-      -0.0086,
+      -0.0105,
       0.0135,
       0.035
      ],
      "hasta_m": [
-      0.0086,
+      0.0105,
       0.017,
       0.045000000000000005
      ],
@@ -5005,12 +5612,12 @@
      "forma": "caja",
      "desde_m": [
       0.045,
-      0.0194,
+      0.0175,
       0.009
      ],
      "hasta_m": [
       0.0485,
-      0.0366,
+      0.0385,
       0.019
      ],
      "radio_m": 0.0,
@@ -5101,12 +5708,12 @@
      "forma": "caja",
      "desde_m": [
       0.019500000000000003,
-      0.0194,
+      0.0175,
       0.009
      ],
      "hasta_m": [
       0.023000000000000003,
-      0.0366,
+      0.0385,
       0.019
      ],
      "radio_m": 0.0,
@@ -5284,7 +5891,7 @@
    "tornillos": [
     [
      16,
-     "M2 × 6 de cabeza plana, bocinas de rodilla y tobillo pitch"
+     "M2 × 5 de cabeza plana, bocinas de rodilla y tobillo pitch"
     ]
    ],
    "primitivas": [
@@ -5329,7 +5936,7 @@
      ],
      "hasta_m": [
       0.0,
-      0.042499999999999996,
+      0.043,
       0.035
      ],
      "radio_m": 0.008,
@@ -5377,7 +5984,7 @@
      ],
      "hasta_m": [
       0.0,
-      0.013500000000000002,
+      0.013000000000000001,
       0.035
      ],
      "radio_m": 0.008,
@@ -5425,7 +6032,7 @@
      ],
      "hasta_m": [
       0.0,
-      0.042499999999999996,
+      0.043,
       0.09
      ],
      "radio_m": 0.008,
@@ -5473,7 +6080,7 @@
      ],
      "hasta_m": [
       0.0,
-      0.013500000000000002,
+      0.013000000000000001,
       0.09
      ],
      "radio_m": 0.008,
@@ -6111,11 +6718,11 @@
    "cuerpo": "thigh",
    "material": "PETG",
    "por_lado": true,
-   "volumen_mm3": 4885.3,
+   "volumen_mm3": 4752.3,
    "tornillos": [
     [
      8,
-     "M2 × 6 de cabeza plana, bocinas de cadera pitch"
+     "M2 × 5 de cabeza plana, bocinas de cadera pitch"
     ],
     [
      4,
@@ -6164,7 +6771,7 @@
      ],
      "hasta_m": [
       0.0,
-      0.042499999999999996,
+      0.043,
       0.133
      ],
      "radio_m": 0.008,
@@ -6212,7 +6819,7 @@
      ],
      "hasta_m": [
       0.0,
-      0.013500000000000002,
+      0.013000000000000001,
       0.133
      ],
      "radio_m": 0.008,
@@ -6702,12 +7309,12 @@
     {
      "forma": "caja",
      "desde_m": [
-      -0.0086,
+      -0.0105,
       0.039,
       0.08
      ],
      "hasta_m": [
-      0.0086,
+      0.0105,
       0.0425,
       0.09
      ],
@@ -6798,12 +7405,12 @@
     {
      "forma": "caja",
      "desde_m": [
-      -0.0086,
+      -0.0105,
       0.0135,
       0.08
      ],
      "hasta_m": [
-      0.0086,
+      0.0105,
       0.017,
       0.09
      ],
@@ -6850,7 +7457,7 @@
    "cuerpo": "hip_roll",
    "material": "PETG",
    "por_lado": true,
-   "volumen_mm3": 7164.6,
+   "volumen_mm3": 6962.6,
    "tornillos": [
     [
      10,
@@ -7092,7 +7699,7 @@
      "hasta_m": [
       -0.0245,
       0.0385,
-      0.1576
+      0.159
      ],
      "radio_m": 0.0,
      "radio_final_m": 0.0,
@@ -7252,7 +7859,7 @@
      "hasta_m": [
       -0.05,
       0.0385,
-      0.1576
+      0.159
      ],
      "radio_m": 0.0,
      "radio_final_m": 0.0,
@@ -7373,12 +7980,12 @@
     {
      "forma": "caja",
      "desde_m": [
-      -0.0086,
+      -0.0105,
       0.039,
       0.12300000000000001
      ],
      "hasta_m": [
-      0.0086,
+      0.0105,
       0.0425,
       0.133
      ],
@@ -7469,12 +8076,12 @@
     {
      "forma": "caja",
      "desde_m": [
-      -0.0086,
+      -0.0105,
       0.0135,
       0.12300000000000001
      ],
      "hasta_m": [
-      0.0086,
+      0.0105,
       0.017,
       0.133
      ],
@@ -7589,11 +8196,11 @@
    "tornillos": [
     [
      4,
-     "M2 × 6 de cabeza plana, bocina de cadera yaw"
+     "M2 × 5 de cabeza plana, bocina de cadera yaw"
     ],
     [
      8,
-     "M2 × 6 de cabeza plana, bocinas de cadera roll"
+     "M2 × 5 de cabeza plana, bocinas de cadera roll"
     ]
    ],
    "primitivas": [
@@ -7623,7 +8230,7 @@
      "hasta_m": [
       0.0,
       0.028,
-      0.16949999999999998
+      0.16899999999999998
      ],
      "radio_m": 0.008,
      "radio_final_m": 0.008,
@@ -7669,7 +8276,7 @@
       0.149
      ],
      "hasta_m": [
-      -0.0245,
+      -0.024,
       0.028,
       0.149
      ],
@@ -7717,7 +8324,7 @@
       0.149
      ],
      "hasta_m": [
-      -0.0535,
+      -0.054,
       0.028,
       0.149
      ],
@@ -8244,12 +8851,8 @@
    "cuerpo": "torso",
    "material": "PETG",
    "por_lado": false,
-   "volumen_mm3": 42970.3,
+   "volumen_mm3": 42089.4,
    "tornillos": [
-    [
-     8,
-     "M2 × 5 de cabeza plana a las cajas de cadera yaw"
-    ],
     [
      8,
      "M2 × 5 de cabeza plana a las cajas de hombro pitch"
@@ -8344,22 +8947,6 @@
      "forma": "caja",
      "desde_m": [
       -0.0245,
-      0.018000000000000002,
-      0.1955
-     ],
-     "hasta_m": [
-      0.0095,
-      0.038,
-      0.198
-     ],
-     "radio_m": 0.0,
-     "radio_final_m": 0.0,
-     "resta": false
-    },
-    {
-     "forma": "caja",
-     "desde_m": [
-      -0.0245,
       0.038,
       0.238
      ],
@@ -8375,46 +8962,14 @@
     {
      "forma": "caja",
      "desde_m": [
-      -0.021500000000000002,
-      0.033,
-      0.1964
-     ],
-     "hasta_m": [
-      -0.014,
-      0.038,
-      0.1984
-     ],
-     "radio_m": 0.0,
-     "radio_final_m": 0.0,
-     "resta": false
-    },
-    {
-     "forma": "caja",
-     "desde_m": [
-      -0.0075,
-      0.033,
-      0.1964
-     ],
-     "hasta_m": [
-      0.015500000000000002,
-      0.038,
-      0.1984
-     ],
-     "radio_m": 0.0,
-     "radio_final_m": 0.0,
-     "resta": false
-    },
-    {
-     "forma": "caja",
-     "desde_m": [
-      0.014000000000000002,
-      0.033,
+      -0.033,
+      0.036500000000000005,
       0.1984
      ],
      "hasta_m": [
-      0.015500000000000002,
+      0.0165,
       0.038,
-      0.2014
+      0.2004
      ],
      "radio_m": 0.0,
      "radio_final_m": 0.0,
@@ -8431,6 +8986,22 @@
       0.013500000000000002,
       0.038,
       0.2159
+     ],
+     "radio_m": 0.0,
+     "radio_final_m": 0.0,
+     "resta": false
+    },
+    {
+     "forma": "caja",
+     "desde_m": [
+      0.0165,
+      0.031,
+      0.1955
+     ],
+     "hasta_m": [
+      0.021500000000000002,
+      0.038,
+      0.2044
      ],
      "radio_m": 0.0,
      "radio_final_m": 0.0,
@@ -8456,22 +9027,6 @@
      "forma": "caja",
      "desde_m": [
       -0.0245,
-      -0.018000000000000002,
-      0.1955
-     ],
-     "hasta_m": [
-      0.0095,
-      -0.038,
-      0.198
-     ],
-     "radio_m": 0.0,
-     "radio_final_m": 0.0,
-     "resta": false
-    },
-    {
-     "forma": "caja",
-     "desde_m": [
-      -0.0245,
       -0.038,
       0.238
      ],
@@ -8487,46 +9042,14 @@
     {
      "forma": "caja",
      "desde_m": [
-      -0.021500000000000002,
       -0.033,
-      0.1964
-     ],
-     "hasta_m": [
-      -0.014,
-      -0.038,
-      0.1984
-     ],
-     "radio_m": 0.0,
-     "radio_final_m": 0.0,
-     "resta": false
-    },
-    {
-     "forma": "caja",
-     "desde_m": [
-      -0.0075,
-      -0.033,
-      0.1964
-     ],
-     "hasta_m": [
-      0.015500000000000002,
-      -0.038,
-      0.1984
-     ],
-     "radio_m": 0.0,
-     "radio_final_m": 0.0,
-     "resta": false
-    },
-    {
-     "forma": "caja",
-     "desde_m": [
-      0.014000000000000002,
-      -0.033,
+      -0.036500000000000005,
       0.1984
      ],
      "hasta_m": [
-      0.015500000000000002,
+      0.0165,
       -0.038,
-      0.2014
+      0.2004
      ],
      "radio_m": 0.0,
      "radio_final_m": 0.0,
@@ -8543,6 +9066,22 @@
       0.013500000000000002,
       -0.038,
       0.2159
+     ],
+     "radio_m": 0.0,
+     "radio_final_m": 0.0,
+     "resta": false
+    },
+    {
+     "forma": "caja",
+     "desde_m": [
+      0.0165,
+      -0.031,
+      0.1955
+     ],
+     "hasta_m": [
+      0.021500000000000002,
+      -0.038,
+      0.2044
      ],
      "radio_m": 0.0,
      "radio_final_m": 0.0,
@@ -8709,6 +9248,1033 @@
      "resta": true
     },
     {
+     "forma": "caja",
+     "desde_m": [
+      -0.0335,
+      0.0194,
+      0.16949999999999998
+     ],
+     "hasta_m": [
+      0.0,
+      0.0366,
+      0.173
+     ],
+     "radio_m": 0.0,
+     "radio_final_m": 0.0,
+     "resta": true
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      0.0,
+      0.0375,
+      0.248
+     ],
+     "hasta_m": [
+      0.0,
+      0.041,
+      0.248
+     ],
+     "radio_m": 0.0086,
+     "radio_final_m": 0.0086,
+     "resta": true
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      0.007499999999999999,
+      0.0375,
+      0.24
+     ],
+     "hasta_m": [
+      0.007499999999999999,
+      0.041,
+      0.24
+     ],
+     "radio_m": 0.0011,
+     "radio_final_m": 0.0011,
+     "resta": true
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      0.007499999999999999,
+      0.0397,
+      0.24
+     ],
+     "hasta_m": [
+      0.007499999999999999,
+      0.041,
+      0.24
+     ],
+     "radio_m": 0.0011,
+     "radio_final_m": 0.0024000000000000002,
+     "resta": true
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      0.007499999999999999,
+      0.0375,
+      0.256
+     ],
+     "hasta_m": [
+      0.007499999999999999,
+      0.041,
+      0.256
+     ],
+     "radio_m": 0.0011,
+     "radio_final_m": 0.0011,
+     "resta": true
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      0.007499999999999999,
+      0.0397,
+      0.256
+     ],
+     "hasta_m": [
+      0.007499999999999999,
+      0.041,
+      0.256
+     ],
+     "radio_m": 0.0011,
+     "radio_final_m": 0.0024000000000000002,
+     "resta": true
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      -0.0225,
+      0.0375,
+      0.24
+     ],
+     "hasta_m": [
+      -0.0225,
+      0.041,
+      0.24
+     ],
+     "radio_m": 0.0011,
+     "radio_final_m": 0.0011,
+     "resta": true
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      -0.0225,
+      0.0397,
+      0.24
+     ],
+     "hasta_m": [
+      -0.0225,
+      0.041,
+      0.24
+     ],
+     "radio_m": 0.0011,
+     "radio_final_m": 0.0024000000000000002,
+     "resta": true
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      -0.0225,
+      0.0375,
+      0.256
+     ],
+     "hasta_m": [
+      -0.0225,
+      0.041,
+      0.256
+     ],
+     "radio_m": 0.0011,
+     "radio_final_m": 0.0011,
+     "resta": true
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      -0.0225,
+      0.0397,
+      0.256
+     ],
+     "hasta_m": [
+      -0.0225,
+      0.041,
+      0.256
+     ],
+     "radio_m": 0.0011,
+     "radio_final_m": 0.0024000000000000002,
+     "resta": true
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      0.016,
+      0.0335,
+      0.2014
+     ],
+     "hasta_m": [
+      0.0205,
+      0.0335,
+      0.2014
+     ],
+     "radio_m": 0.0008,
+     "radio_final_m": 0.0008,
+     "resta": true
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      0.0,
+      -0.028,
+      0.173
+     ],
+     "hasta_m": [
+      0.0,
+      -0.028,
+      0.16949999999999998
+     ],
+     "radio_m": 0.0086,
+     "radio_final_m": 0.0086,
+     "resta": true
+    },
+    {
+     "forma": "caja",
+     "desde_m": [
+      -0.0335,
+      -0.0194,
+      0.16949999999999998
+     ],
+     "hasta_m": [
+      0.0,
+      -0.0366,
+      0.173
+     ],
+     "radio_m": 0.0,
+     "radio_final_m": 0.0,
+     "resta": true
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      0.0,
+      -0.0375,
+      0.248
+     ],
+     "hasta_m": [
+      0.0,
+      -0.041,
+      0.248
+     ],
+     "radio_m": 0.0086,
+     "radio_final_m": 0.0086,
+     "resta": true
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      0.007499999999999999,
+      -0.0375,
+      0.24
+     ],
+     "hasta_m": [
+      0.007499999999999999,
+      -0.041,
+      0.24
+     ],
+     "radio_m": 0.0011,
+     "radio_final_m": 0.0011,
+     "resta": true
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      0.007499999999999999,
+      -0.0397,
+      0.24
+     ],
+     "hasta_m": [
+      0.007499999999999999,
+      -0.041,
+      0.24
+     ],
+     "radio_m": 0.0011,
+     "radio_final_m": 0.0024000000000000002,
+     "resta": true
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      0.007499999999999999,
+      -0.0375,
+      0.256
+     ],
+     "hasta_m": [
+      0.007499999999999999,
+      -0.041,
+      0.256
+     ],
+     "radio_m": 0.0011,
+     "radio_final_m": 0.0011,
+     "resta": true
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      0.007499999999999999,
+      -0.0397,
+      0.256
+     ],
+     "hasta_m": [
+      0.007499999999999999,
+      -0.041,
+      0.256
+     ],
+     "radio_m": 0.0011,
+     "radio_final_m": 0.0024000000000000002,
+     "resta": true
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      -0.0225,
+      -0.0375,
+      0.24
+     ],
+     "hasta_m": [
+      -0.0225,
+      -0.041,
+      0.24
+     ],
+     "radio_m": 0.0011,
+     "radio_final_m": 0.0011,
+     "resta": true
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      -0.0225,
+      -0.0397,
+      0.24
+     ],
+     "hasta_m": [
+      -0.0225,
+      -0.041,
+      0.24
+     ],
+     "radio_m": 0.0011,
+     "radio_final_m": 0.0024000000000000002,
+     "resta": true
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      -0.0225,
+      -0.0375,
+      0.256
+     ],
+     "hasta_m": [
+      -0.0225,
+      -0.041,
+      0.256
+     ],
+     "radio_m": 0.0011,
+     "radio_final_m": 0.0011,
+     "resta": true
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      -0.0225,
+      -0.0397,
+      0.256
+     ],
+     "hasta_m": [
+      -0.0225,
+      -0.041,
+      0.256
+     ],
+     "radio_m": 0.0011,
+     "radio_final_m": 0.0024000000000000002,
+     "resta": true
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      0.016,
+      -0.0335,
+      0.2014
+     ],
+     "hasta_m": [
+      0.0205,
+      -0.0335,
+      0.2014
+     ],
+     "radio_m": 0.0008,
+     "radio_final_m": 0.0008,
+     "resta": true
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      0.0,
+      0.0,
+      0.2575
+     ],
+     "hasta_m": [
+      0.0,
+      0.0,
+      0.261
+     ],
+     "radio_m": 0.0086,
+     "radio_final_m": 0.0086,
+     "resta": true
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      0.007499999999999999,
+      0.008,
+      0.2575
+     ],
+     "hasta_m": [
+      0.007499999999999999,
+      0.008,
+      0.261
+     ],
+     "radio_m": 0.0011,
+     "radio_final_m": 0.0011,
+     "resta": true
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      0.007499999999999999,
+      0.008,
+      0.2597
+     ],
+     "hasta_m": [
+      0.007499999999999999,
+      0.008,
+      0.261
+     ],
+     "radio_m": 0.0011,
+     "radio_final_m": 0.0024000000000000002,
+     "resta": true
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      0.007499999999999999,
+      -0.008,
+      0.2575
+     ],
+     "hasta_m": [
+      0.007499999999999999,
+      -0.008,
+      0.261
+     ],
+     "radio_m": 0.0011,
+     "radio_final_m": 0.0011,
+     "resta": true
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      0.007499999999999999,
+      -0.008,
+      0.2597
+     ],
+     "hasta_m": [
+      0.007499999999999999,
+      -0.008,
+      0.261
+     ],
+     "radio_m": 0.0011,
+     "radio_final_m": 0.0024000000000000002,
+     "resta": true
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      -0.0225,
+      0.008,
+      0.2575
+     ],
+     "hasta_m": [
+      -0.0225,
+      0.008,
+      0.261
+     ],
+     "radio_m": 0.0011,
+     "radio_final_m": 0.0011,
+     "resta": true
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      -0.0225,
+      0.008,
+      0.2597
+     ],
+     "hasta_m": [
+      -0.0225,
+      0.008,
+      0.261
+     ],
+     "radio_m": 0.0011,
+     "radio_final_m": 0.0024000000000000002,
+     "resta": true
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      -0.0225,
+      -0.008,
+      0.2575
+     ],
+     "hasta_m": [
+      -0.0225,
+      -0.008,
+      0.261
+     ],
+     "radio_m": 0.0011,
+     "radio_final_m": 0.0011,
+     "resta": true
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      -0.0225,
+      -0.008,
+      0.2597
+     ],
+     "hasta_m": [
+      -0.0225,
+      -0.008,
+      0.261
+     ],
+     "radio_m": 0.0011,
+     "radio_final_m": 0.0024000000000000002,
+     "resta": true
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      -0.0335,
+      0.015000000000000001,
+      0.1745
+     ],
+     "hasta_m": [
+      -0.028,
+      0.015000000000000001,
+      0.1745
+     ],
+     "radio_m": 0.0008,
+     "radio_final_m": 0.0008,
+     "resta": true
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      -0.0335,
+      0.0355,
+      0.2555
+     ],
+     "hasta_m": [
+      -0.028,
+      0.0355,
+      0.2555
+     ],
+     "radio_m": 0.0008,
+     "radio_final_m": 0.0008,
+     "resta": true
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      -0.0335,
+      -0.015000000000000001,
+      0.1745
+     ],
+     "hasta_m": [
+      -0.028,
+      -0.015000000000000001,
+      0.1745
+     ],
+     "radio_m": 0.0008,
+     "radio_final_m": 0.0008,
+     "resta": true
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      -0.0335,
+      -0.0355,
+      0.2555
+     ],
+     "hasta_m": [
+      -0.028,
+      -0.0355,
+      0.2555
+     ],
+     "radio_m": 0.0008,
+     "radio_final_m": 0.0008,
+     "resta": true
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      0.0335,
+      0.0355,
+      0.1745
+     ],
+     "hasta_m": [
+      0.028,
+      0.0355,
+      0.1745
+     ],
+     "radio_m": 0.0008,
+     "radio_final_m": 0.0008,
+     "resta": true
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      0.0335,
+      0.0355,
+      0.2555
+     ],
+     "hasta_m": [
+      0.028,
+      0.0355,
+      0.2555
+     ],
+     "radio_m": 0.0008,
+     "radio_final_m": 0.0008,
+     "resta": true
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      0.0335,
+      -0.0355,
+      0.1745
+     ],
+     "hasta_m": [
+      0.028,
+      -0.0355,
+      0.1745
+     ],
+     "radio_m": 0.0008,
+     "radio_final_m": 0.0008,
+     "resta": true
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      0.0335,
+      -0.0355,
+      0.2555
+     ],
+     "hasta_m": [
+      0.028,
+      -0.0355,
+      0.2555
+     ],
+     "radio_m": 0.0008,
+     "radio_final_m": 0.0008,
+     "resta": true
+    },
+    {
+     "forma": "caja",
+     "desde_m": [
+      -0.011700000000000002,
+      0.0158,
+      0.1889
+     ],
+     "hasta_m": [
+      -0.0091,
+      0.0184,
+      0.1984
+     ],
+     "radio_m": 0.0,
+     "radio_final_m": 0.0,
+     "resta": true
+    },
+    {
+     "forma": "caja",
+     "desde_m": [
+      -0.011700000000000002,
+      0.0097,
+      0.1889
+     ],
+     "hasta_m": [
+      -0.0091,
+      0.0184,
+      0.1915
+     ],
+     "radio_m": 0.0,
+     "radio_final_m": 0.0,
+     "resta": true
+    },
+    {
+     "forma": "caja",
+     "desde_m": [
+      -0.011700000000000002,
+      0.0097,
+      0.17170000000000002
+     ],
+     "hasta_m": [
+      -0.0091,
+      0.012299999999999998,
+      0.1915
+     ],
+     "radio_m": 0.0,
+     "radio_final_m": 0.0,
+     "resta": true
+    },
+    {
+     "forma": "caja",
+     "desde_m": [
+      -0.0167,
+      0.004699999999999999,
+      0.1587
+     ],
+     "hasta_m": [
+      -0.004100000000000001,
+      0.0173,
+      0.17930000000000001
+     ],
+     "radio_m": 0.0,
+     "radio_final_m": 0.0,
+     "resta": true
+    },
+    {
+     "forma": "caja",
+     "desde_m": [
+      -0.011700000000000002,
+      0.0121,
+      0.2358
+     ],
+     "hasta_m": [
+      -0.0091,
+      0.021599999999999998,
+      0.2384
+     ],
+     "radio_m": 0.0,
+     "radio_final_m": 0.0,
+     "resta": true
+    },
+    {
+     "forma": "caja",
+     "desde_m": [
+      -0.011700000000000002,
+      0.019,
+      0.2358
+     ],
+     "hasta_m": [
+      0.011700000000000002,
+      0.021599999999999998,
+      0.2384
+     ],
+     "radio_m": 0.0,
+     "radio_final_m": 0.0,
+     "resta": true
+    },
+    {
+     "forma": "caja",
+     "desde_m": [
+      0.0091,
+      0.019,
+      0.2358
+     ],
+     "hasta_m": [
+      0.011700000000000002,
+      0.021599999999999998,
+      0.2493
+     ],
+     "radio_m": 0.0,
+     "radio_final_m": 0.0,
+     "resta": true
+    },
+    {
+     "forma": "caja",
+     "desde_m": [
+      0.0091,
+      0.019,
+      0.2467
+     ],
+     "hasta_m": [
+      0.011700000000000002,
+      0.043300000000000005,
+      0.2493
+     ],
+     "radio_m": 0.0,
+     "radio_final_m": 0.0,
+     "resta": true
+    },
+    {
+     "forma": "caja",
+     "desde_m": [
+      -0.011700000000000002,
+      -0.0158,
+      0.1889
+     ],
+     "hasta_m": [
+      -0.0091,
+      -0.0184,
+      0.1984
+     ],
+     "radio_m": 0.0,
+     "radio_final_m": 0.0,
+     "resta": true
+    },
+    {
+     "forma": "caja",
+     "desde_m": [
+      -0.011700000000000002,
+      -0.0097,
+      0.1889
+     ],
+     "hasta_m": [
+      -0.0091,
+      -0.0184,
+      0.1915
+     ],
+     "radio_m": 0.0,
+     "radio_final_m": 0.0,
+     "resta": true
+    },
+    {
+     "forma": "caja",
+     "desde_m": [
+      -0.011700000000000002,
+      -0.0097,
+      0.17170000000000002
+     ],
+     "hasta_m": [
+      -0.0091,
+      -0.012299999999999998,
+      0.1915
+     ],
+     "radio_m": 0.0,
+     "radio_final_m": 0.0,
+     "resta": true
+    },
+    {
+     "forma": "caja",
+     "desde_m": [
+      -0.0167,
+      -0.004699999999999999,
+      0.1587
+     ],
+     "hasta_m": [
+      -0.004100000000000001,
+      -0.0173,
+      0.17930000000000001
+     ],
+     "radio_m": 0.0,
+     "radio_final_m": 0.0,
+     "resta": true
+    },
+    {
+     "forma": "caja",
+     "desde_m": [
+      -0.011700000000000002,
+      -0.0121,
+      0.2358
+     ],
+     "hasta_m": [
+      -0.0091,
+      -0.021599999999999998,
+      0.2384
+     ],
+     "radio_m": 0.0,
+     "radio_final_m": 0.0,
+     "resta": true
+    },
+    {
+     "forma": "caja",
+     "desde_m": [
+      -0.011700000000000002,
+      -0.019,
+      0.2358
+     ],
+     "hasta_m": [
+      0.011700000000000002,
+      -0.021599999999999998,
+      0.2384
+     ],
+     "radio_m": 0.0,
+     "radio_final_m": 0.0,
+     "resta": true
+    },
+    {
+     "forma": "caja",
+     "desde_m": [
+      0.0091,
+      -0.019,
+      0.2358
+     ],
+     "hasta_m": [
+      0.011700000000000002,
+      -0.021599999999999998,
+      0.2493
+     ],
+     "radio_m": 0.0,
+     "radio_final_m": 0.0,
+     "resta": true
+    },
+    {
+     "forma": "caja",
+     "desde_m": [
+      0.0091,
+      -0.019,
+      0.2467
+     ],
+     "hasta_m": [
+      0.011700000000000002,
+      -0.043300000000000005,
+      0.2493
+     ],
+     "radio_m": 0.0,
+     "radio_final_m": 0.0,
+     "resta": true
+    }
+   ]
+  },
+  {
+   "nombre": "placa de caderas",
+   "cuerpo": "torso",
+   "material": "PETG",
+   "por_lado": false,
+   "volumen_mm3": 4727.3,
+   "tornillos": [
+    [
+     8,
+     "M2 × 6 de cabeza plana a las cajas de cadera yaw"
+    ],
+    [
+     2,
+     "M2 × 5 de cabeza plana a los tacos del tubo"
+    ]
+   ],
+   "primitivas": [
+    {
+     "forma": "caja",
+     "desde_m": [
+      -0.0245,
+      -0.038,
+      0.1955
+     ],
+     "hasta_m": [
+      0.014000000000000002,
+      0.038,
+      0.1984
+     ],
+     "radio_m": 0.0,
+     "radio_final_m": 0.0,
+     "resta": false
+    },
+    {
+     "forma": "caja",
+     "desde_m": [
+      0.014000000000000002,
+      0.031,
+      0.1955
+     ],
+     "hasta_m": [
+      0.0165,
+      0.036,
+      0.2044
+     ],
+     "radio_m": 0.0,
+     "radio_final_m": 0.0,
+     "resta": false
+    },
+    {
+     "forma": "caja",
+     "desde_m": [
+      0.014000000000000002,
+      -0.036,
+      0.1955
+     ],
+     "hasta_m": [
+      0.0165,
+      -0.031,
+      0.2044
+     ],
+     "radio_m": 0.0,
+     "radio_final_m": 0.0,
+     "resta": false
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      0.017,
+      0.0335,
+      0.2014
+     ],
+     "hasta_m": [
+      0.013500000000000002,
+      0.0335,
+      0.2014
+     ],
+     "radio_m": 0.0011,
+     "radio_final_m": 0.0011,
+     "resta": true
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      0.014800000000000002,
+      0.0335,
+      0.2014
+     ],
+     "hasta_m": [
+      0.013500000000000002,
+      0.0335,
+      0.2014
+     ],
+     "radio_m": 0.0011,
+     "radio_final_m": 0.0024000000000000002,
+     "resta": true
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      0.017,
+      -0.0335,
+      0.2014
+     ],
+     "hasta_m": [
+      0.013500000000000002,
+      -0.0335,
+      0.2014
+     ],
+     "radio_m": 0.0011,
+     "radio_final_m": 0.0011,
+     "resta": true
+    },
+    {
+     "forma": "cilindro",
+     "desde_m": [
+      0.014800000000000002,
+      -0.0335,
+      0.2014
+     ],
+     "hasta_m": [
+      0.013500000000000002,
+      -0.0335,
+      0.2014
+     ],
+     "radio_m": 0.0011,
+     "radio_final_m": 0.0024000000000000002,
+     "resta": true
+    },
+    {
      "forma": "cilindro",
      "desde_m": [
       0.0,
@@ -8718,7 +10284,7 @@
      "hasta_m": [
       0.0,
       0.028,
-      0.1985
+      0.1989
      ],
      "radio_m": 0.0086,
      "radio_final_m": 0.0086,
@@ -8734,7 +10300,7 @@
      "hasta_m": [
       0.007499999999999999,
       0.036000000000000004,
-      0.1985
+      0.1989
      ],
      "radio_m": 0.0011,
      "radio_final_m": 0.0011,
@@ -8745,12 +10311,12 @@
      "desde_m": [
       0.007499999999999999,
       0.036000000000000004,
-      0.1972
+      0.1976
      ],
      "hasta_m": [
       0.007499999999999999,
       0.036000000000000004,
-      0.1985
+      0.1989
      ],
      "radio_m": 0.0011,
      "radio_final_m": 0.0024000000000000002,
@@ -8766,7 +10332,7 @@
      "hasta_m": [
       0.007499999999999999,
       0.02,
-      0.1985
+      0.1989
      ],
      "radio_m": 0.0011,
      "radio_final_m": 0.0011,
@@ -8777,12 +10343,12 @@
      "desde_m": [
       0.007499999999999999,
       0.02,
-      0.1972
+      0.1976
      ],
      "hasta_m": [
       0.007499999999999999,
       0.02,
-      0.1985
+      0.1989
      ],
      "radio_m": 0.0011,
      "radio_final_m": 0.0024000000000000002,
@@ -8798,7 +10364,7 @@
      "hasta_m": [
       -0.0225,
       0.036000000000000004,
-      0.1985
+      0.1989
      ],
      "radio_m": 0.0011,
      "radio_final_m": 0.0011,
@@ -8809,12 +10375,12 @@
      "desde_m": [
       -0.0225,
       0.036000000000000004,
-      0.1972
+      0.1976
      ],
      "hasta_m": [
       -0.0225,
       0.036000000000000004,
-      0.1985
+      0.1989
      ],
      "radio_m": 0.0011,
      "radio_final_m": 0.0024000000000000002,
@@ -8830,7 +10396,7 @@
      "hasta_m": [
       -0.0225,
       0.02,
-      0.1985
+      0.1989
      ],
      "radio_m": 0.0011,
      "radio_final_m": 0.0011,
@@ -8841,12 +10407,12 @@
      "desde_m": [
       -0.0225,
       0.02,
-      0.1972
+      0.1976
      ],
      "hasta_m": [
       -0.0225,
       0.02,
-      0.1985
+      0.1989
      ],
      "radio_m": 0.0011,
      "radio_final_m": 0.0024000000000000002,
@@ -8885,246 +10451,6 @@
      "resta": true
     },
     {
-     "forma": "caja",
-     "desde_m": [
-      -0.0335,
-      0.0194,
-      0.16949999999999998
-     ],
-     "hasta_m": [
-      0.0,
-      0.0366,
-      0.173
-     ],
-     "radio_m": 0.0,
-     "radio_final_m": 0.0,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      0.007499999999999999,
-      0.036000000000000004,
-      0.1975
-     ],
-     "hasta_m": [
-      0.007499999999999999,
-      0.036000000000000004,
-      0.23299999999999998
-     ],
-     "radio_m": 0.002,
-     "radio_final_m": 0.002,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      0.007499999999999999,
-      0.02,
-      0.1975
-     ],
-     "hasta_m": [
-      0.007499999999999999,
-      0.02,
-      0.23299999999999998
-     ],
-     "radio_m": 0.002,
-     "radio_final_m": 0.002,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      -0.0225,
-      0.036000000000000004,
-      0.1975
-     ],
-     "hasta_m": [
-      -0.0225,
-      0.036000000000000004,
-      0.23299999999999998
-     ],
-     "radio_m": 0.002,
-     "radio_final_m": 0.002,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      -0.0225,
-      0.02,
-      0.1975
-     ],
-     "hasta_m": [
-      -0.0225,
-      0.02,
-      0.23299999999999998
-     ],
-     "radio_m": 0.002,
-     "radio_final_m": 0.002,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      0.0,
-      0.0375,
-      0.248
-     ],
-     "hasta_m": [
-      0.0,
-      0.041,
-      0.248
-     ],
-     "radio_m": 0.0086,
-     "radio_final_m": 0.0086,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      0.007499999999999999,
-      0.0375,
-      0.24
-     ],
-     "hasta_m": [
-      0.007499999999999999,
-      0.041,
-      0.24
-     ],
-     "radio_m": 0.0011,
-     "radio_final_m": 0.0011,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      0.007499999999999999,
-      0.0397,
-      0.24
-     ],
-     "hasta_m": [
-      0.007499999999999999,
-      0.041,
-      0.24
-     ],
-     "radio_m": 0.0011,
-     "radio_final_m": 0.0024000000000000002,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      0.007499999999999999,
-      0.0375,
-      0.256
-     ],
-     "hasta_m": [
-      0.007499999999999999,
-      0.041,
-      0.256
-     ],
-     "radio_m": 0.0011,
-     "radio_final_m": 0.0011,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      0.007499999999999999,
-      0.0397,
-      0.256
-     ],
-     "hasta_m": [
-      0.007499999999999999,
-      0.041,
-      0.256
-     ],
-     "radio_m": 0.0011,
-     "radio_final_m": 0.0024000000000000002,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      -0.0225,
-      0.0375,
-      0.24
-     ],
-     "hasta_m": [
-      -0.0225,
-      0.041,
-      0.24
-     ],
-     "radio_m": 0.0011,
-     "radio_final_m": 0.0011,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      -0.0225,
-      0.0397,
-      0.24
-     ],
-     "hasta_m": [
-      -0.0225,
-      0.041,
-      0.24
-     ],
-     "radio_m": 0.0011,
-     "radio_final_m": 0.0024000000000000002,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      -0.0225,
-      0.0375,
-      0.256
-     ],
-     "hasta_m": [
-      -0.0225,
-      0.041,
-      0.256
-     ],
-     "radio_m": 0.0011,
-     "radio_final_m": 0.0011,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      -0.0225,
-      0.0397,
-      0.256
-     ],
-     "hasta_m": [
-      -0.0225,
-      0.041,
-      0.256
-     ],
-     "radio_m": 0.0011,
-     "radio_final_m": 0.0024000000000000002,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      0.0,
-      -0.028,
-      0.173
-     ],
-     "hasta_m": [
-      0.0,
-      -0.028,
-      0.16949999999999998
-     ],
-     "radio_m": 0.0086,
-     "radio_final_m": 0.0086,
-     "resta": true
-    },
-    {
      "forma": "cilindro",
      "desde_m": [
       0.0,
@@ -9134,7 +10460,7 @@
      "hasta_m": [
       0.0,
       -0.028,
-      0.1985
+      0.1989
      ],
      "radio_m": 0.0086,
      "radio_final_m": 0.0086,
@@ -9150,7 +10476,7 @@
      "hasta_m": [
       0.007499999999999999,
       -0.036000000000000004,
-      0.1985
+      0.1989
      ],
      "radio_m": 0.0011,
      "radio_final_m": 0.0011,
@@ -9161,12 +10487,12 @@
      "desde_m": [
       0.007499999999999999,
       -0.036000000000000004,
-      0.1972
+      0.1976
      ],
      "hasta_m": [
       0.007499999999999999,
       -0.036000000000000004,
-      0.1985
+      0.1989
      ],
      "radio_m": 0.0011,
      "radio_final_m": 0.0024000000000000002,
@@ -9182,7 +10508,7 @@
      "hasta_m": [
       0.007499999999999999,
       -0.02,
-      0.1985
+      0.1989
      ],
      "radio_m": 0.0011,
      "radio_final_m": 0.0011,
@@ -9193,12 +10519,12 @@
      "desde_m": [
       0.007499999999999999,
       -0.02,
-      0.1972
+      0.1976
      ],
      "hasta_m": [
       0.007499999999999999,
       -0.02,
-      0.1985
+      0.1989
      ],
      "radio_m": 0.0011,
      "radio_final_m": 0.0024000000000000002,
@@ -9214,7 +10540,7 @@
      "hasta_m": [
       -0.0225,
       -0.036000000000000004,
-      0.1985
+      0.1989
      ],
      "radio_m": 0.0011,
      "radio_final_m": 0.0011,
@@ -9225,12 +10551,12 @@
      "desde_m": [
       -0.0225,
       -0.036000000000000004,
-      0.1972
+      0.1976
      ],
      "hasta_m": [
       -0.0225,
       -0.036000000000000004,
-      0.1985
+      0.1989
      ],
      "radio_m": 0.0011,
      "radio_final_m": 0.0024000000000000002,
@@ -9246,7 +10572,7 @@
      "hasta_m": [
       -0.0225,
       -0.02,
-      0.1985
+      0.1989
      ],
      "radio_m": 0.0011,
      "radio_final_m": 0.0011,
@@ -9257,12 +10583,12 @@
      "desde_m": [
       -0.0225,
       -0.02,
-      0.1972
+      0.1976
      ],
      "hasta_m": [
       -0.0225,
       -0.02,
-      0.1985
+      0.1989
      ],
      "radio_m": 0.0011,
      "radio_final_m": 0.0024000000000000002,
@@ -9303,497 +10629,17 @@
     {
      "forma": "caja",
      "desde_m": [
-      -0.0335,
-      -0.0194,
-      0.16949999999999998
+      -0.0195,
+      -0.013,
+      0.195
      ],
      "hasta_m": [
-      0.0,
-      -0.0366,
-      0.173
+      0.005,
+      0.013,
+      0.1989
      ],
      "radio_m": 0.0,
      "radio_final_m": 0.0,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      0.007499999999999999,
-      -0.036000000000000004,
-      0.1975
-     ],
-     "hasta_m": [
-      0.007499999999999999,
-      -0.036000000000000004,
-      0.23299999999999998
-     ],
-     "radio_m": 0.002,
-     "radio_final_m": 0.002,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      0.007499999999999999,
-      -0.02,
-      0.1975
-     ],
-     "hasta_m": [
-      0.007499999999999999,
-      -0.02,
-      0.23299999999999998
-     ],
-     "radio_m": 0.002,
-     "radio_final_m": 0.002,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      -0.0225,
-      -0.036000000000000004,
-      0.1975
-     ],
-     "hasta_m": [
-      -0.0225,
-      -0.036000000000000004,
-      0.23299999999999998
-     ],
-     "radio_m": 0.002,
-     "radio_final_m": 0.002,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      -0.0225,
-      -0.02,
-      0.1975
-     ],
-     "hasta_m": [
-      -0.0225,
-      -0.02,
-      0.23299999999999998
-     ],
-     "radio_m": 0.002,
-     "radio_final_m": 0.002,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      0.0,
-      -0.0375,
-      0.248
-     ],
-     "hasta_m": [
-      0.0,
-      -0.041,
-      0.248
-     ],
-     "radio_m": 0.0086,
-     "radio_final_m": 0.0086,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      0.007499999999999999,
-      -0.0375,
-      0.24
-     ],
-     "hasta_m": [
-      0.007499999999999999,
-      -0.041,
-      0.24
-     ],
-     "radio_m": 0.0011,
-     "radio_final_m": 0.0011,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      0.007499999999999999,
-      -0.0397,
-      0.24
-     ],
-     "hasta_m": [
-      0.007499999999999999,
-      -0.041,
-      0.24
-     ],
-     "radio_m": 0.0011,
-     "radio_final_m": 0.0024000000000000002,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      0.007499999999999999,
-      -0.0375,
-      0.256
-     ],
-     "hasta_m": [
-      0.007499999999999999,
-      -0.041,
-      0.256
-     ],
-     "radio_m": 0.0011,
-     "radio_final_m": 0.0011,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      0.007499999999999999,
-      -0.0397,
-      0.256
-     ],
-     "hasta_m": [
-      0.007499999999999999,
-      -0.041,
-      0.256
-     ],
-     "radio_m": 0.0011,
-     "radio_final_m": 0.0024000000000000002,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      -0.0225,
-      -0.0375,
-      0.24
-     ],
-     "hasta_m": [
-      -0.0225,
-      -0.041,
-      0.24
-     ],
-     "radio_m": 0.0011,
-     "radio_final_m": 0.0011,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      -0.0225,
-      -0.0397,
-      0.24
-     ],
-     "hasta_m": [
-      -0.0225,
-      -0.041,
-      0.24
-     ],
-     "radio_m": 0.0011,
-     "radio_final_m": 0.0024000000000000002,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      -0.0225,
-      -0.0375,
-      0.256
-     ],
-     "hasta_m": [
-      -0.0225,
-      -0.041,
-      0.256
-     ],
-     "radio_m": 0.0011,
-     "radio_final_m": 0.0011,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      -0.0225,
-      -0.0397,
-      0.256
-     ],
-     "hasta_m": [
-      -0.0225,
-      -0.041,
-      0.256
-     ],
-     "radio_m": 0.0011,
-     "radio_final_m": 0.0024000000000000002,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      0.0,
-      0.0,
-      0.2575
-     ],
-     "hasta_m": [
-      0.0,
-      0.0,
-      0.261
-     ],
-     "radio_m": 0.0086,
-     "radio_final_m": 0.0086,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      0.007499999999999999,
-      0.008,
-      0.2575
-     ],
-     "hasta_m": [
-      0.007499999999999999,
-      0.008,
-      0.261
-     ],
-     "radio_m": 0.0011,
-     "radio_final_m": 0.0011,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      0.007499999999999999,
-      0.008,
-      0.2597
-     ],
-     "hasta_m": [
-      0.007499999999999999,
-      0.008,
-      0.261
-     ],
-     "radio_m": 0.0011,
-     "radio_final_m": 0.0024000000000000002,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      0.007499999999999999,
-      -0.008,
-      0.2575
-     ],
-     "hasta_m": [
-      0.007499999999999999,
-      -0.008,
-      0.261
-     ],
-     "radio_m": 0.0011,
-     "radio_final_m": 0.0011,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      0.007499999999999999,
-      -0.008,
-      0.2597
-     ],
-     "hasta_m": [
-      0.007499999999999999,
-      -0.008,
-      0.261
-     ],
-     "radio_m": 0.0011,
-     "radio_final_m": 0.0024000000000000002,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      -0.0225,
-      0.008,
-      0.2575
-     ],
-     "hasta_m": [
-      -0.0225,
-      0.008,
-      0.261
-     ],
-     "radio_m": 0.0011,
-     "radio_final_m": 0.0011,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      -0.0225,
-      0.008,
-      0.2597
-     ],
-     "hasta_m": [
-      -0.0225,
-      0.008,
-      0.261
-     ],
-     "radio_m": 0.0011,
-     "radio_final_m": 0.0024000000000000002,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      -0.0225,
-      -0.008,
-      0.2575
-     ],
-     "hasta_m": [
-      -0.0225,
-      -0.008,
-      0.261
-     ],
-     "radio_m": 0.0011,
-     "radio_final_m": 0.0011,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      -0.0225,
-      -0.008,
-      0.2597
-     ],
-     "hasta_m": [
-      -0.0225,
-      -0.008,
-      0.261
-     ],
-     "radio_m": 0.0011,
-     "radio_final_m": 0.0024000000000000002,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      -0.0335,
-      0.015000000000000001,
-      0.1745
-     ],
-     "hasta_m": [
-      -0.028,
-      0.015000000000000001,
-      0.1745
-     ],
-     "radio_m": 0.0008,
-     "radio_final_m": 0.0008,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      -0.0335,
-      0.0355,
-      0.2555
-     ],
-     "hasta_m": [
-      -0.028,
-      0.0355,
-      0.2555
-     ],
-     "radio_m": 0.0008,
-     "radio_final_m": 0.0008,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      -0.0335,
-      -0.015000000000000001,
-      0.1745
-     ],
-     "hasta_m": [
-      -0.028,
-      -0.015000000000000001,
-      0.1745
-     ],
-     "radio_m": 0.0008,
-     "radio_final_m": 0.0008,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      -0.0335,
-      -0.0355,
-      0.2555
-     ],
-     "hasta_m": [
-      -0.028,
-      -0.0355,
-      0.2555
-     ],
-     "radio_m": 0.0008,
-     "radio_final_m": 0.0008,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      0.0335,
-      0.0355,
-      0.1745
-     ],
-     "hasta_m": [
-      0.028,
-      0.0355,
-      0.1745
-     ],
-     "radio_m": 0.0008,
-     "radio_final_m": 0.0008,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      0.0335,
-      0.0355,
-      0.2555
-     ],
-     "hasta_m": [
-      0.028,
-      0.0355,
-      0.2555
-     ],
-     "radio_m": 0.0008,
-     "radio_final_m": 0.0008,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      0.0335,
-      -0.0355,
-      0.1745
-     ],
-     "hasta_m": [
-      0.028,
-      -0.0355,
-      0.1745
-     ],
-     "radio_m": 0.0008,
-     "radio_final_m": 0.0008,
-     "resta": true
-    },
-    {
-     "forma": "cilindro",
-     "desde_m": [
-      0.0335,
-      -0.0355,
-      0.2555
-     ],
-     "hasta_m": [
-      0.028,
-      -0.0355,
-      0.2555
-     ],
-     "radio_m": 0.0008,
-     "radio_final_m": 0.0008,
      "resta": true
     },
     {
@@ -10969,7 +11815,7 @@
    "cuerpo": "shoulder",
    "material": "PETG",
    "por_lado": true,
-   "volumen_mm3": 4724.0,
+   "volumen_mm3": 4567.2,
    "tornillos": [
     [
      4,
@@ -11006,7 +11852,7 @@
      ],
      "hasta_m": [
       0.0,
-      0.044,
+      0.0445,
       0.248
      ],
      "radio_m": 0.008,
@@ -11305,12 +12151,12 @@
      "forma": "caja",
      "desde_m": [
       0.011,
-      0.0489,
+      0.047,
       0.23049999999999998
      ],
      "hasta_m": [
       0.0145,
-      0.0661,
+      0.068,
       0.2405
      ],
      "radio_m": 0.0,
@@ -11433,12 +12279,12 @@
      "forma": "caja",
      "desde_m": [
       -0.0145,
-      0.0489,
+      0.047,
       0.23049999999999998
      ],
      "hasta_m": [
       -0.011,
-      0.0661,
+      0.068,
       0.2405
      ],
      "radio_m": 0.0,
@@ -11472,7 +12318,7 @@
    "tornillos": [
     [
      8,
-     "M2 × 6 de cabeza plana, bocinas de hombro roll"
+     "M2 × 5 de cabeza plana, bocinas de hombro roll"
     ]
    ],
    "primitivas": [
@@ -11516,7 +12362,7 @@
       0.2405
      ],
      "hasta_m": [
-      0.014499999999999999,
+      0.015,
       0.0575,
       0.2405
      ],
@@ -11564,7 +12410,7 @@
       0.2405
      ],
      "hasta_m": [
-      -0.014499999999999999,
+      -0.015,
       0.0575,
       0.2405
      ],

@@ -8,59 +8,59 @@
    "caidas": 4,
    "corriente_por_rama": {
     "pierna izquierda": {
-     "pico_A": 2.12,
-     "rms_1s_A": 0.83
+     "pico_A": 2.21,
+     "rms_1s_A": 0.65
     },
     "pierna derecha": {
-     "pico_A": 2.12,
-     "rms_1s_A": 0.83
+     "pico_A": 2.18,
+     "rms_1s_A": 0.65
     },
     "brazo izquierdo": {
-     "pico_A": 1.66,
-     "rms_1s_A": 0.54
+     "pico_A": 1.07,
+     "rms_1s_A": 0.45
     },
     "brazo derecho": {
-     "pico_A": 1.82,
-     "rms_1s_A": 0.54
+     "pico_A": 1.83,
+     "rms_1s_A": 0.47
     },
     "cuello": {
      "pico_A": 0.0,
      "rms_1s_A": 0.0
     },
     "total": {
-     "pico_A": 5.44,
-     "rms_1s_A": 2.16
+     "pico_A": 4.61,
+     "rms_1s_A": 1.77
     }
    }
   },
   "6 V": {
    "cumple": false,
-   "caidas_que_se_levantan": 0,
+   "caidas_que_se_levantan": 3,
    "caidas": 4,
    "corriente_por_rama": {
     "pierna izquierda": {
-     "pico_A": 1.85,
-     "rms_1s_A": 0.69
+     "pico_A": 1.87,
+     "rms_1s_A": 0.6
     },
     "pierna derecha": {
-     "pico_A": 1.84,
-     "rms_1s_A": 0.69
+     "pico_A": 1.85,
+     "rms_1s_A": 0.6
     },
     "brazo izquierdo": {
-     "pico_A": 1.42,
-     "rms_1s_A": 0.58
+     "pico_A": 1.16,
+     "rms_1s_A": 0.57
     },
     "brazo derecho": {
      "pico_A": 1.61,
-     "rms_1s_A": 0.58
+     "rms_1s_A": 0.56
     },
     "cuello": {
      "pico_A": 0.0,
      "rms_1s_A": 0.0
     },
     "total": {
-     "pico_A": 5.0,
-     "rms_1s_A": 2.13
+     "pico_A": 4.1,
+     "rms_1s_A": 1.9
     }
    }
   },
@@ -70,28 +70,28 @@
    "caidas": 4,
    "corriente_por_rama": {
     "pierna izquierda": {
-     "pico_A": 2.44,
-     "rms_1s_A": 0.93
+     "pico_A": 2.32,
+     "rms_1s_A": 0.68
     },
     "pierna derecha": {
      "pico_A": 2.4,
-     "rms_1s_A": 0.93
+     "rms_1s_A": 0.68
     },
     "brazo izquierdo": {
-     "pico_A": 1.74,
-     "rms_1s_A": 0.52
+     "pico_A": 1.1,
+     "rms_1s_A": 0.41
     },
     "brazo derecho": {
      "pico_A": 1.91,
-     "rms_1s_A": 0.52
+     "rms_1s_A": 0.47
     },
     "cuello": {
      "pico_A": 0.0,
      "rms_1s_A": 0.0
     },
     "total": {
-     "pico_A": 6.05,
-     "rms_1s_A": 2.32
+     "pico_A": 4.65,
+     "rms_1s_A": 1.76
     }
    }
   },
@@ -101,28 +101,28 @@
    "caidas": 4,
    "corriente_por_rama": {
     "pierna izquierda": {
-     "pico_A": 2.2,
-     "rms_1s_A": 0.88
+     "pico_A": 2.28,
+     "rms_1s_A": 0.68
     },
     "pierna derecha": {
-     "pico_A": 2.2,
-     "rms_1s_A": 0.88
+     "pico_A": 2.26,
+     "rms_1s_A": 0.69
     },
     "brazo izquierdo": {
-     "pico_A": 1.77,
-     "rms_1s_A": 0.61
+     "pico_A": 1.21,
+     "rms_1s_A": 0.52
     },
     "brazo derecho": {
      "pico_A": 1.96,
-     "rms_1s_A": 0.61
+     "rms_1s_A": 0.52
     },
     "cuello": {
      "pico_A": 0.0,
      "rms_1s_A": 0.0
     },
     "total": {
-     "pico_A": 5.77,
-     "rms_1s_A": 2.37
+     "pico_A": 4.82,
+     "rms_1s_A": 1.93
     }
    }
   },
@@ -132,90 +132,90 @@
    "caidas": 4,
    "corriente_por_rama": {
     "pierna izquierda": {
-     "pico_A": 2.1,
-     "rms_1s_A": 0.81
+     "pico_A": 2.08,
+     "rms_1s_A": 0.62
     },
     "pierna derecha": {
-     "pico_A": 2.13,
-     "rms_1s_A": 0.81
+     "pico_A": 2.14,
+     "rms_1s_A": 0.62
     },
     "brazo izquierdo": {
-     "pico_A": 1.56,
-     "rms_1s_A": 0.49
+     "pico_A": 0.96,
+     "rms_1s_A": 0.39
     },
     "brazo derecho": {
-     "pico_A": 1.65,
-     "rms_1s_A": 0.49
+     "pico_A": 1.66,
+     "rms_1s_A": 0.42
     },
     "cuello": {
      "pico_A": 0.0,
      "rms_1s_A": 0.0
     },
     "total": {
-     "pico_A": 5.46,
-     "rms_1s_A": 2.07
+     "pico_A": 4.4,
+     "rms_1s_A": 1.62
     }
    }
   },
   "rozamiento 0,5": {
-   "cumple": false,
-   "caidas_que_se_levantan": 3,
+   "cumple": true,
+   "caidas_que_se_levantan": 4,
    "caidas": 4,
    "corriente_por_rama": {
     "pierna izquierda": {
-     "pico_A": 2.14,
-     "rms_1s_A": 0.78
+     "pico_A": 2.23,
+     "rms_1s_A": 0.65
     },
     "pierna derecha": {
-     "pico_A": 2.15,
-     "rms_1s_A": 0.78
+     "pico_A": 2.23,
+     "rms_1s_A": 0.65
     },
     "brazo izquierdo": {
-     "pico_A": 1.58,
-     "rms_1s_A": 0.47
+     "pico_A": 1.07,
+     "rms_1s_A": 0.38
     },
     "brazo derecho": {
-     "pico_A": 1.56,
-     "rms_1s_A": 0.48
+     "pico_A": 1.46,
+     "rms_1s_A": 0.38
     },
     "cuello": {
      "pico_A": 0.0,
      "rms_1s_A": 0.0
     },
     "total": {
-     "pico_A": 5.56,
-     "rms_1s_A": 2.03
+     "pico_A": 4.68,
+     "rms_1s_A": 1.64
     }
    }
   },
   "rozamiento 1,2": {
-   "cumple": false,
-   "caidas_que_se_levantan": 3,
+   "cumple": true,
+   "caidas_que_se_levantan": 4,
    "caidas": 4,
    "corriente_por_rama": {
     "pierna izquierda": {
      "pico_A": 2.22,
-     "rms_1s_A": 0.85
+     "rms_1s_A": 0.65
     },
     "pierna derecha": {
-     "pico_A": 2.2,
-     "rms_1s_A": 0.85
+     "pico_A": 2.17,
+     "rms_1s_A": 0.65
     },
     "brazo izquierdo": {
-     "pico_A": 1.63,
+     "pico_A": 1.24,
      "rms_1s_A": 0.63
     },
     "brazo derecho": {
      "pico_A": 2.05,
-     "rms_1s_A": 0.63
+     "rms_1s_A": 0.64
     },
     "cuello": {
      "pico_A": 0.0,
      "rms_1s_A": 0.0
     },
     "total": {
-     "pico_A": 5.71,
-     "rms_1s_A": 2.34
+     "pico_A": 4.58,
+     "rms_1s_A": 1.98
     }
    }
   }

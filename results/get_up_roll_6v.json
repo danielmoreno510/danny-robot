@@ -62,7 +62,7 @@
    "caidas": [
     {
      "cumple": true,
-     "angulo_a_la_meta_rad": 0.061,
+     "angulo_a_la_meta_rad": 0.06,
      "altura": 0.172,
      "otros_contactos": [
       "choque carcasa",
@@ -107,7 +107,7 @@
    "caidas": [
     {
      "cumple": true,
-     "angulo_a_la_meta_rad": 0.061,
+     "angulo_a_la_meta_rad": 0.06,
      "altura": 0.172,
      "otros_contactos": [
       "choque carcasa",
@@ -152,7 +152,16 @@
    "caidas": [
     {
      "cumple": false,
-     "angulo_a_la_meta_rad": 1.572,
+     "angulo_a_la_meta_rad": 1.571,
+     "altura": 0.3,
+     "otros_contactos": [
+      "choque left_barra del brazo",
+      "choque left_shoulder_roll caja"
+     ]
+    },
+    {
+     "cumple": false,
+     "angulo_a_la_meta_rad": 1.571,
      "altura": 0.3,
      "otros_contactos": [
       "choque left_barra del brazo",
@@ -170,16 +179,7 @@
     },
     {
      "cumple": false,
-     "angulo_a_la_meta_rad": 1.573,
-     "altura": 0.3,
-     "otros_contactos": [
-      "choque left_barra del brazo",
-      "choque left_shoulder_roll caja"
-     ]
-    },
-    {
-     "cumple": false,
-     "angulo_a_la_meta_rad": 1.573,
+     "angulo_a_la_meta_rad": 1.572,
      "altura": 0.3,
      "otros_contactos": [
       "choque left_barra del brazo",
@@ -193,7 +193,7 @@
    "caidas": [
     {
      "cumple": true,
-     "angulo_a_la_meta_rad": 0.06,
+     "angulo_a_la_meta_rad": 0.058,
      "altura": 0.172,
      "otros_contactos": [
       "choque carcasa",
@@ -223,7 +223,7 @@
     },
     {
      "cumple": true,
-     "angulo_a_la_meta_rad": 0.059,
+     "angulo_a_la_meta_rad": 0.06,
      "altura": 0.172,
      "otros_contactos": [
       "choque carcasa",
@@ -238,7 +238,7 @@
    "caidas": [
     {
      "cumple": true,
-     "angulo_a_la_meta_rad": 0.059,
+     "angulo_a_la_meta_rad": 0.06,
      "altura": 0.172,
      "otros_contactos": [
       "choque carcasa",
@@ -258,8 +258,8 @@
     },
     {
      "cumple": true,
-     "angulo_a_la_meta_rad": 0.061,
-     "altura": 0.172,
+     "angulo_a_la_meta_rad": 0.063,
+     "altura": 0.173,
      "otros_contactos": [
       "choque carcasa",
       "choque left_ankle_roll brazo+",
@@ -283,7 +283,7 @@
    "caidas": [
     {
      "cumple": true,
-     "angulo_a_la_meta_rad": 0.059,
+     "angulo_a_la_meta_rad": 0.058,
      "altura": 0.172,
      "otros_contactos": [
       "choque carcasa",
@@ -328,7 +328,7 @@
    "caidas": [
     {
      "cumple": true,
-     "angulo_a_la_meta_rad": 0.058,
+     "angulo_a_la_meta_rad": 0.059,
      "altura": 0.171,
      "otros_contactos": [
       "choque carcasa",

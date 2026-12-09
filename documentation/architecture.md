@@ -12,8 +12,8 @@ soporte es una U de 16 mm de ancho y 2,5 mm de pared sobre las dos bocinas, y ca
 
 | Criterio | Viene de | Resultado | Fuente |
 |---|---|---|---|
-| Masa de 0,9 kg o menos; objetivo 0,8 | Requisitos | **811 g (E)**: cumple el límite, 11 g por encima del objetivo | `results/mass_budget.json` |
-| M1: ninguna articulación de pierna pasa del 66 % de la curva a 7,4 V ni del 90 % a 6 V, en las cuatro órdenes | Requisitos | **Cumple**: lo peor es el tobillo pitch hacia delante, con un 64 % y un 78 % | `results/walking_loads.json` |
+| Masa de 0,9 kg o menos; objetivo 0,8 | Requisitos | **814 g (E)**: cumple el límite, 14 g por encima del objetivo | `results/mass_budget.json` |
+| M1: ninguna articulación de pierna pasa del 66 % de la curva a 7,4 V ni del 90 % a 6 V, en las cuatro órdenes | Requisitos | **Cumple**: lo peor es el tobillo pitch hacia delante, con un 64 % y un 79 % | `results/walking_loads.json` |
 | R1: 20 minutos caminando | Requisitos | **21 min (E)** con una LiPo 2S de 1000 mAh: justo | `results/mass_budget.json` |
 | R2: 1 500 € o menos en total | Requisitos | Gastados unos 200 (dato del dueño, 6 de diciembre; se toman como euros): quedan unos 1 300 € | — |
 | Nada choca en el rango de cada articulación, ni en las posturas que hacen falta, y lo del tronco cabe | Pautas de diseño | **Cumple** | `results/servo_layout.json` |
@@ -31,7 +31,7 @@ Ejes REP-103, con el suelo en z = 0 y las piernas rectas; medidas del lado izqui
 
 | Servo | Eje (x, y, z en mm) | Caja en | Mueve | Cómo |
 |---|---|---|---|---|
-| Cadera yaw | 0, 28, 184 | Tronco | Eslabón de cadera | Eje vertical, caja tumbada dentro del tronco; placa bajo la bocina |
+| Cadera yaw | 0, 28, 184 | Tronco | Eslabón de cadera | Eje vertical, caja tumbada dentro del tronco, sobre el suelo y bajo la placa de caderas; placa bajo la bocina |
 | Cadera roll | −39, 28, 149 | Bloque de cadera | Eslabón de cadera (padre) | Detrás de la cadera pitch, para que el muslo no lo toque al ir atrás |
 | Cadera pitch | 0, 28, 133 | Bloque de cadera | Muslo | Caja hacia arriba; el muslo cuelga de una U |
 | Rodilla | 0, 28, 90 | Muslo | Espinilla | Caja hacia arriba, dentro del muslo |
@@ -83,27 +83,27 @@ rad juntan los pies, y las dos caderas yaw hacia dentro a 0,25 los cruzan. Al ca
 | Grupo | Masa | Fuente |
 |---|---|---|
 | 17 servos HD-1910 con cable | 408 g | V |
-| Estructura impresa | 234 g | CAD todo menos la cabeza (219 g); E la cabeza |
+| Estructura impresa | 237 g | CAD todo menos la cabeza (222 g); E la cabeza |
 | Electrónica, cables y tornillos | 109 g | E, salvo la Orange Pi |
 | Batería LiPo 2S de 1000 mAh | 60 g | E |
-| **Total** | **811 g** | E |
+| **Total** | **814 g** | E |
 
 La estructura impresa, por pieza y lado. Del CAD ([printed-parts.md](printed-parts.md)): eslabón de cadera 6,4 g, bloque de cadera
-9,1, muslo 6,2, espinilla 8,1, bloque de tobillo 8,8, pie con suela 14,4 y eslabón de hombro 6,0; carcasa del tronco 71,6 (tubo y dos tapas, con las guías y los topes de la batería).
-Brazo, 14,6 g por lado. Estimada: carcasa de la cabeza 15 g (E). **Para bajar a 0,8 kg** hay que quitar 11 g; lo más pesado que no es servo es la carcasa del tronco,
+8,8, muslo 6,0, espinilla 8,1, bloque de tobillo 8,5, pie con suela 14,4 y eslabón de hombro 5,8; carcasa del tronco 76,5 (tubo, dos tapas y placa de caderas, con la guía y los topes de la batería).
+Brazo, 14,6 g por lado. Estimada: carcasa de la cabeza 15 g (E). **Para bajar a 0,8 kg** hay que quitar 14 g; lo más pesado que no es servo es la carcasa del tronco,
 los cables y tornillos (60 g) y la batería. Las piezas de la pierna son macizas y sin aligerar.
 
 ## Electrónica
 
 | Pieza | Dónde | Por qué |
 |---|---|---|
-| Batería 2S (70 × 35 × 15 mm, E) | Tronco, encima de los servos de cadera yaw, en guías de las paredes; sale por detrás | La pieza más pesada que no es servo: lo más baja posible |
+| Batería 2S (70 × 35 × 15 mm, E) | Tronco, encima de los servos de cadera yaw, sobre la placa de caderas y bajo una guía en cada pared; sale por detrás | La pieza más pesada que no es servo: lo más baja posible |
 | Conector XT30 de la batería | Detrás de la batería, por encima de su camino de salida: se desenchufa antes de sacarla | Batería a la vista al quitar la tapa trasera; ningún cable fijo queda en su camino |
 | Orange Pi Zero 3W 4 GB con disipador | Tronco, delante, vertical | Fuera del paso de los servos de hombro y cuello; el cable de la cámara sube corto |
 | IMU BNO085 (placa de 25,4 × 17,8 mm, E) | En el suelo del tronco, en el centro de la pelvis, pegada con 3 mm de cinta de espuma | Medir la pelvis, como en el entrenamiento |
 | Placa del bus (20 × 30 mm, E): adaptador semidúplex y reparto de la batería, con cinco tomas | En el suelo, delante, entre las cajas de cadera yaw | Junto a las primeras tomas de las piernas; los cables de hombros y cuello suben por el hueco entre la batería y la Orange Pi |
 | Regulador de 5 V y 3 A (22 × 17 mm, E) | En el suelo, delante a la derecha | Junto a la placa del bus, que lo alimenta, y debajo de la Orange Pi |
-| Interruptor de balancín de 10 A (tipo KCD11, E) | Tapa delantera, encima de la Orange Pi | Delante del tronco no se mueve nada; en el techo chocaría con la cabeza al girar |
+| Interruptor de balancín KCD1 (21 × 15 mm, hueco de 19 × 13 mm; 10 A a 125 V CA, E en continua) | Tapa delantera, encima de la Orange Pi | Delante del tronco no se mueve nada; en el techo chocaría con la cabeza al girar |
 | Cámara IMX219, micrófono y altavoz | Cabeza | La cámara gira con el cuello; el audio va por USB si la placa no tiene I2S (sin comprobar) |
 
 ## Cableado
@@ -155,12 +155,12 @@ péndulo invertido. Con la masa nominal (uso de la curva del servo):
 
 | Orden | Peor articulación | 7,4 V | 6 V | Margen del centro de presión |
 |---|---|---|---|---|
-| Adelante, 0,117 m/s | Tobillo pitch | 64 % | 78 % | 12,5 mm |
-| Atrás, 0,078 m/s | Cadera roll | 46 % | 57 % | 12,5 mm |
-| De lado, 0,03 m/s | Cadera roll | 46 % | 58 % | 8,8 mm |
-| Girando, 0,5 rad/s | Cadera roll | 46 % | 57 % | 11,9 mm |
+| Adelante, 0,117 m/s | Tobillo pitch | 64 % | 79 % | 12,5 mm |
+| Atrás, 0,078 m/s | Cadera roll | 46 % | 57 % | 12,6 mm |
+| De lado, 0,03 m/s | Cadera roll | 46 % | 58 % | 8,9 mm |
+| Girando, 0,5 rad/s | Cadera roll | 46 % | 57 % | 12,0 mm |
 
-Con un 25 % más de masa, lo peor es el tobillo pitch hacia delante: un 77 % a 7,4 V y un 95 % a 6 V. Pasa del criterio, que se aplica a
+Con un 25 % más de masa, lo peor es el tobillo pitch hacia delante: un 78 % a 7,4 V y un 96 % a 6 V. Pasa del criterio, que se aplica a
 la masa nominal.
 
 **El tobillo hacia delante va justo (64 % para un 66 %).** Su pico cae al final del apoyo, con el tobillo casi parado: ahí cuenta el

@@ -73,7 +73,7 @@
     {
      "cumple": true,
      "angulo_a_la_meta_rad": 0.057,
-     "altura": 0.171,
+     "altura": 0.172,
      "otros_contactos": [
       "choque carcasa",
       "choque left_ankle_roll brazo+",
@@ -82,7 +82,7 @@
     },
     {
      "cumple": true,
-     "angulo_a_la_meta_rad": 0.059,
+     "angulo_a_la_meta_rad": 0.06,
      "altura": 0.172,
      "otros_contactos": [
       "choque carcasa",
@@ -117,7 +117,7 @@
     },
     {
      "cumple": false,
-     "angulo_a_la_meta_rad": 1.29,
+     "angulo_a_la_meta_rad": 1.296,
      "altura": 0.304,
      "otros_contactos": [
       "choque left_barra del brazo",
@@ -161,7 +161,7 @@
     },
     {
      "cumple": true,
-     "angulo_a_la_meta_rad": 0.059,
+     "angulo_a_la_meta_rad": 0.06,
      "altura": 0.172,
      "otros_contactos": [
       "choque carcasa",
@@ -216,8 +216,8 @@
     },
     {
      "cumple": true,
-     "angulo_a_la_meta_rad": 0.057,
-     "altura": 0.171,
+     "angulo_a_la_meta_rad": 0.06,
+     "altura": 0.172,
      "otros_contactos": [
       "choque carcasa",
       "choque left_ankle_roll brazo+",
@@ -226,7 +226,7 @@
     },
     {
      "cumple": true,
-     "angulo_a_la_meta_rad": 0.057,
+     "angulo_a_la_meta_rad": 0.056,
      "altura": 0.171,
      "otros_contactos": [
       "choque carcasa",
@@ -261,7 +261,7 @@
     },
     {
      "cumple": true,
-     "angulo_a_la_meta_rad": 0.059,
+     "angulo_a_la_meta_rad": 0.06,
      "altura": 0.172,
      "otros_contactos": [
       "choque carcasa",
@@ -271,7 +271,7 @@
     },
     {
      "cumple": true,
-     "angulo_a_la_meta_rad": 0.06,
+     "angulo_a_la_meta_rad": 0.059,
      "altura": 0.172,
      "otros_contactos": [
       "choque carcasa",
@@ -341,7 +341,7 @@
     },
     {
      "cumple": true,
-     "angulo_a_la_meta_rad": 0.06,
+     "angulo_a_la_meta_rad": 0.059,
      "altura": 0.171,
      "otros_contactos": [
       "choque carcasa",
@@ -351,8 +351,8 @@
     },
     {
      "cumple": true,
-     "angulo_a_la_meta_rad": 0.057,
-     "altura": 0.171,
+     "angulo_a_la_meta_rad": 0.06,
+     "altura": 0.172,
      "otros_contactos": [
       "choque carcasa",
       "choque left_ankle_roll brazo+",

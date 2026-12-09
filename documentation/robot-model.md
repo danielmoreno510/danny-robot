@@ -26,9 +26,9 @@ Las cifras salen de `results/robot_model.json`.
 
 | Criterio | Resultado |
 |---|---|
-| La masa de cada cuerpo es la de `robot_design.py`, a 0,5 g o menos, y el total, la del presupuesto | **Cumple**: 810,9 g para 810,8 |
+| La masa de cada cuerpo es la de `robot_design.py`, a 0,5 g o menos, y el total, la del presupuesto | **Cumple**: 813,8 g para 813,7 |
 | Cada malla está en su sitio: su caja envolvente coincide con la de la pieza a 0,01 mm o menos | **Cumple**: 0,0 mm |
-| Con los servos sujetando la postura cero, de pie 5 s, el tronco no baja más de 5 mm ni se inclina más de 0,05 rad | **Cumple**: baja 0,32 mm y se inclina 0,019 rad |
+| Con los servos sujetando la postura cero, de pie 5 s, el tronco no baja más de 5 mm ni se inclina más de 0,05 rad | **Cumple**: baja 0,33 mm y se inclina 0,019 rad |
 | Al final solo tocan el suelo las dos plantas, y nada más se toca | **Cumple** |
 
 ## Levantarse (M2)
@@ -42,13 +42,13 @@ en cada servo. Las cifras salen de `results/get_up_*.json`.
 
 | Tarea | Criterio | Buscada a 7,4 V | Buscada a 6 V |
 |---|---|---|---|
-| Levantarse boca abajo | Al final, tronco a menos de 0,2 rad de la vertical, a la altura de pie (95 %) y solo los pies en el suelo, desde las 4 caídas | **Cumple**; con error al azar, 14 de 20 | **Cumple**; con error al azar, 16 de 20 |
+| Levantarse boca abajo | Al final, tronco a menos de 0,2 rad de la vertical, a la altura de pie (95 %) y solo los pies en el suelo, desde las 4 caídas | **Cumple**; con error al azar, 19 de 20 | **Cumple**; con error al azar, 14 de 20 |
 | Girarse de boca arriba a boca abajo | Al final, el pecho a menos de 0,3 rad de mirar al suelo, desde las 4 caídas | **Cumple**; con error al azar, 20 de 20 | **Cumple**; con error al azar, 20 de 20 |
 | Girarse y levantarse, seguidos | El de levantarse, empezando donde deja el giro, desde las 4 caídas | **Cumple**: 4 de 4 | **Cumple**: 4 de 4 |
 | Levantarse boca arriba, sin girarse | El de levantarse | No se encontró: 0 de 4, y las dos semillas se quedan tumbadas | — |
 
 Boca arriba no se incorpora: al doblar la cadera suben las piernas, que pesan menos que el tronco, y los brazos solo van 1 rad hacia
-atrás. Girarse sale en pocas generaciones y con mucho margen; levantarse boca abajo, menos (16 y 17 de 20). La cadena, girarse y levantarse
+atrás. Girarse sale en pocas generaciones y con mucho margen; levantarse boca abajo, menos (19 y 14 de 20). La cadena, girarse y levantarse
 seguidos, cumple en las cuatro caídas. Es tan justo que cada cambio pequeño del
 modelo deja la de levantarse en 3 de 4 caídas y hay que buscarla de nuevo: al pasar la toma
 medida al CAD (1,8 g más) y al separar el hombro 3 mm del tronco con los pasos de cable (0,6 g menos en el tronco); y al ensanchar 1 mm el paso
@@ -58,10 +58,12 @@ las dos siguieron cumpliendo. Con los cambios del montaje (6,2 g menos en el tro
 quedó en 3 de 4, y la primera que se encontró de nuevo levantaba desde las cuatro caídas pero no desde donde deja el giro (1 de 4). Desde
 entonces, al buscar levantarse, una semilla solo vale si también se levanta tras el giro guardado: a 6 V lo consiguió la cuarta. Con las
 ranuras para meter los servos con sus bocinas (811 g) la cadena de 6 V bajó a 2 de 4, y se buscó de nuevo: lo consiguió la segunda.
+Con la placa de caderas (814 g, 9 de diciembre) la de 6 V siguió cumpliendo y la de 7,4 V quedó en 3 de 4; se buscó de nuevo y lo
+consiguió la primera semilla.
 
 Cada secuencia sirve para la condición en la que se buscó: en cada una de las demás cambia una sola cosa. La de levantarse a 7,4 V
-cumple en ninguna caída a 6 V, en 4 de 4 a 8,4 V (la batería llena) y en 2 a 4 de 4 con ±10 % de masa o rozamiento de 0,5 o 1,2;
-la de 6 V, en 3 de 4 a 8,4 V y en 0 a 3 de 4 con ±10 % de masa o rozamiento de 0,5 o 1,2. La de girarse a 7,4 V aguanta todas
+cumple en 2 de 4 caídas a 6 V, en 4 de 4 a 8,4 V (la batería llena) y en 3 o 4 de 4 con ±10 % de masa o rozamiento de 0,5 o 1,2;
+la de 6 V, en 2 de 4 a 8,4 V y en 0 a 4 de 4 con ±10 % de masa o rozamiento de 0,5 o 1,2. La de girarse a 7,4 V aguanta todas
 las condiciones menos 6 V (3 de 4); la de 6 V, todas menos 8,4 V (ninguna). Una secuencia fija sirve solo cerca de su tensión.
 
 ### Corriente por rama del bus
@@ -73,10 +75,10 @@ servo no tiene hoja de datos). Lo peor es girarse y levantarse seguidos (`result
 
 | Secuencia, tensión | Pierna: pico, en 1 s | Brazo: pico, en 1 s | Todos los servos: pico, en 1 s |
 |---|---|---|---|
-| La de 7,4 V, a 7,4 V | 2,12 A, 0,83 A | 1,82 A, 0,54 A | 5,44 A, 2,16 A |
-| La de 7,4 V, a 8,4 V | 2,44 A, 0,93 A | 1,91 A, 0,52 A | 6,05 A, 2,32 A |
-| La de 6 V, a 6 V | 1,65 A, 0,98 A | 1,38 A, 0,63 A | 3,91 A, 1,96 A |
-| La de 6 V, a 8,4 V (no se levanta) | 2,28 A, 1,40 A | 1,95 A, 0,49 A | 5,10 A, 2,78 A |
+| La de 7,4 V, a 7,4 V | 2,21 A, 0,65 A | 1,83 A, 0,47 A | 4,61 A, 1,77 A |
+| La de 7,4 V, a 8,4 V | 2,40 A, 0,68 A | 1,91 A, 0,47 A | 4,65 A, 1,76 A |
+| La de 6 V, a 6 V | 1,64 A, 0,98 A | 1,38 A, 0,63 A | 3,91 A, 1,96 A |
+| La de 6 V, a 8,4 V (no se levanta) | 2,30 A, 1,40 A | 1,94 A, 0,49 A | 5,10 A, 2,77 A |
 
 **Cumple:** la rama más cargada lleva 1,40 A en 1 s, y los picos de 2,4 A duran menos. Sentarse, la patada, señalar y mirar se quedan
 por debajo (`results/motions.json`: 0,23 A en 1 s por pierna, y 1,16 A de pico en el cuello al saltar a 1,4 rad). Sin comprobar: la
@@ -98,12 +100,12 @@ informa. Las cifras salen de `results/motions.json`.
 |---|---|---|---|
 | Agacharse: media sentadilla (rodilla 1,2 rad) | Tronco a menos de 0,2 rad, solo tocan las plantas, nada choca y uso en la espera en el límite | **Cumple**: 0,04 rad; en la espera, rodilla al 18 % | **Cumple**: 0,05 rad; rodilla al 22 % |
 | Sentarse en cuclillas (rodilla 2,4, tobillo en su tope de −1,05) | El mismo | **Cumple**: 0,188 rad; en la espera, cadera al 12 %; bajando, rodilla al 22 % | **Cumple**: 0,189 rad; 14 % y 27 % |
-| Patada: brazo de ese lado abierto, peso sobre el otro pie (cadera roll 0,28 rad), pie arriba y lanzado adelante (cadera −1,2) en 0,25 s | Acaba de pie, nada choca y el pie de la patada no toca el suelo | **Cumple**: 0,085 rad como mucho; cadera roll de apoyo al 31 % con el peso sobre un pie y al 60 % en el golpe | **Cumple**: 0,084 rad; 39 % y 74 % |
+| Patada: brazo de ese lado abierto, peso sobre el otro pie (cadera roll 0,28 rad), pie arriba y lanzado adelante (cadera −1,2) en 0,25 s | Acaba de pie, nada choca y el pie de la patada no toca el suelo | **Cumple**: 0,085 rad como mucho; cadera roll de apoyo al 31 % con el peso sobre un pie y al 60 % en el golpe | **Cumple**: 0,085 rad; 38 % y 74 % |
 | Señalar con cada brazo: delante, delante y arriba, en diagonal y al lado | Tronco a menos de 0,05 rad, solo tocan las plantas, nada choca y uso en el límite | **Cumple** las 8: 0,008 rad; 6 % | **Cumple** las 8: 0,008 rad; 7 % |
 | Mirar: el cuello salta a ±1,4 rad | En todo el movimiento, el tronco gira menos de 0,02 rad, los pies se mueven menos de 2 mm y el tronco se inclina menos de 0,05 rad | **Cumple**: 0,00006 rad y 0,002 mm | **Cumple**: 0,00005 rad y 0,001 mm |
 | Empujón de 0,1 s en el tronco, de pie y sin realimentación (solo se informa) | — | Aguanta 0,22 N·s hacia delante, 0,11 hacia atrás y 0,32 de lado | 0,23, 0,11 y 0,32 |
 
-En la patada, el pie sube 28,5 mm al levantarlo y 63,3 mm al patear. El cuello, al saltar, va saturado (más del 100 %): es lo que se
+En la patada, el pie sube 28,6 mm al levantarlo y 63,3 mm al patear. El cuello, al saltar, va saturado (más del 100 %): es lo que se
 le pide, y no dice nada del par que sobra. Los pares sobran en lo demás: lo justo es el equilibrio. En cuclillas, el tobillo llega a
 su tope y el tronco se inclina 0,188 rad para que el centro de masa quede sobre los pies, justo bajo el límite de 0,2. Hacia atrás
 aguanta la mitad de empujón que hacia delante porque, de pie, el centro de masa queda 17,5 mm por detrás del centro de la planta. En la

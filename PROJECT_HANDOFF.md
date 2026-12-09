@@ -2,7 +2,7 @@
 
 Punto de entrada para seguir el proyecto desde otro chat u otra computadora. Solo el estado actual y lo siguiente.
 
-**Fecha:** 7 de diciembre de 2026. **Fase:** 4 de 8, CAD ([ROADMAP](ROADMAP.md)): arquitectura aprobada, servos colocados sin choques y piezas de la pierna, el tronco y el brazo dibujadas; modelo de MuJoCo exportado del CAD (4.9); montable, con guía de montaje (4.5 a 4.7). Paso 5.2 hecho: M2 a M5 son posibles en el modelo del CAD.
+**Fecha:** 9 de diciembre de 2026. **Fase:** 4 de 8, CAD ([ROADMAP](ROADMAP.md)): arquitectura aprobada, servos colocados sin choques y piezas de la pierna, el tronco y el brazo dibujadas; modelo de MuJoCo exportado del CAD (4.9); montable, con guía de montaje (4.5 a 4.7; la cadera yaw, con la placa de caderas desde el 9 de diciembre). Paso 5.2 hecho: M2 a M5 son posibles en el modelo del CAD.
 
 ## Qué es
 
@@ -45,11 +45,11 @@ invitación.
 
 ## Siguiente paso
 
-Fase 4. Los pasos 4.1 a 4.9 están hechos: el robot es montable en el CAD (`plan_assembly.py`, unos dos minutos) y la guía de montaje está en [assembly.md](documentation/assembly.md): IDs, orden, por dónde entra cada pieza, tornillos y cables. Cada servo entra con sus bocinas puestas (el dueño no quiere desmontarlas), deslizando por ranuras del ancho de la bocina, la cadera yaw se atornilla desde dentro del tubo y la segunda pierna entra entera por detrás. Si cambia una pieza, se repite el plan. Los tornillos salen del kit del dueño, con la rosca que funcionó en el robot anterior (paso 6.2): no hace falta medir nada más para imprimir. La pieza que falta es la cabeza, que espera a la prueba de la Orange Pi y la cámara. El interior del tronco está colocado (7 de diciembre): IMU, placa del bus, regulador,
+Fase 4. Los pasos 4.1 a 4.9 están hechos. La auditoría independiente del 8 de diciembre encontró que la cadera yaw no entraba en el tubo con su bocina de arriba (el plan de montaje solo modelaba una bocina en los servos con una sola placa; ya modela las dos). El dueño no quiere quitar bocinas, así que el 9 se cambió el tronco: la placa de arriba de las cajas de cadera yaw ya no es del tubo, sino una pieza aparte, la **placa de caderas**, que se atornilla a los dos servos en la mesa (4 M2 × 6 cada uno), entra con las dos piernas por la boca de atrás bajo unos rebordes de las paredes y se fija con 2 M2 × 5 a unos tacos del tubo; es también el suelo de la batería. El robot es montable en el CAD (`plan_assembly.py`, unos dos minutos) y la guía de montaje está en [assembly.md](documentation/assembly.md): IDs, orden, por dónde entra cada pieza, tornillos y cables. Cada servo entra con sus bocinas puestas (el dueño no quiere desmontarlas), deslizando por ranuras del ancho de la bocina, salvo la cadera yaw, que va con la placa de caderas. Si cambia una pieza, se repite el plan. Los tornillos salen del kit del dueño, con la rosca que funcionó en el robot anterior (paso 6.2), M2 × 5 en las bocinas para no pasar de lo que sobresale la bocina: no hace falta medir nada más para imprimir. Tras la auditoría también: las ranuras llegan al borde de la placa (no quedan tiras en el aire), el resalte del eslabón de hombro va unido a su placa y la orientación de impresión pide 4 mm² de apoyo por mm de alto. Las masas del CAD están en `robot_design.PARTS` (814 g el robot) y la cadena de cálculos y simulaciones se repitió el 9 de diciembre: todo cumple, y la secuencia de levantarse boca abajo a 7,4 V se buscó de nuevo. La pieza que falta es la cabeza, que espera a la prueba de la Orange Pi y la cámara. El interior del tronco está colocado (7 de diciembre): IMU, placa del bus, regulador,
 interruptor en la tapa delantera y conector de la batería, con medidas de tienda (E, `TORSO_CONTENTS`), y sus cables (cinco ramas del
-bus y la alimentación). La batería va en guías del tubo con topes en la tapa trasera; la IMU, la placa del bus y el regulador, con
+bus y la alimentación). La batería va sobre la placa de caderas, bajo una guía en cada pared, con topes en la tapa trasera; la IMU, la placa del bus y el regulador, con
 cinta de espuma. Cada pieza tiene su orientación de impresión (`choose_print_orientation.py`): piernas y tronco están listos para
-imprimir, empezando por una pieza de prueba (el muslo) para ver con un servo las holguras, la ranura del eje y los tornillos. Falta: los cables y el soporte de la Orange Pi, con la placa en mano (va en la
+imprimir, empezando por una pieza de prueba (el muslo) para ver con dos servos las holguras, la caja entrando con sus bocinas por las ranuras y los tornillos. El muslo está cortado en ElegooSlicer, listo para imprimir, en `~/Downloads/danny_impresion/muslo_prueba_petg.3mf` (fuera del repositorio; ajustes en [printed-parts.md](documentation/printed-parts.md#cómo-imprimirlas)). Falta: los cables y el soporte de la Orange Pi, con la placa en mano (va en la
 tapa delantera); y rehacer las piezas en Fusion (`BuildPrintedParts`), solo para verlas: las STL para imprimir salen de Python. Cada
 pieza nueva se añade a `analysis/printed_parts.py` con las dos formas de unión (brazo sobre bocina y placa de sujeción) y se comprueba
 con `check_printed_parts.py`, que ya recorre la pierna y el brazo. Si cambia
@@ -64,8 +64,8 @@ tronco y el eslabón de hombro.
 En la fase 5 falta la 5.3, el modelo de entrenamiento para mjlab, que hará el amigo al registrar `model/danny.xml`.
 
 Riesgos abiertos: levantarse con brazos de 13 cm lo consiguen secuencias fijas, cada una en su condición y con poco margen (girarse y
-levantarse seguidos, 4 de 4 caídas, pero cada cambio pequeño del modelo obliga a buscar de nuevo la de levantarse boca abajo, con `search_get_up.py prone`, que solo acepta una que también se levante tras el giro guardado; a 6 V, con `--volts 6`, una hora larga), y aguantarlo todo es de la política (M2, [robot-model.md](documentation/robot-model.md#levantarse-m2)); la masa, 811 g para un objetivo de 800; la batería, que da 21 minutos para los 20 pedidos (E); y el tobillo
-al caminar hacia delante, al 64 % para un 66 % ([architecture.md](documentation/architecture.md)).
+levantarse seguidos, 4 de 4 caídas, pero cada cambio pequeño del modelo obliga a buscar de nuevo la de levantarse boca abajo, con `search_get_up.py prone`, que solo acepta una que también se levante tras el giro guardado; unos 15 minutos si sale con la primera o la segunda semilla; a 6 V, con `--volts 6`), y aguantarlo todo es de la política (M2, [robot-model.md](documentation/robot-model.md#levantarse-m2)); la masa, 814 g para un objetivo de 800; la batería, que da 21 minutos para los 20 pedidos (E); y el tobillo
+al caminar hacia delante, al 64 % para un 66 % ([architecture.md](documentation/architecture.md)). Sin calcular: que aguanten los tornillos de caja (2 por placa en los servos con ranura) y los rebordes de 1,5 mm que sujetan la placa de caderas; lo dirán la pieza de prueba y el montaje.
 
 ## Poner en marcha
 
@@ -131,7 +131,7 @@ porque boca arriba no se levanta:
 .venv/bin/python analysis/search_get_up.py roll prone --evaluate --volts 6
 ```
 
-Para repetir las búsquedas: girarse y levantarse boca abajo (unos 25 minutos en 10 núcleos), lo mismo a 6 V (unos 5) y boca arriba
+Para repetir las búsquedas: girarse y levantarse boca abajo (unos 25 minutos en 10 núcleos), lo mismo a 6 V (unos 15, el 7 de diciembre) y boca arriba
 (unos 13):
 
 ```bash
