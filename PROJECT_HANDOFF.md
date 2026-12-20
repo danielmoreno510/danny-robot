@@ -2,7 +2,7 @@
 
 Punto de entrada para seguir el proyecto desde otro chat u otra computadora. Solo el estado actual y lo siguiente.
 
-**Fecha:** 7 de diciembre de 2026. **Fase:** 4 de 8, CAD ([ROADMAP](ROADMAP.md)): arquitectura aprobada, servos colocados sin choques y piezas de la pierna, el tronco y el brazo dibujadas; modelo de MuJoCo exportado del CAD (4.9); montable, con guía de montaje (4.5 a 4.7). Paso 5.2 hecho: M2 a M5 son posibles en el modelo del CAD.
+**Fecha:** 20 de diciembre de 2026. **Fase:** 4 de 8, CAD ([ROADMAP](ROADMAP.md)); en paralelo, el entrenamiento de la marcha (7.2) va en simulación, ver [walking-training.md](documentation/walking-training.md): arquitectura aprobada, servos colocados sin choques y piezas de la pierna, el tronco y el brazo dibujadas; modelo de MuJoCo exportado del CAD (4.9); montable, con guía de montaje (4.5 a 4.7). Paso 5.2 hecho: M2 a M5 son posibles en el modelo del CAD.
 
 ## Qué es
 
@@ -31,10 +31,23 @@ patada y recuperar empujones. Además señala con los brazos, reconoce objetos y
 | Orden de montaje, IDs, tornillos y cables | [documentation/assembly.md](documentation/assembly.md) y `analysis/plan_assembly.py` |
 | Modelo de MuJoCo sacado del CAD | [documentation/robot-model.md](documentation/robot-model.md), `model/danny.xml` y `analysis/export_robot_model.py` |
 | Preparar la computadora de entrenamiento | [documentation/training-setup.md](documentation/training-setup.md) |
+| Entrenamiento de la marcha (M1): cadena de entrenamientos, criterio, resultados y lo que falla | [documentation/walking-training.md](documentation/walking-training.md) y `training/` (rama `entrenamiento`) |
 | Puente con Fusion | `cad/fusion/DannyBridge` (complemento, enlazado en la carpeta de complementos de Fusion), `cad/fusion/ReportFusionState`, `cad/fusion/BuildServoLayout` (dibuja la colocación de servos), `cad/fusion/BuildPrintedParts` (dibuja las piezas) y `analysis/run_fusion_script.py` |
+
+## Entrenamiento de la marcha (M1), a 20 de diciembre de 2026
+
+Hay una política que camina en simulación, **candidata `k`** (`training/logs/rsl_rl/danny_walk/2026-12-16_21-45-39_marcha_nueva_k/model_8995.pt`). Con mi criterio provisional
+(fijado antes de medir, no sale de los requisitos), a 7,4 V cumple adelante (0,107 de 0,117 m/s), atrás (0,075 de 0,078), quieto y el par de las piernas, y aguanta
+300 s con empujones de 0,12 m/s a 7,4 y 6 V. **No cumple:** la lateral (0,008 a 0,011 de 0,03 m/s), los giros (83 % de 0,5 rad/s) ni la velocidad a 6 V (adelante y atrás
+por debajo del 90 %). `h`, la anterior a las etapas 2 y 3, camina y gira mejor pero no aguanta empujones. Detalle, cifras, cómo repetirlo y lo que se ignora (tobillo
+pitch pegado al tope, objetivos de servo muy fuera de rango, nada probado en el robot real) en [walking-training.md](documentation/walking-training.md).
+
+Qué sigue: decidir si M1 admite una lateral de 0,01 m/s (decisión del dueño), exportar a ONNX y probar `k` con el robot sujeto cuando las piernas estén montadas (fase 6).
+El código, los resultados y las políticas `h` y `k` están en la rama `entrenamiento` (`training/`, `training/policies/` y `results/`); los demás puntos de control de `training/logs/` no se versionan.
 
 ## Pendiente de decisión del dueño
 
+- Si M1 admite una marcha lateral de 0,01 m/s (hoy 27 a 45 % de la orden de 0,03) o hay que cambiar la orden o la marcha.
 - Comprar los 4 servos que faltan para los 17.
 - Comprar una Orange Pi Zero 3W de 4 GB y una cámara IMX219 para la prueba de paso ([materials.md](documentation/materials.md)), antes de diseñar la cabeza.
 - Comprar o fabricar dos cables de servo de 16 cm o más (20 cm, AMP 2.0 de 3 hilos), de cadera pitch a tobillo pitch: con el de 15 sobran

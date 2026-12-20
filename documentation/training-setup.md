@@ -71,3 +71,5 @@ dueño. El amigo (`hgomezcoron`) está invitado como colaborador con permiso de 
 
 No subas `logs/` ni todos los puntos de control: GitHub rechaza archivos de más de 100 MB. Anota lo hecho en `PROJECT_HANDOFF.md` y
 actualiza `ROADMAP.md`.
+
+Estado del entrenamiento de la marcha (M1): [walking-training.md](walking-training.md).

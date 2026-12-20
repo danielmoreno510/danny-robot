@@ -1,0 +1,562 @@
+{
+  "checkpoint": "logs\\rsl_rl\\danny_walk\\2026-12-14_07-58-25_marcha_nueva_g\\model_4498.pt",
+  "vin_v": 7.4,
+  "stall_torque_nm": 0.7487,
+  "movements": {
+    "adelante": {
+      "robots_not_fallen": 1.0,
+      "joints": {
+        "left_hip_yaw": {
+          "rango_modelo": [
+            -0.45,
+            0.45
+          ],
+          "pos_min_max": [
+            -0.206,
+            0.0
+          ],
+          "amplitud_p5_p95_rad": 0.099,
+          "tiempo_en_tope": 0.0,
+          "par_medio_frac_bloqueo": 0.034,
+          "tiempo_par_sobre_90": 0.0,
+          "tiempo_accion_saturada": 0.0
+        },
+        "left_hip_roll": {
+          "rango_modelo": [
+            -0.54,
+            0.54
+          ],
+          "pos_min_max": [
+            -0.501,
+            0.0
+          ],
+          "amplitud_p5_p95_rad": 0.15,
+          "tiempo_en_tope": 0.0,
+          "par_medio_frac_bloqueo": 0.142,
+          "tiempo_par_sobre_90": 0.0,
+          "tiempo_accion_saturada": 0.7611
+        },
+        "left_hip_pitch": {
+          "rango_modelo": [
+            -1.67,
+            0.67
+          ],
+          "pos_min_max": [
+            -0.497,
+            0.673
+          ],
+          "amplitud_p5_p95_rad": 0.855,
+          "tiempo_en_tope": 0.0023,
+          "par_medio_frac_bloqueo": 0.145,
+          "tiempo_par_sobre_90": 0.0,
+          "tiempo_accion_saturada": 0.4131
+        },
+        "left_knee": {
+          "rango_modelo": [
+            0.12,
+            2.28
+          ],
+          "pos_min_max": [
+            0.12,
+            1.288
+          ],
+          "amplitud_p5_p95_rad": 0.867,
+          "tiempo_en_tope": 0.0011,
+          "par_medio_frac_bloqueo": 0.196,
+          "tiempo_par_sobre_90": 0.0,
+          "tiempo_accion_saturada": 0.9785
+        },
+        "left_ankle_pitch": {
+          "rango_modelo": [
+            -0.947,
+            0.897
+          ],
+          "pos_min_max": [
+            -1.059,
+            0.0
+          ],
+          "amplitud_p5_p95_rad": 0.268,
+          "tiempo_en_tope": 0.1646,
+          "par_medio_frac_bloqueo": 0.204,
+          "tiempo_par_sobre_90": 0.0004,
+          "tiempo_accion_saturada": 1.0
+        },
+        "left_ankle_roll": {
+          "rango_modelo": [
+            -0.45,
+            0.45
+          ],
+          "pos_min_max": [
+            0.0,
+            0.423
+          ],
+          "amplitud_p5_p95_rad": 0.111,
+          "tiempo_en_tope": 0.0,
+          "par_medio_frac_bloqueo": 0.056,
+          "tiempo_par_sobre_90": 0.0,
+          "tiempo_accion_saturada": 0.7609
+        },
+        "right_hip_yaw": {
+          "rango_modelo": [
+            -0.45,
+            0.45
+          ],
+          "pos_min_max": [
+            -0.295,
+            0.008
+          ],
+          "amplitud_p5_p95_rad": 0.16,
+          "tiempo_en_tope": 0.0,
+          "par_medio_frac_bloqueo": 0.043,
+          "tiempo_par_sobre_90": 0.0,
+          "tiempo_accion_saturada": 0.0
+        },
+        "right_hip_roll": {
+          "rango_modelo": [
+            -0.54,
+            0.54
+          ],
+          "pos_min_max": [
+            -0.506,
+            0.0
+          ],
+          "amplitud_p5_p95_rad": 0.187,
+          "tiempo_en_tope": 0.0,
+          "par_medio_frac_bloqueo": 0.151,
+          "tiempo_par_sobre_90": 0.0,
+          "tiempo_accion_saturada": 0.4897
+        },
+        "right_hip_pitch": {
+          "rango_modelo": [
+            -1.67,
+            0.67
+          ],
+          "pos_min_max": [
+            -0.609,
+            0.32
+          ],
+          "amplitud_p5_p95_rad": 0.717,
+          "tiempo_en_tope": 0.0,
+          "par_medio_frac_bloqueo": 0.129,
+          "tiempo_par_sobre_90": 0.0,
+          "tiempo_accion_saturada": 0.2886
+        },
+        "right_knee": {
+          "rango_modelo": [
+            0.12,
+            2.28
+          ],
+          "pos_min_max": [
+            0.12,
+            1.481
+          ],
+          "amplitud_p5_p95_rad": 0.656,
+          "tiempo_en_tope": 0.0011,
+          "par_medio_frac_bloqueo": 0.195,
+          "tiempo_par_sobre_90": 0.0004,
+          "tiempo_accion_saturada": 1.0
+        },
+        "right_ankle_pitch": {
+          "rango_modelo": [
+            -0.947,
+            0.897
+          ],
+          "pos_min_max": [
+            -1.059,
+            0.0
+          ],
+          "amplitud_p5_p95_rad": 0.287,
+          "tiempo_en_tope": 0.3806,
+          "par_medio_frac_bloqueo": 0.152,
+          "tiempo_par_sobre_90": 0.0004,
+          "tiempo_accion_saturada": 1.0
+        },
+        "right_ankle_roll": {
+          "rango_modelo": [
+            -0.45,
+            0.45
+          ],
+          "pos_min_max": [
+            0.0,
+            0.42
+          ],
+          "amplitud_p5_p95_rad": 0.11,
+          "tiempo_en_tope": 0.0,
+          "par_medio_frac_bloqueo": 0.051,
+          "tiempo_par_sobre_90": 0.0,
+          "tiempo_accion_saturada": 0.7412
+        }
+      }
+    },
+    "lateral_izquierda": {
+      "robots_not_fallen": 1.0,
+      "joints": {
+        "left_hip_yaw": {
+          "rango_modelo": [
+            -0.45,
+            0.45
+          ],
+          "pos_min_max": [
+            -0.23,
+            0.0
+          ],
+          "amplitud_p5_p95_rad": 0.101,
+          "tiempo_en_tope": 0.0,
+          "par_medio_frac_bloqueo": 0.027,
+          "tiempo_par_sobre_90": 0.0,
+          "tiempo_accion_saturada": 0.0
+        },
+        "left_hip_roll": {
+          "rango_modelo": [
+            -0.54,
+            0.54
+          ],
+          "pos_min_max": [
+            -0.388,
+            0.0
+          ],
+          "amplitud_p5_p95_rad": 0.175,
+          "tiempo_en_tope": 0.0,
+          "par_medio_frac_bloqueo": 0.112,
+          "tiempo_par_sobre_90": 0.0,
+          "tiempo_accion_saturada": 0.1474
+        },
+        "left_hip_pitch": {
+          "rango_modelo": [
+            -1.67,
+            0.67
+          ],
+          "pos_min_max": [
+            -0.296,
+            0.384
+          ],
+          "amplitud_p5_p95_rad": 0.336,
+          "tiempo_en_tope": 0.0,
+          "par_medio_frac_bloqueo": 0.067,
+          "tiempo_par_sobre_90": 0.0,
+          "tiempo_accion_saturada": 0.0144
+        },
+        "left_knee": {
+          "rango_modelo": [
+            0.12,
+            2.28
+          ],
+          "pos_min_max": [
+            0.039,
+            0.5
+          ],
+          "amplitud_p5_p95_rad": 0.301,
+          "tiempo_en_tope": 0.2832,
+          "par_medio_frac_bloqueo": 0.081,
+          "tiempo_par_sobre_90": 0.0,
+          "tiempo_accion_saturada": 0.3101
+        },
+        "left_ankle_pitch": {
+          "rango_modelo": [
+            -0.947,
+            0.897
+          ],
+          "pos_min_max": [
+            -0.63,
+            0.0
+          ],
+          "amplitud_p5_p95_rad": 0.294,
+          "tiempo_en_tope": 0.0,
+          "par_medio_frac_bloqueo": 0.162,
+          "tiempo_par_sobre_90": 0.0,
+          "tiempo_accion_saturada": 0.5574
+        },
+        "left_ankle_roll": {
+          "rango_modelo": [
+            -0.45,
+            0.45
+          ],
+          "pos_min_max": [
+            0.0,
+            0.351
+          ],
+          "amplitud_p5_p95_rad": 0.105,
+          "tiempo_en_tope": 0.0,
+          "par_medio_frac_bloqueo": 0.056,
+          "tiempo_par_sobre_90": 0.0,
+          "tiempo_accion_saturada": 0.0794
+        },
+        "right_hip_yaw": {
+          "rango_modelo": [
+            -0.45,
+            0.45
+          ],
+          "pos_min_max": [
+            -0.503,
+            0.0
+          ],
+          "amplitud_p5_p95_rad": 0.143,
+          "tiempo_en_tope": 0.4026,
+          "par_medio_frac_bloqueo": 0.026,
+          "tiempo_par_sobre_90": 0.0,
+          "tiempo_accion_saturada": 0.9906
+        },
+        "right_hip_roll": {
+          "rango_modelo": [
+            -0.54,
+            0.54
+          ],
+          "pos_min_max": [
+            -0.376,
+            0.0
+          ],
+          "amplitud_p5_p95_rad": 0.153,
+          "tiempo_en_tope": 0.0,
+          "par_medio_frac_bloqueo": 0.155,
+          "tiempo_par_sobre_90": 0.0,
+          "tiempo_accion_saturada": 0.0492
+        },
+        "right_hip_pitch": {
+          "rango_modelo": [
+            -1.67,
+            0.67
+          ],
+          "pos_min_max": [
+            -0.356,
+            0.006
+          ],
+          "amplitud_p5_p95_rad": 0.178,
+          "tiempo_en_tope": 0.0,
+          "par_medio_frac_bloqueo": 0.074,
+          "tiempo_par_sobre_90": 0.0,
+          "tiempo_accion_saturada": 0.0096
+        },
+        "right_knee": {
+          "rango_modelo": [
+            0.12,
+            2.28
+          ],
+          "pos_min_max": [
+            0.12,
+            0.891
+          ],
+          "amplitud_p5_p95_rad": 0.406,
+          "tiempo_en_tope": 0.0011,
+          "par_medio_frac_bloqueo": 0.096,
+          "tiempo_par_sobre_90": 0.0,
+          "tiempo_accion_saturada": 0.9874
+        },
+        "right_ankle_pitch": {
+          "rango_modelo": [
+            -0.947,
+            0.897
+          ],
+          "pos_min_max": [
+            -0.742,
+            0.0
+          ],
+          "amplitud_p5_p95_rad": 0.377,
+          "tiempo_en_tope": 0.0,
+          "par_medio_frac_bloqueo": 0.11,
+          "tiempo_par_sobre_90": 0.0,
+          "tiempo_accion_saturada": 0.6753
+        },
+        "right_ankle_roll": {
+          "rango_modelo": [
+            -0.45,
+            0.45
+          ],
+          "pos_min_max": [
+            0.0,
+            0.262
+          ],
+          "amplitud_p5_p95_rad": 0.108,
+          "tiempo_en_tope": 0.0,
+          "par_medio_frac_bloqueo": 0.051,
+          "tiempo_par_sobre_90": 0.0,
+          "tiempo_accion_saturada": 0.0002
+        }
+      }
+    },
+    "lateral_derecha": {
+      "robots_not_fallen": 1.0,
+      "joints": {
+        "left_hip_yaw": {
+          "rango_modelo": [
+            -0.45,
+            0.45
+          ],
+          "pos_min_max": [
+            -0.217,
+            0.0
+          ],
+          "amplitud_p5_p95_rad": 0.108,
+          "tiempo_en_tope": 0.0,
+          "par_medio_frac_bloqueo": 0.027,
+          "tiempo_par_sobre_90": 0.0,
+          "tiempo_accion_saturada": 0.0
+        },
+        "left_hip_roll": {
+          "rango_modelo": [
+            -0.54,
+            0.54
+          ],
+          "pos_min_max": [
+            -0.607,
+            0.0
+          ],
+          "amplitud_p5_p95_rad": 0.278,
+          "tiempo_en_tope": 0.1553,
+          "par_medio_frac_bloqueo": 0.23,
+          "tiempo_par_sobre_90": 0.0,
+          "tiempo_accion_saturada": 0.8307
+        },
+        "left_hip_pitch": {
+          "rango_modelo": [
+            -1.67,
+            0.67
+          ],
+          "pos_min_max": [
+            -0.261,
+            0.366
+          ],
+          "amplitud_p5_p95_rad": 0.369,
+          "tiempo_en_tope": 0.0,
+          "par_medio_frac_bloqueo": 0.069,
+          "tiempo_par_sobre_90": 0.0,
+          "tiempo_accion_saturada": 0.0073
+        },
+        "left_knee": {
+          "rango_modelo": [
+            0.12,
+            2.28
+          ],
+          "pos_min_max": [
+            0.058,
+            0.6
+          ],
+          "amplitud_p5_p95_rad": 0.329,
+          "tiempo_en_tope": 0.1855,
+          "par_medio_frac_bloqueo": 0.083,
+          "tiempo_par_sobre_90": 0.0,
+          "tiempo_accion_saturada": 0.3639
+        },
+        "left_ankle_pitch": {
+          "rango_modelo": [
+            -0.947,
+            0.897
+          ],
+          "pos_min_max": [
+            -0.592,
+            0.0
+          ],
+          "amplitud_p5_p95_rad": 0.275,
+          "tiempo_en_tope": 0.0,
+          "par_medio_frac_bloqueo": 0.151,
+          "tiempo_par_sobre_90": 0.0,
+          "tiempo_accion_saturada": 0.5186
+        },
+        "left_ankle_roll": {
+          "rango_modelo": [
+            -0.45,
+            0.45
+          ],
+          "pos_min_max": [
+            0.0,
+            0.408
+          ],
+          "amplitud_p5_p95_rad": 0.16,
+          "tiempo_en_tope": 0.0,
+          "par_medio_frac_bloqueo": 0.055,
+          "tiempo_par_sobre_90": 0.0,
+          "tiempo_accion_saturada": 0.4383
+        },
+        "right_hip_yaw": {
+          "rango_modelo": [
+            -0.45,
+            0.45
+          ],
+          "pos_min_max": [
+            -0.504,
+            0.0
+          ],
+          "amplitud_p5_p95_rad": 0.151,
+          "tiempo_en_tope": 0.3278,
+          "par_medio_frac_bloqueo": 0.028,
+          "tiempo_par_sobre_90": 0.0,
+          "tiempo_accion_saturada": 0.9946
+        },
+        "right_hip_roll": {
+          "rango_modelo": [
+            -0.54,
+            0.54
+          ],
+          "pos_min_max": [
+            -0.22,
+            0.041
+          ],
+          "amplitud_p5_p95_rad": 0.142,
+          "tiempo_en_tope": 0.0,
+          "par_medio_frac_bloqueo": 0.076,
+          "tiempo_par_sobre_90": 0.0,
+          "tiempo_accion_saturada": 0.0
+        },
+        "right_hip_pitch": {
+          "rango_modelo": [
+            -1.67,
+            0.67
+          ],
+          "pos_min_max": [
+            -0.435,
+            0.0
+          ],
+          "amplitud_p5_p95_rad": 0.219,
+          "tiempo_en_tope": 0.0,
+          "par_medio_frac_bloqueo": 0.065,
+          "tiempo_par_sobre_90": 0.0,
+          "tiempo_accion_saturada": 0.1187
+        },
+        "right_knee": {
+          "rango_modelo": [
+            0.12,
+            2.28
+          ],
+          "pos_min_max": [
+            0.12,
+            1.267
+          ],
+          "amplitud_p5_p95_rad": 0.44,
+          "tiempo_en_tope": 0.0011,
+          "par_medio_frac_bloqueo": 0.091,
+          "tiempo_par_sobre_90": 0.0004,
+          "tiempo_accion_saturada": 1.0
+        },
+        "right_ankle_pitch": {
+          "rango_modelo": [
+            -0.947,
+            0.897
+          ],
+          "pos_min_max": [
+            -1.037,
+            0.0
+          ],
+          "amplitud_p5_p95_rad": 0.433,
+          "tiempo_en_tope": 0.0149,
+          "par_medio_frac_bloqueo": 0.168,
+          "tiempo_par_sobre_90": 0.0003,
+          "tiempo_accion_saturada": 0.9961
+        },
+        "right_ankle_roll": {
+          "rango_modelo": [
+            -0.45,
+            0.45
+          ],
+          "pos_min_max": [
+            0.0,
+            0.297
+          ],
+          "amplitud_p5_p95_rad": 0.099,
+          "tiempo_en_tope": 0.0,
+          "par_medio_frac_bloqueo": 0.053,
+          "tiempo_par_sobre_90": 0.0,
+          "tiempo_accion_saturada": 0.0002
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "checkpoint": "logs\\rsl_rl\\danny_walk\\2026-12-14_14-11-34_marcha_nueva_h\\model_5997.pt",
+  "vin_v": 7.4,
+  "push_m_s": 0.2,
+  "seconds": 60.0,
+  "movements": {
+    "adelante": {
+      "fraction_not_fallen": 0.7969,
+      "fraction_not_fallen_at_60s": 0.7969,
+      "first_fall_s": 4.7,
+      "median_fall_s": 33.4,
+      "passes": false
+    },
+    "atras": {
+      "fraction_not_fallen": 0.8984,
+      "fraction_not_fallen_at_60s": 0.8984,
+      "first_fall_s": 6.7,
+      "median_fall_s": 29.4,
+      "passes": false
+    },
+    "lateral_izquierda": {
+      "fraction_not_fallen": 0.9375,
+      "fraction_not_fallen_at_60s": 0.9375,
+      "first_fall_s": 4.9,
+      "median_fall_s": 16.1,
+      "passes": false
+    },
+    "giro_izquierda": {
+      "fraction_not_fallen": 0.9375,
+      "fraction_not_fallen_at_60s": 0.9375,
+      "first_fall_s": 6.6,
+      "median_fall_s": 31.6,
+      "passes": false
+    },
+    "quieto": {
+      "fraction_not_fallen": 0.75,
+      "fraction_not_fallen_at_60s": 0.75,
+      "first_fall_s": 3.9,
+      "median_fall_s": 19.5,
+      "passes": false
+    }
+  },
+  "all_pass": false
+}

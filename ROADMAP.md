@@ -86,8 +86,8 @@ masas medidas.
 
 | Paso | Trabajo | Estado |
 |---|---|---|
-| 7.1 | Preparar la RTX 3080 Ti con mjlab ([training-setup.md](documentation/training-setup.md)) | Pendiente |
-| 7.2 | Caminar en todas direcciones (M1) | Pendiente |
+| 7.1 | Preparar la RTX 3080 Ti con mjlab ([training-setup.md](documentation/training-setup.md)) | Hecho: entrena en una RTX 3080 Ti con mjlab y RSL-RL |
+| 7.2 | Caminar en todas direcciones (M1) | En curso, solo en simulación ([walking-training.md](documentation/walking-training.md)): `k` cumple adelante, atrás, quieto, el par de las piernas y 300 s con empujones de 0,12 m/s; no cumple la lateral (0,01 de 0,03 m/s), los giros (83 %) ni la velocidad a 6 V |
 | 7.3 | Levantarse (M2) | Pendiente |
 | 7.4 | Sentarse, agacharse, patada, empujones, señalar y mirar (M3 a M5) | Pendiente |
 | 7.5 | Afinar con las masas y medidas del robot montado | Pendiente |

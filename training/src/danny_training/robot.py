@@ -1,0 +1,150 @@
+"""Robot Danny para mjlab: el modelo de MuJoCo sacado del CAD (`model/danny.xml`), sensores de IMU y servos HD-1910.
+
+`model/danny.xml` lo escribe `analysis/export_robot_model.py` y no se edita a mano. Aquí se prepara una copia en memoria para entrenar:
+se quitan el suelo y los actuadores de posición del modelo (mjlab pone su propio suelo y los servos BAM), se añaden la IMU en el
+torso y una suela en cada pie, y se dejan los choques solo contra el suelo.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import mujoco
+import numpy as np
+from mjlab.entity import EntityArticulationInfoCfg, EntityCfg
+from mjlab.utils.spec_config import CollisionCfg
+
+from danny_training.actuator import FrictionDRBamActuatorCfg
+
+REPO_ROOT: Path = Path(__file__).resolve().parents[3]
+DANNY_XML: Path = REPO_ROOT / "model" / "danny.xml"
+HD1910_JSON: Path = Path(__file__).resolve().parents[2] / "params" / "hd1910_bam_parameters.json"
+
+assert DANNY_XML.exists(), f"No existe el modelo de MuJoCo: {DANNY_XML}"
+assert HD1910_JSON.exists(), f"No existen los parámetros del HD-1910: {HD1910_JSON}"
+
+TRUNK_BODY = "torso"
+IMU_SITE = "imu"
+FOOT_BODIES = r"^(left|right)_foot$"
+FOOT_SITES = ("left_sole", "right_sole")
+SIDES = ("left", "right")
+
+# Altura de los pies sobre el suelo al empezar, en metros.
+SOLE_CLEARANCE = 0.001
+
+# Colores de las mallas visuales (grupo 1) para el visor; no cambian la física.
+VISUAL_GEOM_GROUP = 1
+COLLISION_GEOM_GROUP = 3
+
+
+def get_danny_spec() -> mujoco.MjSpec:
+    """Modelo de Danny para entrenar: sin suelo ni actuadores, con IMU, suelas y sensores."""
+    spec = mujoco.MjSpec.from_file(str(DANNY_XML))
+
+    # El suelo y la luz los pone mjlab.
+    for geom in list(spec.geoms):
+        if geom.name == "suelo":
+            spec.delete(geom)
+    for light in list(spec.lights):
+        spec.delete(light)
+    # Los servos los pone el modelo BAM sobre las articulaciones.
+    for actuator in list(spec.actuators):
+        spec.delete(actuator)
+
+    torso = spec.body(TRUNK_BODY)
+    torso.add_site(name=IMU_SITE, pos=(0.0, 0.0, 0.0), size=(0.003, 0.003, 0.003))
+
+    # Una suela por pie, en el centro de la cara inferior de la caja de choque de la planta.
+    for side in SIDES:
+        planta = next(g for g in spec.geoms if g.name == f"choque {side}_planta")
+        foot = spec.body(f"{side}_foot")
+        pos = np.array(planta.pos) + np.array([0.0, 0.0, -planta.size[2]])
+        foot.add_site(name=f"{side}_sole", pos=tuple(pos), size=(0.003, 0.003, 0.003))
+
+    for name, objtype, objname in (
+        ("imu_lin_vel", mujoco.mjtSensor.mjSENS_VELOCIMETER, IMU_SITE),
+        ("imu_ang_vel", mujoco.mjtSensor.mjSENS_GYRO, IMU_SITE),
+        ("imu_accel", mujoco.mjtSensor.mjSENS_ACCELEROMETER, IMU_SITE),
+        ("orientation", mujoco.mjtSensor.mjSENS_FRAMEQUAT, IMU_SITE),
+    ):
+        spec.add_sensor(name=name, type=objtype, objtype=mujoco.mjtObj.mjOBJ_SITE, objname=objname)
+    spec.add_sensor(
+        name="root_angmom",
+        type=mujoco.mjtSensor.mjSENS_SUBTREEANGMOM,
+        objtype=mujoco.mjtObj.mjOBJ_BODY,
+        objname=TRUNK_BODY,
+    )
+    return spec
+
+
+# Postura de partida y pose por defecto de la acción: piernas flexionadas, con el pie plano. Con la pierna recta (todo a cero) la rodilla queda
+# en su tope (rango de 0 a 2,4 rad) y la política la empuja contra él con el par de bloqueo todo el tiempo (results/training_torque_marcha_nueva_a_7.4V.json).
+# La pelvis baja 16 mm respecto a la pierna recta, como en el punto de partida de requirements.md: rodilla 1,15 rad, cadera pitch y tobillo pitch a -1,15 / 2
+# (signos comprobados con la cinemática del modelo: con ellos la planta queda horizontal).
+KNEE_RAD = 1.15
+STAND_JOINTS = {
+    r"^(left|right)_knee$": KNEE_RAD,
+    r"^(left|right)_hip_pitch$": -KNEE_RAD / 2,
+    r"^(left|right)_ankle_pitch$": -KNEE_RAD / 2,
+}
+
+
+def _stand_height() -> float:
+    """Altura de la base con la postura de partida y la planta más baja a SOLE_CLEARANCE del suelo."""
+    import re
+
+    model = get_danny_spec().compile()
+    data = mujoco.MjData(model)
+    for j in range(1, model.njnt):
+        name = model.joint(j).name
+        for pattern, angle in STAND_JOINTS.items():
+            if re.search(pattern, name):
+                data.qpos[model.jnt_qposadr[j]] = angle
+    mujoco.mj_forward(model, data)
+    lowest = min(data.site_xpos[model.site(f"{side}_sole").id][2] for side in SIDES)
+    return float(data.qpos[2] + SOLE_CLEARANCE - lowest)
+
+
+DANNY_STAND_FRAME = EntityCfg.InitialStateCfg(
+    pos=(0.0, 0.0, _stand_height()),
+    joint_pos={".*": 0.0, **STAND_JOINTS},
+    joint_vel={".*": 0.0},
+)
+
+# Choques: las cajas de choque del CAD (grupo 3) tocan el suelo y no chocan entre sí (conaffinity=0). Las plantas llevan la fricción
+# de la suela y las demás cajas la del modelo. El choque entre eslabones se vigila aparte, con una recompensa.
+DANNY_COLLISION = CollisionCfg(
+    geom_names_expr=(r"^choque .*",),
+    contype=1,
+    conaffinity=0,
+    condim=3,
+    priority=1,
+    friction={r"^choque (left|right)_planta$": (1.0,)},
+)
+
+# Ganancia del firmware del servo, medida en el banco: el HD-1910 en modo 4 usa la de fábrica, 32. Con otra ganancia la política no sirve
+# en el robot (documentation/training-setup.md).
+KP_FW = 32.0
+
+# Servos HD-1910 con el modelo BAM medido (`params/hd1910_bam_parameters.json`, copia de `analysis/`).
+# Tensión de 6 a 8,4 V (batería 2S), retardo de 10 a 30 ms: mjlab usa un paso de física de 5 ms (no el 2 ms del modelo), así que de 2 a 6 pasos.
+DANNY_ACTUATORS = FrictionDRBamActuatorCfg(
+    json_path=str(HD1910_JSON),
+    target_names_expr=(r".*",),
+    kp_fw=KP_FW,
+    vin_range=(6.0, 8.4),
+    vin_drop_gain_range=(0.0, 0.2),
+    vin_min=6.0,
+    delay_min_lag=2,
+    delay_max_lag=6,
+)
+
+DANNY_ROBOT_CFG = EntityCfg(
+    spec_fn=get_danny_spec,
+    init_state=DANNY_STAND_FRAME,
+    collisions=(DANNY_COLLISION,),
+    articulation=EntityArticulationInfoCfg(
+        actuators=(DANNY_ACTUATORS,),
+        soft_joint_pos_limit_factor=0.9,
+    ),
+)

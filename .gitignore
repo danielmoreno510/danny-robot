@@ -24,3 +24,7 @@ training/.venv/
 
 # Código y datos de terceros (GMR, 100STYLE, CMU): se descargan, no van al repositorio
 external/
+
+# BAM vendorizado: sin su documentación ni metadatos de instalación
+training/vendor/bam/docs/
+training/vendor/bam/*.egg-info/
