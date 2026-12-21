@@ -1,0 +1,37 @@
+{
+  "checkpoint": "policies\\marcha_nueva_s_model_18990.pt",
+  "vin_v": 6.0,
+  "push_m_s": 0.12,
+  "seconds": 300.0,
+  "movements": {
+    "adelante": {
+      "fraction_not_fallen": 0.9766,
+      "fraction_not_fallen_at_60s": 0.9922,
+      "first_fall_s": 5.0,
+      "median_fall_s": 215.0,
+      "passes": true
+    },
+    "atras": {
+      "fraction_not_fallen": 0.9609,
+      "fraction_not_fallen_at_60s": 0.9844,
+      "first_fall_s": 6.0,
+      "median_fall_s": 111.1,
+      "passes": true
+    },
+    "giro_izquierda": {
+      "fraction_not_fallen": 0.9922,
+      "fraction_not_fallen_at_60s": 1.0,
+      "first_fall_s": 209.8,
+      "median_fall_s": 209.8,
+      "passes": true
+    },
+    "quieto": {
+      "fraction_not_fallen": 0.9844,
+      "fraction_not_fallen_at_60s": 1.0,
+      "first_fall_s": 74.1,
+      "median_fall_s": 74.1,
+      "passes": true
+    }
+  },
+  "all_pass": true
+}

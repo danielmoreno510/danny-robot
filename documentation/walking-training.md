@@ -5,7 +5,7 @@ mjlab y RSL-RL (PPO), con el modelo `model/danny.xml` y el servo con el modelo B
 
 ## Dónde está el código
 
-Todo en `training/`. Los puntos de control de `training/logs/` no se versionan; las políticas que importan, `h` (modelo 5997), `k` (modelo 8995, mejor velocidad y aguante pero **cruza los pies**) y `p` (modelo 14992) y `r` (modelo 16991, el candidato sin cruce), están en `training/policies/` (5 MB cada una). No hay vídeos: no se ha grabado ninguno.
+Todo en `training/`. Los puntos de control de `training/logs/` no se versionan; las políticas que importan, `h` (modelo 5997), `k` (modelo 8995, mejor velocidad y aguante pero **cruza los pies**) y `p` (modelo 14992), `r` (modelo 16991) y `s` (modelo 18990, el candidato sin cruce), están en `training/policies/` (5 MB cada una). No hay vídeos: no se ha grabado ninguno.
 
 | Qué | Dónde |
 |---|---|
@@ -53,8 +53,9 @@ iteraciones desde la 5997 terminan en la 7496). 4 096 entornos, semilla 7, etapa
 | `o` | `n` + 2 000 its con altura de pie 0,02 m. **Descartado:** no mejora |
 | `p` | `n` + 2 000 its con desviación de velocidad 0,03 |
 | `q` | `p` + 2 000 its con desviación 0,02. Igual que `p`; se deja de variar |
-| `r` | `p` + 2 000 its con empujones de entrenamiento de 0,25 m/s (`DANNY_PUSH_M_S=0.25`) y desviación 0,03. **Candidata sin cruce** |
-| `s` | `r` + 2 000 its, mismos ajustes (en curso) |
+| `r` | `p` + 2 000 its con empujones de entrenamiento de 0,25 m/s (`DANNY_PUSH_M_S=0.25`) y desviación 0,03 |
+| `s` | `r` + 2 000 its, mismos ajustes. **Candidata sin cruce** |
+| `t` | `s` + 2 000 its, mismos ajustes (en curso) |
 
 Para repetir `h` (desde `g`, modelo 4498) y de ahí `j` y `k`, desde `training/` y con el `.venv`:
 
@@ -122,6 +123,28 @@ Aguante con empujones, fracción sin caer, por movimiento (criterio 95 %):
 
 Igual que `p` pero entrenada con empujones de 0,25 m/s. A 7,4 V, 0 % de pies cruzados (0,01 % hacia atrás), sin caídas sin empujones: adelante 0,1064 m/s (91 %, **cumple**), atrás 0,064 (82 %), lateral 0,0069 y 0,0136 (23 % y 45 %), giro 0,416 y −0,414 rad/s (83 %), quieto cumple. Par p99 a 7,4 V: adelante 0,57, atrás 0,61, lateral 0,52, giro 0,48 (límite 0,66, cumple), con máximos de 1,00 y 1,03 en la rodilla y 0,72 en el hip roll. Aguante a 7,4 V, fracción sin caer: 300 s con 0,12 m/s, adelante 1,000, atrás 1,000, giro 1,000, quieto 0,953 (**los cuatro cumplen**; `p`: 1,000, 0,938, 1,000, 0,906); 60 s con 0,20 m/s, adelante 0,984, atrás 0,969, lateral 0,992, giro 1,000 (cumplen) y quieto 0,797 (no cumple; `p`: 0,992, 0,812, 1,000, 1,000, 0,711). **No medido en `r`:** 6 V, movimientos y aguante, y aguante con otra semilla. Es el mejor modelo sin cruce: aguanta como `k` salvo quieto con empujones de 0,20 m/s, pero atrás, lateral y giro siguen por debajo del 90 %. Resultados en `results/training_*marcha_nueva_r*`.
 
+### `s` (`training/policies/marcha_nueva_s_model_18990.pt`)
+
+`r` con 2 000 its más. 0 % de pies cruzados (0,03 % hacia atrás) y sin caídas sin empujones. Velocidad lograda, entre paréntesis el porcentaje de la orden:
+
+| Movimiento (orden) | `r` 7,4 V | `s` 7,4 V | `s` 6 V |
+|---|---|---|---|
+| Adelante (0,117 m/s) | 0,1064 (91 %) | 0,1094 (94 %, **cumple**) | 0,1025 (88 %) |
+| Atrás (0,078 m/s) | 0,064 (82 %) | 0,0661 (85 %) | 0,0604 (77 %) |
+| Lateral izquierda y derecha (0,03 m/s) | 0,0069 y 0,0136 | 0,0122 y 0,0144 (41 % y 48 %) | 0,0078 y 0,0115 |
+| Giro izquierda y derecha (0,5 rad/s) | 0,416 y −0,414 | 0,4365 y −0,4297 (87 % y 86 %) | 0,387 y −0,393 |
+
+Par de las piernas, p99 del peor: a 7,4 V adelante 0,58, atrás 0,63, lateral 0,49, giro 0,45 (límite 0,66, **cumple**); a 6 V 0,59, 0,72, 0,57, 0,54 (límite 0,90, **cumple**). Los máximos puntuales llegan a 1,03 en rodilla o cadera pitch en adelante y atrás a 7,4 V, y a 1,00 a 6 V.
+
+Aguante con empujones, fracción sin caer (criterio 95 %):
+
+| | `s` 7,4 V | `s` 6 V | `r` 7,4 V |
+|---|---|---|---|
+| 300 s, 0,12 m/s: adelante / atrás / giro / quieto | 1,000 / 1,000 / 1,000 / 0,953 (**cumple**) | 0,977 / 0,961 / 0,992 / 0,984 (**cumple**) | 1,000 / 1,000 / 1,000 / 0,953 |
+| 60 s, 0,20 m/s: adelante / atrás / lateral / giro / quieto | 0,984 / 0,992 / 1,000 / 1,000 / **0,891** | **0,875** / **0,914** / 1,000 / 1,000 / **0,867** | 0,984 / 0,969 / 0,992 / 1,000 / 0,797 |
+
+**Conclusión sobre `s`:** es la mejor sin cruzar los pies. Cumple adelante a 7,4 V, quieto, el par a las dos tensiones y los 300 s con empujones de 0,12 m/s a las dos tensiones (mejor que `k` a 6 V en quieto). **No cumple M1:** atrás (85 % a 7,4 V, 77 % a 6 V), giro (86–87 %) y lateral (41–48 %) quedan por debajo del 90 %, y a 6 V adelante queda al 88 %. Con empujones de 0,20 m/s falla quieto a las dos tensiones y, a 6 V, adelante y atrás; ese valor es de la etapa 3, no un requisito de M1. Resultados en `results/training_*marcha_nueva_s*`. Sin medir: otra semilla, las tibias (si el cruce de `k` fuera posible, `k` seguiría siendo mejor en atrás y 6 V) y el robot real.
+
 **Conclusión sobre `p`:** no cruza los pies, cumple el par y quieto, y aguanta adelante y giro, pero **no cumple M1 en velocidad (todo por debajo del 90 %, lateral al 35–42 %) y recupera peor los empujones que `k`**, sobre todo hacia atrás y parado. Mi hipótesis, sin probar, es que sin poder cruzar los pies el recurso de equilibrio más eficaz de `k` desaparece. Cuánto de la ventaja de `k` es real y cuánto viene de cruzar los pies no se puede saber sin comprobar si el cruce es posible en el robot (tibias, no solo suelas). Los logs de aguante de `p` traen muchos avisos `narrowphase overflow` (desbordamiento de contactos del motor de física, `nconmax`); **no he analizado si afectan a los resultados**.
 
 ## Lo que falla o no se sabe
@@ -138,7 +161,7 @@ Igual que `p` pero entrenada con empujones de 0,25 m/s. A 7,4 V, 0 % de pies cru
    (falta mirar las tibias, no solo las suelas) y cuánta velocidad se pierde al prohibirlo.
    **Intentos de prohibir el cruce** (`DANNY_FEET_CLEARANCE_WEIGHT`, desde `k`, etapa 3, 7,4 V, 21 dic 2026; criterio fijado antes: pies cruzados menos del 5 % del tiempo
    en todos los movimientos, más los criterios de velocidad de M1): `l2` (peso 2, 1024 robots, `results/training_lateral_diagnosis_l2.json`) no cruza los pies (0 %), pero **no camina**:
-   0,0004 m/s en todos los movimientos, solo cumple quieto. `m` (peso 0,2, 2048 robots, 2000 its, `results/training_lateral_diagnosis_m.json`, `training_movements_marcha_nueva_m_final_7.4V.json`):
+   0,0004 m/s en todos los movimientos, solo cumple quieto. `m` (peso 0,2, 2048 robots, 2000 its, `results/training_lateral_diagnosis_m.json` y los de `n` a `s`, reconstruidos desde sus logs: los scripts de `n` a `s` guardaban todos con `--name m` y se pisaban, `training_movements_marcha_nueva_m_final_7.4V.json`):
    cruce 0 % en los cinco movimientos, sin caídas, y camina: adelante 0,1025 m/s (88 %, no cumple por poco), atrás 0,0639 (82 %), lateral 0,0115 y 0,0097 (igual que `k`: **el techo de
    la lateral no era el cruce**), giro 0,39 y −0,30 rad/s (78 % y 60 %). Las suelas se solapan de lado (sin cruzarse) entre el 1 % y el 17 % del tiempo (atrás). `n` (continuación de `m`, 2000 its más, 4096 robots, `results/training_movements_marcha_nueva_n_final_7.4V.json`): casi igual, cruce 0 %, sin caídas, adelante 0,1036 m/s (89 %), atrás 0,0634 (81 %), lateral 0,0109 y 0,0095, giro 0,38 y −0,40 rad/s (77 % y 80 %): se estanca. `o` (desde `n`, altura objetivo del pie 0,02 m en vez de 0,01, la suela sube hasta 0,012 m): cruce 0 %, sin caídas, **no mejora**: adelante 0,1013 m/s, atrás 0,0587, lateral 0,0082 y 0,0102, giro 0,39 y −0,43 rad/s; queda descartado que el paso corto limite la velocidad. `p` (desde `n`, desviación de la recompensa de velocidad lineal 0,03 en vez de 0,05; `training/policies/marcha_nueva_p_model_14992.pt`): cruce 0 %, sin caídas, mejora poco: adelante 0,104 m/s (89 %), atrás 0,0668 (86 %), lateral 0,0104 y 0,0126, giro 0,38 y −0,40 rad/s; es el mejor modelo sin cruce hasta ahora y sigue sin cumplir M1 (todos por debajo del 90 %, lateral 35–42 %). Las suelas se solapan de lado (sin cruzarse) entre el 7 % y el 15 % del tiempo. `q` (continúa `p`, desviación 0,02, 2000 its más): cruce 0 %, sin caídas, igual que `p`: adelante 0,1024 m/s, atrás 0,0686, lateral 0,0078 y 0,0104, giro 0,44 y −0,41 rad/s. **Se deja de variar:** `n`, `o`, `p` y `q` se quedan en el mismo techo (adelante 88–89 %, lateral 0,01 m/s). Se toma `p` como candidato sin cruce y se le miden 6 V, par y aguante con empujones (`results/training_*marcha_nueva_p*`, tabla de arriba).
 2. **Tobillo pitch en el tope:** al caminar hacia delante pasa del 41 % (`h`) al 45 % (`k`) del tiempo pegado a su tope blando (hasta −1,057 rad, el blando es −0,947). Es el
