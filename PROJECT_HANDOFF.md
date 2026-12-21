@@ -2,7 +2,7 @@
 
 Punto de entrada para seguir el proyecto desde otro chat u otra computadora. Solo el estado actual y lo siguiente.
 
-**Fecha:** 20 de diciembre de 2026. **Fase:** 4 de 8, CAD ([ROADMAP](ROADMAP.md)); en paralelo, el entrenamiento de la marcha (7.2) va en simulación, ver [walking-training.md](documentation/walking-training.md): arquitectura aprobada, servos colocados sin choques y piezas de la pierna, el tronco y el brazo dibujadas; modelo de MuJoCo exportado del CAD (4.9); montable, con guía de montaje (4.5 a 4.7). Paso 5.2 hecho: M2 a M5 son posibles en el modelo del CAD.
+**Fecha:** 21 de diciembre de 2026. **Fase:** 4 de 8, CAD ([ROADMAP](ROADMAP.md)); en paralelo, el entrenamiento de la marcha (7.2) va en simulación, ver [walking-training.md](documentation/walking-training.md): arquitectura aprobada, servos colocados sin choques y piezas de la pierna, el tronco y el brazo dibujadas; modelo de MuJoCo exportado del CAD (4.9); montable, con guía de montaje (4.5 a 4.7). Paso 5.2 hecho: M2 a M5 son posibles en el modelo del CAD.
 
 ## Qué es
 
@@ -34,16 +34,18 @@ patada y recuperar empujones. Además señala con los brazos, reconoce objetos y
 | Entrenamiento de la marcha (M1): cadena de entrenamientos, criterio, resultados y lo que falla | [documentation/walking-training.md](documentation/walking-training.md) y `training/` (rama `entrenamiento`) |
 | Puente con Fusion | `cad/fusion/DannyBridge` (complemento, enlazado en la carpeta de complementos de Fusion), `cad/fusion/ReportFusionState`, `cad/fusion/BuildServoLayout` (dibuja la colocación de servos), `cad/fusion/BuildPrintedParts` (dibuja las piezas) y `analysis/run_fusion_script.py` |
 
-## Entrenamiento de la marcha (M1), a 20 de diciembre de 2026
+## Entrenamiento de la marcha (M1), a 21 de diciembre de 2026
 
-Hay una política que camina en simulación, **candidata `k`** (`training/logs/rsl_rl/danny_walk/2026-12-16_21-45-39_marcha_nueva_k/model_8995.pt`). Con mi criterio provisional
+**Hallazgo del 21 de diciembre: `h` y `k` cruzan los pies al andar** (el pie izquierdo pasa a la derecha del derecho, en todos los movimientos) porque la simulación no hace chocar las piernas entre sí. En el robot real probablemente chocarían, así que sus velocidades pueden estar infladas. La candidata realizable es **`r`** (`training/policies/marcha_nueva_r_model_16991.pt`, 0 % de pies cruzados, entrenada con empujones de 0,25 m/s): a 7,4 V cumple adelante (0,1064 de 0,117 m/s), quieto, el par de las piernas y el aguante de 300 s con empujones de 0,12 m/s, y casi todo el de 60 s con 0,20 m/s (falla quieto, 0,797); pero atrás llega al 82 %, el giro al 83 % y la lateral a 0,007–0,014 de 0,03 m/s. No se ha medido `r` a 6 V. La anterior sin cruce, `p`, aguantaba peor. Dos pendientes: confirmar con las tibias si el cruce es realmente imposible (si no lo fuera, `k` vuelve a ser la candidata) y mejorar la velocidad atrás, lateral y giro de `r` (`s` sigue entrenando desde `r`). Cifras en [walking-training.md](documentation/walking-training.md).
+
+Antes de eso, la política `k` (`training/logs/rsl_rl/danny_walk/2026-12-16_21-45-39_marcha_nueva_k/model_8995.pt`). Con mi criterio provisional
 (fijado antes de medir, no sale de los requisitos), a 7,4 V cumple adelante (0,107 de 0,117 m/s), atrás (0,075 de 0,078), quieto y el par de las piernas, y aguanta
 300 s con empujones de 0,12 m/s a 7,4 y 6 V. **No cumple:** la lateral (0,008 a 0,011 de 0,03 m/s), los giros (83 % de 0,5 rad/s) ni la velocidad a 6 V (adelante y atrás
 por debajo del 90 %). `h`, la anterior a las etapas 2 y 3, camina y gira mejor pero no aguanta empujones. Detalle, cifras, cómo repetirlo y lo que se ignora (tobillo
 pitch pegado al tope, objetivos de servo muy fuera de rango, nada probado en el robot real) en [walking-training.md](documentation/walking-training.md).
 
-Qué sigue: decidir si M1 admite una lateral de 0,01 m/s (decisión del dueño), exportar a ONNX y probar `k` con el robot sujeto cuando las piernas estén montadas (fase 6).
-El código, los resultados y las políticas `h` y `k` están en la rama `entrenamiento` (`training/`, `training/policies/` y `results/`); los demás puntos de control de `training/logs/` no se versionan.
+Qué sigue: decidir si M1 admite una lateral de 0,01 m/s (decisión del dueño; con y sin cruzar los pies el techo es el mismo), comprobar el cruce con las tibias, exportar a ONNX y probar la política elegida con el robot sujeto cuando las piernas estén montadas (fase 6).
+El código, los resultados y las políticas `h` y `k` están en la rama `entrenamiento` (PR 2); **lo del 21 de diciembre (diagnóstico de pies cruzados, variantes `l2` a `q`, políticas `p` y `r` y estos textos) está solo en local, sin subir** (`training/`, `training/policies/` y `results/`); los demás puntos de control de `training/logs/` no se versionan.
 
 ## Pendiente de decisión del dueño
 

@@ -49,6 +49,9 @@ KNEE_MIN_BEND_RAD = float(os.environ.get("DANNY_KNEE_MIN_BEND_RAD", "0.0"))
 KNEE_STRAIGHT_WEIGHT = float(os.environ.get("DANNY_KNEE_STRAIGHT_WEIGHT", "5"))
 # Peso del castigo por pasar del tope blando de recorrido (mjlab: -1).
 JOINT_LIMITS_WEIGHT = float(os.environ.get("DANNY_JOINT_LIMITS_WEIGHT", "1"))
+# Pies cruzados: k cruza las suelas en todos los movimientos (results/training_lateral_diagnosis_k_todos.json). 0 = desactivado.
+FEET_CLEARANCE_WEIGHT = float(os.environ.get("DANNY_FEET_CLEARANCE_WEIGHT", "0"))
+FEET_MIN_CLEARANCE_M = float(os.environ.get("DANNY_FEET_MIN_CLEARANCE_M", "0.008"))
 LEG_TORQUE_WEIGHT = float(os.environ.get("DANNY_LEG_TORQUE_WEIGHT", "20"))
 
 # Escala de la acción sobre la pose por defecto (rad por unidad de acción). Igual que xgoduck_rl (guía 4.2).
@@ -251,6 +254,18 @@ def danny_flat_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
             params={"min_bend_rad": KNEE_MIN_BEND_RAD, "asset_cfg": SceneEntityCfg("robot", joint_names=(r".*knee.*",))},
         )
     cfg.rewards["dof_pos_limits"].weight = -JOINT_LIMITS_WEIGHT
+    if FEET_CLEARANCE_WEIGHT > 0:
+        # Caja de choque de la planta en model/danny.xml: 0,068 m de largo y 0,036 m de ancho.
+        cfg.rewards["feet_lateral_clearance"] = RewardTermCfg(
+            func=danny_mdp.feet_lateral_clearance,
+            weight=-FEET_CLEARANCE_WEIGHT,
+            params={
+                "min_clearance": FEET_MIN_CLEARANCE_M,
+                "sole_width": 0.036,
+                "sole_length": 0.068,
+                "asset_cfg": SceneEntityCfg("robot", site_names=FOOT_SITES),
+            },
+        )
     # Contacto en contrafase según el reloj de marcha, solo con orden de movimiento (ver gait_clock y mdp).
     cfg.rewards["gait_contact_phase"] = RewardTermCfg(
         func=danny_mdp.gait_contact_phase, weight=1.5, params={"sensor_name": "feet_ground_contact"}

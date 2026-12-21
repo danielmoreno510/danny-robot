@@ -1,0 +1,50 @@
+{
+  "checkpoint": "policies\\marcha_nueva_k_model_8995.pt",
+  "vin_v": 7.4,
+  "movements": {
+    "lateral_izquierda": {
+      "fraction_envs_not_fallen": 1.0,
+      "mean_lateral_speed_m_s": 0.0,
+      "mean_sole_lateral_separation_m": 0.0616,
+      "min_sole_lateral_separation_m": 0.056,
+      "fraction_time_separation_below_2mm": 0.0,
+      "fraction_time_left_foot_in_air": 0.0,
+      "fraction_time_right_foot_in_air": 0.0,
+      "fraction_time_both_feet_in_air": 0.0,
+      "hip_roll_joints": [
+        "left_hip_roll",
+        "right_hip_roll"
+      ],
+      "fraction_time_hip_roll_within_5pct_of_limit": [
+        0.0,
+        0.0
+      ],
+      "sole_lateral_range_vs_trunk_m": [
+        0.0039,
+        0.0086
+      ]
+    },
+    "lateral_derecha": {
+      "fraction_envs_not_fallen": 1.0,
+      "mean_lateral_speed_m_s": 0.0,
+      "mean_sole_lateral_separation_m": 0.0615,
+      "min_sole_lateral_separation_m": 0.056,
+      "fraction_time_separation_below_2mm": 0.0,
+      "fraction_time_left_foot_in_air": 0.0,
+      "fraction_time_right_foot_in_air": 0.0,
+      "fraction_time_both_feet_in_air": 0.0,
+      "hip_roll_joints": [
+        "left_hip_roll",
+        "right_hip_roll"
+      ],
+      "fraction_time_hip_roll_within_5pct_of_limit": [
+        0.0,
+        0.0
+      ],
+      "sole_lateral_range_vs_trunk_m": [
+        0.0041,
+        0.0089
+      ]
+    }
+  }
+}

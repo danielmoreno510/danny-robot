@@ -1,0 +1,121 @@
+{
+  "checkpoint": "logs\\rsl_rl\\danny_walk\\2026-12-21_09-38-19_marcha_nueva_r\\model_16991.pt",
+  "vin_v": 7.4,
+  "movements": {
+    "lateral_izquierda": {
+      "fraction_envs_not_fallen": 1.0,
+      "mean_lateral_speed_m_s": 0.007,
+      "mean_sole_lateral_separation_m": 0.0402,
+      "min_sole_lateral_separation_m": 0.0326,
+      "fraction_time_soles_overlapping_laterally": 0.066,
+      "fraction_time_feet_crossed": 0.0,
+      "fraction_time_left_foot_in_air": 0.5108,
+      "fraction_time_right_foot_in_air": 0.2297,
+      "fraction_time_both_feet_in_air": 0.0,
+      "hip_roll_joints": [
+        "left_hip_roll",
+        "right_hip_roll"
+      ],
+      "fraction_time_hip_roll_within_5pct_of_limit": [
+        0.0,
+        0.0089
+      ],
+      "sole_lateral_range_vs_trunk_m": [
+        0.0279,
+        0.0405
+      ]
+    },
+    "lateral_derecha": {
+      "fraction_envs_not_fallen": 1.0,
+      "mean_lateral_speed_m_s": -0.0144,
+      "mean_sole_lateral_separation_m": 0.0414,
+      "min_sole_lateral_separation_m": 0.032,
+      "fraction_time_soles_overlapping_laterally": 0.1515,
+      "fraction_time_feet_crossed": 0.0,
+      "fraction_time_left_foot_in_air": 0.4817,
+      "fraction_time_right_foot_in_air": 0.273,
+      "fraction_time_both_feet_in_air": 0.0,
+      "hip_roll_joints": [
+        "left_hip_roll",
+        "right_hip_roll"
+      ],
+      "fraction_time_hip_roll_within_5pct_of_limit": [
+        0.0,
+        0.0
+      ],
+      "sole_lateral_range_vs_trunk_m": [
+        0.0227,
+        0.015
+      ]
+    },
+    "adelante": {
+      "fraction_envs_not_fallen": 1.0,
+      "mean_lateral_speed_m_s": -0.0045,
+      "mean_sole_lateral_separation_m": 0.0419,
+      "min_sole_lateral_separation_m": 0.0317,
+      "fraction_time_soles_overlapping_laterally": 0.1209,
+      "fraction_time_feet_crossed": 0.0,
+      "fraction_time_left_foot_in_air": 0.4212,
+      "fraction_time_right_foot_in_air": 0.4292,
+      "fraction_time_both_feet_in_air": 0.0,
+      "hip_roll_joints": [
+        "left_hip_roll",
+        "right_hip_roll"
+      ],
+      "fraction_time_hip_roll_within_5pct_of_limit": [
+        0.0,
+        0.0
+      ],
+      "sole_lateral_range_vs_trunk_m": [
+        0.0211,
+        0.0225
+      ]
+    },
+    "atras": {
+      "fraction_envs_not_fallen": 1.0,
+      "mean_lateral_speed_m_s": -0.0084,
+      "mean_sole_lateral_separation_m": 0.0404,
+      "min_sole_lateral_separation_m": 0.0339,
+      "fraction_time_soles_overlapping_laterally": 0.0774,
+      "fraction_time_feet_crossed": 0.0001,
+      "fraction_time_left_foot_in_air": 0.5298,
+      "fraction_time_right_foot_in_air": 0.2232,
+      "fraction_time_both_feet_in_air": 0.0,
+      "hip_roll_joints": [
+        "left_hip_roll",
+        "right_hip_roll"
+      ],
+      "fraction_time_hip_roll_within_5pct_of_limit": [
+        0.0,
+        0.126
+      ],
+      "sole_lateral_range_vs_trunk_m": [
+        0.0328,
+        0.0477
+      ]
+    },
+    "giro_izquierda": {
+      "fraction_envs_not_fallen": 1.0,
+      "mean_lateral_speed_m_s": -0.0001,
+      "mean_sole_lateral_separation_m": 0.0398,
+      "min_sole_lateral_separation_m": 0.0337,
+      "fraction_time_soles_overlapping_laterally": 0.1222,
+      "fraction_time_feet_crossed": 0.0,
+      "fraction_time_left_foot_in_air": 0.5013,
+      "fraction_time_right_foot_in_air": 0.2695,
+      "fraction_time_both_feet_in_air": 0.0,
+      "hip_roll_joints": [
+        "left_hip_roll",
+        "right_hip_roll"
+      ],
+      "fraction_time_hip_roll_within_5pct_of_limit": [
+        0.0,
+        0.0
+      ],
+      "sole_lateral_range_vs_trunk_m": [
+        0.0211,
+        0.0351
+      ]
+    }
+  }
+}

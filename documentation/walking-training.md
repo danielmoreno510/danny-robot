@@ -1,11 +1,11 @@
 # Entrenamiento de la marcha (M1)
 
-Estado del paso 7.2 del [ROADMAP](../ROADMAP.md), a 20 de diciembre de 2026. Todo se entrenó y se midió en simulación, en una RTX 3080 Ti con
+Estado del paso 7.2 del [ROADMAP](../ROADMAP.md), a 21 de diciembre de 2026. Todo se entrenó y se midió en simulación, en una RTX 3080 Ti con
 mjlab y RSL-RL (PPO), con el modelo `model/danny.xml` y el servo con el modelo BAM. **Nada se ha probado en el robot real y M1 no está cerrado.**
 
 ## Dónde está el código
 
-Todo en `training/`. Los puntos de control de `training/logs/` no se versionan; las dos políticas que importan, `h` (modelo 5997) y `k` (modelo 8995, la candidata), están en `training/policies/` (5 MB cada una). No hay vídeos: no se ha grabado ninguno.
+Todo en `training/`. Los puntos de control de `training/logs/` no se versionan; las políticas que importan, `h` (modelo 5997), `k` (modelo 8995, mejor velocidad y aguante pero **cruza los pies**) y `p` (modelo 14992) y `r` (modelo 16991, el candidato sin cruce), están en `training/policies/` (5 MB cada una). No hay vídeos: no se ha grabado ninguno.
 
 | Qué | Dónde |
 |---|---|
@@ -13,9 +13,9 @@ Todo en `training/`. Los puntos de control de `training/logs/` no se versionan; 
 | Robot, actuador BAM con rozamiento aleatorizado, reloj de marcha | `robot.py`, `actuator.py`, `gait_clock.py` |
 | Entorno, recompensas y aleatorización (etapas 1 a 3); las perillas son variables de entorno | `env_cfgs.py` |
 | Órdenes con sesgo hacia los extremos (lateral, giro) | `commands.py` |
-| Recompensas propias (exceso de par, rodilla recta) | `mdp.py` |
+| Recompensas propias (exceso de par, rodilla recta, separación de pies `feet_lateral_clearance`, activada con `DANNY_FEET_CLEARANCE_WEIGHT`) | `mdp.py` |
 | Cargar una política y medirla | `evaluation.py` |
-| Medidas | `scripts/measure_movements.py`, `measure_actuator_torque.py`, `diagnose_joint_limits.py`, `measure_endurance.py`, `measure_stand_zero_action.py` |
+| Medidas | `scripts/measure_movements.py`, `measure_actuator_torque.py`, `diagnose_joint_limits.py`, `measure_endurance.py`, `measure_stand_zero_action.py`, `diagnose_lateral_gait.py` (pies cruzados y topes de cadera en lateral) |
 
 Resultados en `results/training_*.json` y `results/diagnostico_limites_*.json`.
 
@@ -46,7 +46,15 @@ iteraciones desde la 5997 terminan en la 7496). 4 096 entornos, semilla 7, etapa
 | `h` | `g` + 1 500 its con castigo de rodilla recta (flexión mínima 0,5 rad, peso 5) y castigo de topes ×5 |
 | `i` | `h` + 1 500 its con desviación 0,03. **Descartado:** no mejora a `h` |
 | `j` | `h` + 1 500 its con la etapa 2 de aleatorización (`DANNY_DR_STAGE=2`) |
-| `k` | `j` + 1 500 its con la etapa 3 (`DANNY_DR_STAGE=3`). **Candidata** |
+| `k` | `j` + 1 500 its con la etapa 3 (`DANNY_DR_STAGE=3`). Mejor velocidad y aguante, pero cruza los pies |
+| `l2` | `k` + castigo de pies cruzados con peso 2 (1 024 robots). **Descartado:** no camina |
+| `m` | `k` + castigo con peso 0,2 (`DANNY_FEET_CLEARANCE_WEIGHT=0.2`, 2 048 robots, 2 000 its). No cruza |
+| `n` | `m` + 2 000 its (4 096 robots) |
+| `o` | `n` + 2 000 its con altura de pie 0,02 m. **Descartado:** no mejora |
+| `p` | `n` + 2 000 its con desviación de velocidad 0,03 |
+| `q` | `p` + 2 000 its con desviación 0,02. Igual que `p`; se deja de variar |
+| `r` | `p` + 2 000 its con empujones de entrenamiento de 0,25 m/s (`DANNY_PUSH_M_S=0.25`) y desviación 0,03. **Candidata sin cruce** |
+| `s` | `r` + 2 000 its, mismos ajustes (en curso) |
 
 Para repetir `h` (desde `g`, modelo 4498) y de ahí `j` y `k`, desde `training/` y con el `.venv`:
 
@@ -59,9 +67,9 @@ export DANNY_KNEE_MIN_BEND_RAD=0.5 DANNY_KNEE_STRAIGHT_WEIGHT=5 DANNY_JOINT_LIMI
 DANNY_DR_STAGE=1 DANNY_PUSH_M_S=0.12 .venv/Scripts/train.exe Mjlab-Velocity-Flat-Danny --env.scene.num-envs 4096 --agent.max-iterations 1500 --agent.resume True --agent.load-run <carpeta de g> --agent.load-checkpoint model_4498.pt --agent.run-name marcha_nueva_h --agent.seed 7 --agent.logger tensorboard
 ```
 
-Para `j` y `k`, el mismo comando con `DANNY_DR_STAGE=2` y `3`, sin `DANNY_PUSH_M_S` (así valen los empujones de la etapa: 0,16 y 0,20 m/s), `--agent.load-run` de `h`
+Desde `l2` en adelante, `export DANNY_FEET_CLEARANCE_WEIGHT=<peso>` además de lo anterior (etapa 3, `--agent.max-iterations` 2 000 salvo `l2`), con `--agent.load-run` y `--agent.load-checkpoint` del run anterior de la tabla. Para `j` y `k`, el mismo comando con `DANNY_DR_STAGE=2` y `3`, sin `DANNY_PUSH_M_S` (así valen los empujones de la etapa: 0,16 y 0,20 m/s), `--agent.load-run` de `h`
 (modelo 5997) y de `j` (modelo 7496) y `--agent.run-name marcha_nueva_j` y `marcha_nueva_k`. Las perillas y sus valores por defecto están en `env_cfgs.py`. Las
-carpetas de `g`, `h`, `j` y `k` están en `training/logs/rsl_rl/danny_walk/` (solo en la computadora de entrenamiento); la política candidata es `k`, modelo 8995.
+carpetas de `g`, `h`, `j` y `k` están en `training/logs/rsl_rl/danny_walk/` (solo en la computadora de entrenamiento); la política con mejores velocidades es `k`, modelo 8995, y la candidata sin cruce es `p`, modelo 14992.
 
 ## Resultados
 
@@ -90,10 +98,49 @@ Aguante con empujones, fracción sin caer:
 Con 0,12 m/s, `k` cumple los cuatro movimientos medidos (adelante, atrás, giro izquierda, quieto) a las dos tensiones. Con 0,20 m/s cumple todos a 7,4 V, y a 6 V
 falla adelante, atrás y por poco quieto.
 
+### `p` y `r`, las candidatas sin cruce (21 dic 2026)
+
+Cruce de pies 0 % en los cinco movimientos, sin caídas sin empujones. Velocidad lograda (entre paréntesis, porcentaje de la orden; ninguna llega al 90 %):
+
+| Movimiento (orden) | `k` 7,4 V | `p` 7,4 V | `p` 6 V |
+|---|---|---|---|
+| Adelante (0,117 m/s) | 0,107 (92 %) | 0,104 (89 %) | 0,0995 (85 %) |
+| Atrás (0,078 m/s) | 0,075 (96 %) | 0,0668 (86 %) | 0,0613 (79 %) |
+| Lateral izquierda y derecha (0,03 m/s) | 0,008 y 0,011 | 0,0104 y 0,0126 | 0,0081 y 0,0095 |
+| Giro izquierda y derecha (0,5 rad/s) | 0,415 y −0,411 | 0,38 y −0,40 | 0,343 y −0,374 |
+
+Par de las piernas, p99 del peor (límite 0,66 a 7,4 V y 0,90 a 6 V): **cumple** en los cuatro movimientos, de 0,48 a 0,56 a 7,4 V y de 0,55 a 0,63 a 6 V; el máximo puntual vuelve a tocar 1,00 en adelante, atrás y giro.
+
+Aguante con empujones, fracción sin caer, por movimiento (criterio 95 %):
+
+| | `p` 7,4 V | `p` 6 V | `k` 7,4 V | `k` 6 V |
+|---|---|---|---|---|
+| 300 s, 0,12 m/s: adelante / atrás / giro / quieto | 1,000 / **0,938** / 1,000 / **0,906** | 0,984 / **0,914** / 0,992 / **0,797** | todo 1,000 | 0,969 / 0,961 / 1,000 / 1,000 |
+| 60 s, 0,20 m/s: adelante / atrás / lateral / giro / quieto | 0,992 / **0,812** / 1,000 / 1,000 / **0,711** | **0,852** / **0,789** / 0,969 / 0,992 / **0,641** | todo ≥ 0,953 | 0,781 / 0,859 / 0,984 / 0,969 / 0,945 |
+
+### `r` (`training/policies/marcha_nueva_r_model_16991.pt`)
+
+Igual que `p` pero entrenada con empujones de 0,25 m/s. A 7,4 V, 0 % de pies cruzados (0,01 % hacia atrás), sin caídas sin empujones: adelante 0,1064 m/s (91 %, **cumple**), atrás 0,064 (82 %), lateral 0,0069 y 0,0136 (23 % y 45 %), giro 0,416 y −0,414 rad/s (83 %), quieto cumple. Par p99 a 7,4 V: adelante 0,57, atrás 0,61, lateral 0,52, giro 0,48 (límite 0,66, cumple), con máximos de 1,00 y 1,03 en la rodilla y 0,72 en el hip roll. Aguante a 7,4 V, fracción sin caer: 300 s con 0,12 m/s, adelante 1,000, atrás 1,000, giro 1,000, quieto 0,953 (**los cuatro cumplen**; `p`: 1,000, 0,938, 1,000, 0,906); 60 s con 0,20 m/s, adelante 0,984, atrás 0,969, lateral 0,992, giro 1,000 (cumplen) y quieto 0,797 (no cumple; `p`: 0,992, 0,812, 1,000, 1,000, 0,711). **No medido en `r`:** 6 V, movimientos y aguante, y aguante con otra semilla. Es el mejor modelo sin cruce: aguanta como `k` salvo quieto con empujones de 0,20 m/s, pero atrás, lateral y giro siguen por debajo del 90 %. Resultados en `results/training_*marcha_nueva_r*`.
+
+**Conclusión sobre `p`:** no cruza los pies, cumple el par y quieto, y aguanta adelante y giro, pero **no cumple M1 en velocidad (todo por debajo del 90 %, lateral al 35–42 %) y recupera peor los empujones que `k`**, sobre todo hacia atrás y parado. Mi hipótesis, sin probar, es que sin poder cruzar los pies el recurso de equilibrio más eficaz de `k` desaparece. Cuánto de la ventaja de `k` es real y cuánto viene de cruzar los pies no se puede saber sin comprobar si el cruce es posible en el robot (tibias, no solo suelas). Los logs de aguante de `p` traen muchos avisos `narrowphase overflow` (desbordamiento de contactos del motor de física, `nconmax`); **no he analizado si afectan a los resultados**.
+
 ## Lo que falla o no se sabe
 
 1. **La marcha lateral se queda en 0,008 a 0,014 m/s (27 a 45 % de la orden).** Descartados como causa: las rodillas estiradas (`h` las dobla y sigue igual), el rango de
-   cadera roll, el par, la desviación de la recompensa (`i`, 0,03) y los topes. Sin explicar.
+   cadera roll, el par, la desviación de la recompensa (`i`, 0,03) y los topes. Sin explicar del todo, pero hay un hallazgo nuevo (21 dic 2026,
+   `scripts/diagnose_lateral_gait.py`, `results/training_lateral_diagnosis_k*.json`): **con `k` los pies se cruzan en todos los movimientos.** De pie la
+   separación lateral entre los centros de las suelas es 0,0616 m; andando, su media es −0,008 m (lateral, adelante, giro) y −0,018 m (atrás), con mínimos
+   de −0,017 a −0,025 m, y está por debajo de 2 mm el 95 a 100 % del tiempo. Es decir, el pie izquierdo pasa a la derecha del derecho. En la simulación eso no
+   frena nada: las cajas de choque no chocan entre sí (`conaffinity=0`), el modelo no tiene `<pair>`, y `mdp.feet_lateral_clearance` y `mdp.link_pair_contacts`
+   existen pero **no están conectadas** en `env_cfgs.py`. En el robot real las piernas chocarían, así que **la marcha de `h` y `k` probablemente no es
+   realizable tal cual**, y las cifras de velocidad (también las de adelante) pueden estar infladas. Además, en la lateral la cadera roll está a menos del 5 %
+   de su tope blando el 63 % del tiempo (derecha, a la izquierda) y el 42 % (izquierda, a la derecha). Sin comprobar: que el cruce sea físicamente imposible
+   (falta mirar las tibias, no solo las suelas) y cuánta velocidad se pierde al prohibirlo.
+   **Intentos de prohibir el cruce** (`DANNY_FEET_CLEARANCE_WEIGHT`, desde `k`, etapa 3, 7,4 V, 21 dic 2026; criterio fijado antes: pies cruzados menos del 5 % del tiempo
+   en todos los movimientos, más los criterios de velocidad de M1): `l2` (peso 2, 1024 robots, `results/training_lateral_diagnosis_l2.json`) no cruza los pies (0 %), pero **no camina**:
+   0,0004 m/s en todos los movimientos, solo cumple quieto. `m` (peso 0,2, 2048 robots, 2000 its, `results/training_lateral_diagnosis_m.json`, `training_movements_marcha_nueva_m_final_7.4V.json`):
+   cruce 0 % en los cinco movimientos, sin caídas, y camina: adelante 0,1025 m/s (88 %, no cumple por poco), atrás 0,0639 (82 %), lateral 0,0115 y 0,0097 (igual que `k`: **el techo de
+   la lateral no era el cruce**), giro 0,39 y −0,30 rad/s (78 % y 60 %). Las suelas se solapan de lado (sin cruzarse) entre el 1 % y el 17 % del tiempo (atrás). `n` (continuación de `m`, 2000 its más, 4096 robots, `results/training_movements_marcha_nueva_n_final_7.4V.json`): casi igual, cruce 0 %, sin caídas, adelante 0,1036 m/s (89 %), atrás 0,0634 (81 %), lateral 0,0109 y 0,0095, giro 0,38 y −0,40 rad/s (77 % y 80 %): se estanca. `o` (desde `n`, altura objetivo del pie 0,02 m en vez de 0,01, la suela sube hasta 0,012 m): cruce 0 %, sin caídas, **no mejora**: adelante 0,1013 m/s, atrás 0,0587, lateral 0,0082 y 0,0102, giro 0,39 y −0,43 rad/s; queda descartado que el paso corto limite la velocidad. `p` (desde `n`, desviación de la recompensa de velocidad lineal 0,03 en vez de 0,05; `training/policies/marcha_nueva_p_model_14992.pt`): cruce 0 %, sin caídas, mejora poco: adelante 0,104 m/s (89 %), atrás 0,0668 (86 %), lateral 0,0104 y 0,0126, giro 0,38 y −0,40 rad/s; es el mejor modelo sin cruce hasta ahora y sigue sin cumplir M1 (todos por debajo del 90 %, lateral 35–42 %). Las suelas se solapan de lado (sin cruzarse) entre el 7 % y el 15 % del tiempo. `q` (continúa `p`, desviación 0,02, 2000 its más): cruce 0 %, sin caídas, igual que `p`: adelante 0,1024 m/s, atrás 0,0686, lateral 0,0078 y 0,0104, giro 0,44 y −0,41 rad/s. **Se deja de variar:** `n`, `o`, `p` y `q` se quedan en el mismo techo (adelante 88–89 %, lateral 0,01 m/s). Se toma `p` como candidato sin cruce y se le miden 6 V, par y aguante con empujones (`results/training_*marcha_nueva_p*`, tabla de arriba).
 2. **Tobillo pitch en el tope:** al caminar hacia delante pasa del 41 % (`h`) al 45 % (`k`) del tiempo pegado a su tope blando (hasta −1,057 rad, el blando es −0,947). Es el
    rango del CAD; no lo he tocado. Habría que preguntarle al dueño o a Daniel.
 3. **La política manda objetivos muy fuera de rango.** La acción no se recorta (`clip_actions` es `None`) y su p99 llega a 4,4 en rodilla y tobillo (con escala 0,3, un objetivo a
@@ -106,6 +153,7 @@ falla adelante, atrás y por poco quieto.
 
 ## Qué sigue
 
-- Decidir si M1 admite una lateral de 0,01 m/s o hay que rediseñar la orden o la marcha. Lo decide el dueño.
-- Probar `k` en el robot real, con el robot sujeto, cuando las piernas estén montadas (fase 6). Antes, exportar a ONNX.
+- Decidir si M1 admite una lateral de 0,01 m/s o hay que rediseñar la orden o la marcha. Lo decide el dueño. Con y sin cruzar los pies el techo de la lateral es el mismo (0,01 m/s).
+- Comprobar con las tibias si el cruce de pies de `h` y `k` es imposible en el robot; si no lo es, `k` sigue siendo la mejor política, y si lo es, `p` es la candidata y hay que mejorar su aguante y su velocidad (otra semilla, otra recompensa de equilibrio, o el rediseño de la marcha).
+- Probar `p` (o `k`) en el robot real, con el robot sujeto, cuando las piernas estén montadas (fase 6). Antes, exportar a ONNX.
 - Entrenar M2 (levantarse) y M3 a M5 desde el mismo código (pasos 7.3 y 7.4).
