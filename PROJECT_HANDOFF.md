@@ -45,7 +45,7 @@ por debajo del 90 %). `h`, la anterior a las etapas 2 y 3, camina y gira mejor p
 pitch pegado al tope, objetivos de servo muy fuera de rango, nada probado en el robot real) en [walking-training.md](documentation/walking-training.md).
 
 Qué sigue: decidir si M1 admite una lateral de 0,01 m/s (decisión del dueño; con y sin cruzar los pies el techo es el mismo), comprobar el cruce con las tibias, exportar a ONNX y probar la política elegida con el robot sujeto cuando las piernas estén montadas (fase 6).
-El código, los resultados y las políticas `h` y `k` están en la rama `entrenamiento` (PR 2); **lo del 21 de diciembre (diagnóstico de pies cruzados, variantes `l2` a `q`, políticas `p` y `r` y estos textos) está solo en local, sin subir** (`training/`, `training/policies/` y `results/`); los demás puntos de control de `training/logs/` no se versionan.
+El código, los resultados y las políticas `h` y `k` están en la rama `entrenamiento` (PR 2, subido el 21 de diciembre: diagnóstico de pies cruzados, variantes `l2` a `r` y políticas `p` y `r`) (`training/`, `training/policies/` y `results/`); los demás puntos de control de `training/logs/` no se versionan.
 
 ## Pendiente de decisión del dueño
 
