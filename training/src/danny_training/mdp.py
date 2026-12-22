@@ -186,6 +186,34 @@ class link_pair_contacts:
     pass
 
 
+class leg_leg_penetration:
+  """Penaliza que las cajas de choque de las dos piernas se atraviesen (hace falta `DANNY_LEG_COLLISION=1`, que las hace chocar).
+
+  Suma, por entorno, la penetración de cada contacto entre una caja de la pierna izquierda y una de la derecha, en unidades de 1 cm y con
+  cada contacto limitado a 3 cm. Las cajas de pierna son las de `contype` 3 (izquierda) y 5 (derecha) que pone `robot.DANNY_COLLISION`.
+  Registra `Metrics/leg_contact_fraction`, la fracción de entornos con algún choque entre piernas.
+  """
+
+  def __init__(self, cfg: RewardTermCfg, env: ManagerBasedRlEnv):
+    model = env.sim.mj_model
+    contype = torch.as_tensor(model.geom_contype, dtype=torch.long)
+    conaffinity = torch.as_tensor(model.geom_conaffinity, dtype=torch.long)
+    self.is_leg = (((contype == 3) & (conaffinity == 4)) | ((contype == 5) & (conaffinity == 2))).to(env.device)
+
+  def __call__(self, env: ManagerBasedRlEnv) -> torch.Tensor:
+    data = env.sim.data
+    geom = data.contact.geom.long()
+    active = torch.arange(geom.shape[0], device=geom.device) < data.nacon[0]
+    hit = active & (data.contact.dist < 0.0) & self.is_leg[geom[:, 0]] & self.is_leg[geom[:, 1]]
+    depth = (-data.contact.dist[hit] / 0.01).clamp(max=3.0)
+    total = torch.zeros(env.num_envs, device=geom.device).index_add_(0, data.contact.worldid[hit].long(), depth)
+    env.extras["log"]["Metrics/leg_contact_fraction"] = (total > 0).float().mean()
+    return total
+
+  def reset(self, env_ids: torch.Tensor | slice | None = None) -> None:
+    pass
+
+
 def feet_slip_in_contact(env: ManagerBasedRlEnv, sensor_name: str, asset_cfg: SceneEntityCfg) -> torch.Tensor:
   """Penaliza la velocidad horizontal al cuadrado de cada suela mientras toca el suelo (como `feet_slip` de mjlab, pero siempre activa:
   el seguimiento de movimiento no tiene orden de velocidad)."""

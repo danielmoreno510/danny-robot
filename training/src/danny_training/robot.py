@@ -7,6 +7,7 @@ torso y una suela en cada pie, y se dejan los choques solo contra el suelo.
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import mujoco
@@ -112,14 +113,23 @@ DANNY_STAND_FRAME = EntityCfg.InitialStateCfg(
 )
 
 # Choques: las cajas de choque del CAD (grupo 3) tocan el suelo y no chocan entre sí (conaffinity=0). Las plantas llevan la fricción
-# de la suela y las demás cajas la del modelo. El choque entre eslabones se vigila aparte, con una recompensa.
+# de la suela y las demás cajas la del modelo. Con DANNY_LEG_COLLISION=1 chocan además las cajas de la pierna izquierda con las de la derecha
+# (no con el tronco ni los brazos): sin eso la política cruza las piernas, que en el robot real se atravesarían (documentation/walking-training.md).
+# Bits: 1 = suelo, 2 = pierna izquierda, 4 = pierna derecha. Pierna izquierda: contype 1|2, conaffinity 4; derecha: contype 1|4, conaffinity 2
+# (choca con la contraria porque su contype comparte bit con el conaffinity de la otra; no con sí misma).
+LEG_COLLISION = os.environ.get("DANNY_LEG_COLLISION", "0") == "1"
+_NOT_LEG = r"(?!shoulder|barra|hip_yaw caja)"  # el hombro, la barra del brazo y la caja del servo de cadera yaw son del tronco/brazo
+_LEFT_LEG = rf"^choque left_{_NOT_LEG}"
+_RIGHT_LEG = rf"^choque right_{_NOT_LEG}"
+_FRICTION = {r"^choque (left|right)_planta$": (1.0,)}
+
 DANNY_COLLISION = CollisionCfg(
     geom_names_expr=(r"^choque .*",),
-    contype=1,
-    conaffinity=0,
+    contype={_LEFT_LEG: 3, _RIGHT_LEG: 5, r"^choque .*": 1} if LEG_COLLISION else 1,
+    conaffinity={_LEFT_LEG: 4, _RIGHT_LEG: 2, r"^choque .*": 0} if LEG_COLLISION else 0,
     condim=3,
     priority=1,
-    friction={r"^choque (left|right)_planta$": (1.0,)},
+    friction=_FRICTION,
 )
 
 # Ganancia del firmware del servo, medida en el banco: el HD-1910 en modo 4 usa la de fábrica, 32. Con otra ganancia la política no sirve

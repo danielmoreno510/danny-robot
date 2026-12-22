@@ -55,7 +55,13 @@ iteraciones desde la 5997 terminan en la 7496). 4 096 entornos, semilla 7, etapa
 | `q` | `p` + 2 000 its con desviación 0,02. Igual que `p`; se deja de variar |
 | `r` | `p` + 2 000 its con empujones de entrenamiento de 0,25 m/s (`DANNY_PUSH_M_S=0.25`) y desviación 0,03 |
 | `s` | `r` + 2 000 its, mismos ajustes. **Candidata sin cruce** |
-| `t` | `s` + 2 000 its, mismos ajustes (en curso) |
+| `t` | `s` + 2 000 its, mismos ajustes. Igual que `s` (adelante 0,1079, atrás 0,0667, lateral 0,0085 y 0,0154, giro 0,40 y −0,44 rad/s, cruce 0 %): no se guarda |
+| `u` | `s` + 2 000 its con el peso de pies cruzados en 0,1 (`DANNY_FEET_CLEARANCE_WEIGHT=0.1`). Cruce 0 % pero no mejora: adelante 0,110, atrás 0,0621, lateral 0,0104 y 0,0142, giro 0,405 y −0,406; las suelas se solapan de lado el 10–30 % del tiempo. No se guarda |
+| `v` | `s` + 2 000 its con el 90 % de órdenes extremas (`DANNY_CMD_EXTREME_PROB=0.9`). Cruce 0 %, no mejora: adelante 0,1093, atrás 0,0629, lateral 0,0128 y 0,0137, giro 0,413 y −0,422. No se guarda. **Con `p`, `q`, `t`, `u` y `v` son cinco tandas en el mismo techo: se deja de variar la recompensa** |
+| `w` | `s` + 2 000 its con otra semilla (11) y los mismos ajustes que `s`, para medir el ruido. Cruce 0 %, sin caídas: adelante 0,1085, atrás 0,0664, lateral 0,0099 y 0,012, giro 0,414 y −0,427; dentro del ruido de `s` y `t`. No se guarda |
+| `x` | `s` + 3 000 its con el choque entre las dos piernas activo en la simulación (`DANNY_LEG_COLLISION=1`, `robot.py`) y la penalización `mdp.leg_leg_penetration` (`DANNY_LEG_CONTACT_WEIGHT=1`). **En curso** a 22 dic 2026: sin medidas todavía; el choque entre piernas bajó del 78 % de los robots (con `s`) al 12 % tras 450 its. Al terminar, `marcha_nueva_x.sh` mide movimientos, pies cruzados y choque entre piernas |
+
+**Ruido entre semillas.** `s`, `t` y `w` tienen los mismos ajustes y distinta semilla (`t` y `s` con la 7, `w` con la 11): dan adelante 0,108–0,109 m/s, atrás 0,066–0,067, lateral de 0,0085 a 0,0154 y giro de 0,40 a 0,44 rad/s. **Las diferencias entre `n`, `o`, `p`, `q`, `u` y `v` caen dentro de ese ruido (salvo el salto de `r` por los empujones de 0,25 m/s, que sí se vio en el aguante), así que no hay mejora real entre ellas.** Solo `s`, `t` y `w` se midieron en las mismas condiciones; la mejora de `s` sobre `r` en velocidad es del mismo orden que el ruido y no se debe tomar como concluyente. Una sola semilla del aguante (`r`, `s`) tampoco es concluyente.
 
 Para repetir `h` (desde `g`, modelo 4498) y de ahí `j` y `k`, desde `training/` y con el `.venv`:
 
@@ -157,8 +163,13 @@ Aguante con empujones, fracción sin caer (criterio 95 %):
    frena nada: las cajas de choque no chocan entre sí (`conaffinity=0`), el modelo no tiene `<pair>`, y `mdp.feet_lateral_clearance` y `mdp.link_pair_contacts`
    existen pero **no están conectadas** en `env_cfgs.py`. En el robot real las piernas chocarían, así que **la marcha de `h` y `k` probablemente no es
    realizable tal cual**, y las cifras de velocidad (también las de adelante) pueden estar infladas. Además, en la lateral la cadera roll está a menos del 5 %
-   de su tope blando el 63 % del tiempo (derecha, a la izquierda) y el 42 % (izquierda, a la derecha). Sin comprobar: que el cruce sea físicamente imposible
-   (falta mirar las tibias, no solo las suelas) y cuánta velocidad se pierde al prohibirlo.
+   de su tope blando el 63 % del tiempo (derecha, a la izquierda) y el 42 % (izquierda, a la derecha).
+   **Comprobado el 22 dic 2026 con las cajas de choque de las dos piernas** (`scripts/measure_leg_interference.py`, `results/training_leg_interference_{k,s,p}.json`;
+   criterio fijado antes: una política es realizable si las cajas de las dos piernas se atraviesan más de 5 mm en menos del 1 % de los pasos; 32 robots, 6 s tras 2 s de arranque, 7,4 V, sin empujones):
+   `k` **no es realizable**: las piernas se atraviesan más de 10 mm el 100 % de los pasos en los cinco movimientos, hasta 28 mm (rodilla con rodilla: sus centros quedan a 0,024 m con servos de 0,023 m de ancho, y pie con pie). Queda descartada.
+   `s` (sin cruce): atraviesa más de 5 mm el 0,1 % de los pasos en adelante y en giro (cumple), pero **no en atrás (11,6 %), lateral izquierda (3,9 %) ni lateral derecha (32,5 %)**, siempre suela con suela (hasta 23 mm atrás).
+   `p`: adelante 0,6 % y atrás 0 % (cumplen), lateral 8,3 % y 20,1 %, giro 13,5 % (no cumplen). Es decir, **ninguna política sin cruce es del todo realizable**: prohibir el cruce de centros no impide que las suelas se rocen o se monten.
+   Limitación: las cajas de la planta (0,068 × 0,036 m) son una envolvente conservadora y no se han comparado con la suela impresa real; la cifra real de roce puede ser menor.
    **Intentos de prohibir el cruce** (`DANNY_FEET_CLEARANCE_WEIGHT`, desde `k`, etapa 3, 7,4 V, 21 dic 2026; criterio fijado antes: pies cruzados menos del 5 % del tiempo
    en todos los movimientos, más los criterios de velocidad de M1): `l2` (peso 2, 1024 robots, `results/training_lateral_diagnosis_l2.json`) no cruza los pies (0 %), pero **no camina**:
    0,0004 m/s en todos los movimientos, solo cumple quieto. `m` (peso 0,2, 2048 robots, 2000 its, `results/training_lateral_diagnosis_m.json` y los de `n` a `s`, reconstruidos desde sus logs: los scripts de `n` a `s` guardaban todos con `--name m` y se pisaban, `training_movements_marcha_nueva_m_final_7.4V.json`):
@@ -177,6 +188,6 @@ Aguante con empujones, fracción sin caer (criterio 95 %):
 ## Qué sigue
 
 - Decidir si M1 admite una lateral de 0,01 m/s o hay que rediseñar la orden o la marcha. Lo decide el dueño. Con y sin cruzar los pies el techo de la lateral es el mismo (0,01 m/s).
-- Comprobar con las tibias si el cruce de pies de `h` y `k` es imposible en el robot; si no lo es, `k` sigue siendo la mejor política, y si lo es, `p` es la candidata y hay que mejorar su aguante y su velocidad (otra semilla, otra recompensa de equilibrio, o el rediseño de la marcha).
+- Hecho (22 dic): el cruce de `h` y `k` es imposible en el robot (las piernas se atraviesan hasta 28 mm), así que `k` queda descartada. La candidata es `s`, pero sus cajas de planta se atraviesan más de 5 mm en atrás, lateral izquierda y derecha (3,9–32,5 % de los pasos). Para que sea realizable hay que entrenar con el choque entre piernas incluido (conectar `mdp.link_pair_contacts` con `<pair>` en el modelo, o activar el choque entre las cajas de las dos piernas) y volver a medir; decisión pendiente de aprobar el cambio de recompensa/modelo con el dueño.
 - Probar `p` (o `k`) en el robot real, con el robot sujeto, cuando las piernas estén montadas (fase 6). Antes, exportar a ONNX.
 - Entrenar M2 (levantarse) y M3 a M5 desde el mismo código (pasos 7.3 y 7.4).

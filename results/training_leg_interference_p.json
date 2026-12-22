@@ -1,0 +1,301 @@
+{
+  "checkpoint": "policies\\marcha_nueva_p_model_14992.pt",
+  "vin_v": 7.4,
+  "movements": {
+    "lateral_izquierda": {
+      "steps_counted": 7176,
+      "fraction_steps_legs_interpenetrating": 0.8708,
+      "fraction_steps_penetration_over_5mm": 0.0828,
+      "fraction_steps_penetration_over_10mm": 0.0003,
+      "min_distance_between_legs_m": -0.0115,
+      "most_frequent_interpenetrating_pairs": [
+        {
+          "geom_left": "robot/choque left_planta",
+          "geom_right": "robot/choque right_planta",
+          "fraction_steps": 0.8659,
+          "worst_penetration_m": -0.0044
+        },
+        {
+          "geom_left": "robot/choque left_planta",
+          "geom_right": "robot/choque right_ankle_roll brazo+",
+          "fraction_steps": 0.654,
+          "worst_penetration_m": -0.006
+        },
+        {
+          "geom_left": "robot/choque left_planta",
+          "geom_right": "robot/choque right_ankle_roll travesaño",
+          "fraction_steps": 0.6533,
+          "worst_penetration_m": -0.0034
+        },
+        {
+          "geom_left": "robot/choque left_knee brazo-",
+          "geom_right": "robot/choque right_knee brazo+",
+          "fraction_steps": 0.3728,
+          "worst_penetration_m": -0.0081
+        },
+        {
+          "geom_left": "robot/choque left_ankle_roll travesaño",
+          "geom_right": "robot/choque right_planta",
+          "fraction_steps": 0.3715,
+          "worst_penetration_m": -0.0035
+        },
+        {
+          "geom_left": "robot/choque left_ankle_roll caja",
+          "geom_right": "robot/choque right_ankle_roll brazo+",
+          "fraction_steps": 0.2044,
+          "worst_penetration_m": -0.0115
+        },
+        {
+          "geom_left": "robot/choque left_ankle_roll caja",
+          "geom_right": "robot/choque right_ankle_roll caja",
+          "fraction_steps": 0.1224,
+          "worst_penetration_m": -0.0102
+        },
+        {
+          "geom_left": "robot/choque left_knee brazo-",
+          "geom_right": "robot/choque right_knee caja",
+          "fraction_steps": 0.1148,
+          "worst_penetration_m": -0.0071
+        }
+      ],
+      "left_geoms": 21,
+      "right_geoms": 21
+    },
+    "lateral_derecha": {
+      "steps_counted": 7176,
+      "fraction_steps_legs_interpenetrating": 0.9989,
+      "fraction_steps_penetration_over_5mm": 0.2011,
+      "fraction_steps_penetration_over_10mm": 0.0132,
+      "min_distance_between_legs_m": -0.0127,
+      "most_frequent_interpenetrating_pairs": [
+        {
+          "geom_left": "robot/choque left_planta",
+          "geom_right": "robot/choque right_planta",
+          "fraction_steps": 0.983,
+          "worst_penetration_m": -0.0045
+        },
+        {
+          "geom_left": "robot/choque left_knee brazo-",
+          "geom_right": "robot/choque right_knee brazo+",
+          "fraction_steps": 0.7912,
+          "worst_penetration_m": -0.0092
+        },
+        {
+          "geom_left": "robot/choque left_planta",
+          "geom_right": "robot/choque right_ankle_roll travesaño",
+          "fraction_steps": 0.6831,
+          "worst_penetration_m": -0.0035
+        },
+        {
+          "geom_left": "robot/choque left_planta",
+          "geom_right": "robot/choque right_ankle_roll brazo+",
+          "fraction_steps": 0.5111,
+          "worst_penetration_m": -0.007
+        },
+        {
+          "geom_left": "robot/choque left_ankle_roll travesaño",
+          "geom_right": "robot/choque right_planta",
+          "fraction_steps": 0.4925,
+          "worst_penetration_m": -0.0036
+        },
+        {
+          "geom_left": "robot/choque left_ankle_roll caja",
+          "geom_right": "robot/choque right_ankle_roll caja",
+          "fraction_steps": 0.3484,
+          "worst_penetration_m": -0.0127
+        },
+        {
+          "geom_left": "robot/choque left_knee caja",
+          "geom_right": "robot/choque right_knee brazo+",
+          "fraction_steps": 0.284,
+          "worst_penetration_m": -0.0064
+        },
+        {
+          "geom_left": "robot/choque left_ankle_roll caja",
+          "geom_right": "robot/choque right_ankle_roll brazo+",
+          "fraction_steps": 0.237,
+          "worst_penetration_m": -0.0084
+        }
+      ],
+      "left_geoms": 21,
+      "right_geoms": 21
+    },
+    "adelante": {
+      "steps_counted": 7176,
+      "fraction_steps_legs_interpenetrating": 0.8173,
+      "fraction_steps_penetration_over_5mm": 0.0063,
+      "fraction_steps_penetration_over_10mm": 0.0,
+      "min_distance_between_legs_m": -0.0068,
+      "most_frequent_interpenetrating_pairs": [
+        {
+          "geom_left": "robot/choque left_planta",
+          "geom_right": "robot/choque right_planta",
+          "fraction_steps": 0.813,
+          "worst_penetration_m": -0.005
+        },
+        {
+          "geom_left": "robot/choque left_ankle_roll travesaño",
+          "geom_right": "robot/choque right_planta",
+          "fraction_steps": 0.1401,
+          "worst_penetration_m": -0.0035
+        },
+        {
+          "geom_left": "robot/choque left_planta",
+          "geom_right": "robot/choque right_ankle_roll travesaño",
+          "fraction_steps": 0.1332,
+          "worst_penetration_m": -0.0035
+        },
+        {
+          "geom_left": "robot/choque left_ankle_roll brazo+",
+          "geom_right": "robot/choque right_planta",
+          "fraction_steps": 0.1087,
+          "worst_penetration_m": -0.0068
+        },
+        {
+          "geom_left": "robot/choque left_planta",
+          "geom_right": "robot/choque right_ankle_roll brazo+",
+          "fraction_steps": 0.1079,
+          "worst_penetration_m": -0.0062
+        },
+        {
+          "geom_left": "robot/choque left_knee brazo-",
+          "geom_right": "robot/choque right_knee brazo+",
+          "fraction_steps": 0.0212,
+          "worst_penetration_m": -0.0031
+        },
+        {
+          "geom_left": "robot/choque left_ankle_roll brazo-",
+          "geom_right": "robot/choque right_planta",
+          "fraction_steps": 0.0093,
+          "worst_penetration_m": -0.0033
+        },
+        {
+          "geom_left": "robot/choque left_planta",
+          "geom_right": "robot/choque right_ankle_roll brazo-",
+          "fraction_steps": 0.0077,
+          "worst_penetration_m": -0.003
+        }
+      ],
+      "left_geoms": 21,
+      "right_geoms": 21
+    },
+    "atras": {
+      "steps_counted": 7176,
+      "fraction_steps_legs_interpenetrating": 0.5011,
+      "fraction_steps_penetration_over_5mm": 0.0,
+      "fraction_steps_penetration_over_10mm": 0.0,
+      "min_distance_between_legs_m": -0.0048,
+      "most_frequent_interpenetrating_pairs": [
+        {
+          "geom_left": "robot/choque left_planta",
+          "geom_right": "robot/choque right_planta",
+          "fraction_steps": 0.4752,
+          "worst_penetration_m": -0.0048
+        },
+        {
+          "geom_left": "robot/choque left_planta",
+          "geom_right": "robot/choque right_ankle_roll brazo+",
+          "fraction_steps": 0.0333,
+          "worst_penetration_m": -0.004
+        },
+        {
+          "geom_left": "robot/choque left_planta",
+          "geom_right": "robot/choque right_ankle_roll travesaño",
+          "fraction_steps": 0.0322,
+          "worst_penetration_m": -0.0034
+        },
+        {
+          "geom_left": "robot/choque left_ankle_pitch caja",
+          "geom_right": "robot/choque right_planta",
+          "fraction_steps": 0.0181,
+          "worst_penetration_m": -0.0029
+        },
+        {
+          "geom_left": "robot/choque left_ankle_pitch brazo-",
+          "geom_right": "robot/choque right_ankle_roll caja",
+          "fraction_steps": 0.016,
+          "worst_penetration_m": -0.0033
+        },
+        {
+          "geom_left": "robot/choque left_ankle_roll travesaño",
+          "geom_right": "robot/choque right_planta",
+          "fraction_steps": 0.0099,
+          "worst_penetration_m": -0.002
+        },
+        {
+          "geom_left": "robot/choque left_ankle_pitch brazo-",
+          "geom_right": "robot/choque right_ankle_roll brazo+",
+          "fraction_steps": 0.0093,
+          "worst_penetration_m": -0.0034
+        },
+        {
+          "geom_left": "robot/choque left_knee brazo-",
+          "geom_right": "robot/choque right_knee brazo+",
+          "fraction_steps": 0.0085,
+          "worst_penetration_m": -0.0011
+        }
+      ],
+      "left_geoms": 21,
+      "right_geoms": 21
+    },
+    "giro_izquierda": {
+      "steps_counted": 7176,
+      "fraction_steps_legs_interpenetrating": 0.9578,
+      "fraction_steps_penetration_over_5mm": 0.1349,
+      "fraction_steps_penetration_over_10mm": 0.0,
+      "min_distance_between_legs_m": -0.0067,
+      "most_frequent_interpenetrating_pairs": [
+        {
+          "geom_left": "robot/choque left_planta",
+          "geom_right": "robot/choque right_planta",
+          "fraction_steps": 0.9576,
+          "worst_penetration_m": -0.0043
+        },
+        {
+          "geom_left": "robot/choque left_planta",
+          "geom_right": "robot/choque right_ankle_roll brazo+",
+          "fraction_steps": 0.7248,
+          "worst_penetration_m": -0.0067
+        },
+        {
+          "geom_left": "robot/choque left_planta",
+          "geom_right": "robot/choque right_ankle_roll travesaño",
+          "fraction_steps": 0.7246,
+          "worst_penetration_m": -0.0035
+        },
+        {
+          "geom_left": "robot/choque left_knee brazo-",
+          "geom_right": "robot/choque right_knee brazo+",
+          "fraction_steps": 0.5442,
+          "worst_penetration_m": -0.0057
+        },
+        {
+          "geom_left": "robot/choque left_ankle_roll travesaño",
+          "geom_right": "robot/choque right_planta",
+          "fraction_steps": 0.4137,
+          "worst_penetration_m": -0.0033
+        },
+        {
+          "geom_left": "robot/choque left_ankle_roll caja",
+          "geom_right": "robot/choque right_ankle_roll brazo+",
+          "fraction_steps": 0.2752,
+          "worst_penetration_m": -0.0067
+        },
+        {
+          "geom_left": "robot/choque left_ankle_roll caja",
+          "geom_right": "robot/choque right_ankle_roll caja",
+          "fraction_steps": 0.1963,
+          "worst_penetration_m": -0.0059
+        },
+        {
+          "geom_left": "robot/choque left_knee brazo-",
+          "geom_right": "robot/choque right_knee caja",
+          "fraction_steps": 0.0729,
+          "worst_penetration_m": -0.0024
+        }
+      ],
+      "left_geoms": 21,
+      "right_geoms": 21
+    }
+  }
+}

@@ -44,8 +44,8 @@ Antes de eso, la política `k` (`training/logs/rsl_rl/danny_walk/2026-12-16_21-4
 por debajo del 90 %). `h`, la anterior a las etapas 2 y 3, camina y gira mejor pero no aguanta empujones. Detalle, cifras, cómo repetirlo y lo que se ignora (tobillo
 pitch pegado al tope, objetivos de servo muy fuera de rango, nada probado en el robot real) en [walking-training.md](documentation/walking-training.md).
 
-Qué sigue: decidir si M1 admite una lateral de 0,01 m/s (decisión del dueño; con y sin cruzar los pies el techo es el mismo), comprobar el cruce con las tibias, exportar a ONNX y probar la política elegida con el robot sujeto cuando las piernas estén montadas (fase 6).
-El código, los resultados y las políticas `h` y `k` están en la rama `entrenamiento` (PR 2, subido el 21 de diciembre: diagnóstico de pies cruzados, variantes `l2` a `r` y políticas `p`, `r` y `s`, esta última con sus medidas; el entrenamiento `t` sigue en la computadora de entrenamiento y no está subido) (`training/`, `training/policies/` y `results/`); los demás puntos de control de `training/logs/` no se versionan.
+Qué sigue: decidir si M1 admite una lateral de 0,01 m/s (decisión del dueño; con y sin cruzar los pies el techo es el mismo), hacer que las piernas choquen en la simulación (comprobado el 22 dic con `scripts/measure_leg_interference.py`: `k` se atraviesa hasta 28 mm y queda descartada; `s` se atraviesa más de 5 mm en atrás y lateral, 4–33 % de los pasos), exportar a ONNX y probar la política elegida con el robot sujeto cuando las piernas estén montadas (fase 6).
+El código, los resultados y las políticas `h` y `k` están en la rama `entrenamiento` (PR 2, subido el 21 de diciembre: diagnóstico de pies cruzados, variantes `l2` a `r` y políticas `p`, `r` y `s`, esta última con sus medidas; las variantes `t` a `w` (en el mismo techo, dentro del ruido entre semillas), el diagnóstico de choque entre piernas y `scripts/measure_leg_interference.py` están solo en la computadora de entrenamiento, sin subir) (`training/`, `training/policies/` y `results/`); los demás puntos de control de `training/logs/` no se versionan.
 
 ## Pendiente de decisión del dueño
 

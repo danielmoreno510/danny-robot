@@ -33,7 +33,7 @@ from mjlab.utils.noise import UniformNoiseCfg as Unoise
 from danny_training import mdp as danny_mdp
 from danny_training.commands import BiasedVelocityCommandCfg
 from danny_training.gait_clock import GaitClockCommandCfg
-from danny_training.robot import DANNY_ROBOT_CFG, FOOT_BODIES, FOOT_SITES, TRUNK_BODY
+from danny_training.robot import DANNY_ROBOT_CFG, FOOT_BODIES, FOOT_SITES, LEG_COLLISION, TRUNK_BODY
 
 FOOT_GEOMS = (r"^choque (left|right)_planta$",)
 
@@ -52,6 +52,8 @@ JOINT_LIMITS_WEIGHT = float(os.environ.get("DANNY_JOINT_LIMITS_WEIGHT", "1"))
 # Pies cruzados: k cruza las suelas en todos los movimientos (results/training_lateral_diagnosis_k_todos.json). 0 = desactivado.
 FEET_CLEARANCE_WEIGHT = float(os.environ.get("DANNY_FEET_CLEARANCE_WEIGHT", "0"))
 FEET_MIN_CLEARANCE_M = float(os.environ.get("DANNY_FEET_MIN_CLEARANCE_M", "0.008"))
+# Choque entre piernas (DANNY_LEG_COLLISION=1 en robot.py): peso de la penalización por atravesarse. Solo cuenta si el choque está activo.
+LEG_CONTACT_WEIGHT = float(os.environ.get("DANNY_LEG_CONTACT_WEIGHT", "1"))
 LEG_TORQUE_WEIGHT = float(os.environ.get("DANNY_LEG_TORQUE_WEIGHT", "20"))
 
 # Escala de la acción sobre la pose por defecto (rad por unidad de acción). Igual que xgoduck_rl (guía 4.2).
@@ -266,6 +268,8 @@ def danny_flat_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
                 "asset_cfg": SceneEntityCfg("robot", site_names=FOOT_SITES),
             },
         )
+    if LEG_COLLISION and LEG_CONTACT_WEIGHT > 0:
+        cfg.rewards["leg_leg_penetration"] = RewardTermCfg(func=danny_mdp.leg_leg_penetration, weight=-LEG_CONTACT_WEIGHT)
     # Contacto en contrafase según el reloj de marcha, solo con orden de movimiento (ver gait_clock y mdp).
     cfg.rewards["gait_contact_phase"] = RewardTermCfg(
         func=danny_mdp.gait_contact_phase, weight=1.5, params={"sensor_name": "feet_ground_contact"}
