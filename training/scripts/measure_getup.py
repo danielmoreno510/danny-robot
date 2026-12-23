@@ -53,6 +53,7 @@ def main() -> None:
   parser.add_argument("--vin", type=float, default=None, help="Tensión fija de los servos en V; sin ella, la sorteada del entrenamiento (6 a 8,4)")
   parser.add_argument("--prone-fraction", type=float, default=1.0, help="Fracción de robots que empiezan boca abajo; el resto, boca arriba")
   parser.add_argument("--lie-end-states", type=Path, default=None, help="Estados con que acaba tumbarse (export_lie_end_states.py): los robots empiezan de ahí en vez de la pose de levantarse")
+  parser.add_argument("--no-switch", action="store_true", help="No cambia a la política de marcha: la de levantarse sigue sola los 5 s siguientes (separa «cae por el relevo» de «cae la de levantarse»)")
   parser.add_argument("--num-envs", type=int, default=256)
   parser.add_argument("--seconds", type=float, default=20.0)
   args = parser.parse_args()
@@ -104,7 +105,8 @@ def main() -> None:
       if switched.any():
         walk_obs = obs.clone()
         walk_obs["actor"] = torch.cat([obs["actor"], extra], dim=1)
-        action = torch.where(switched[:, None], walk_policy(walk_obs), action)
+        if not args.no_switch:
+          action = torch.where(switched[:, None], walk_policy(walk_obs), action)
       obs, _, _, _ = env.step(action)
 
       z = robot.data.site_pos_w[:, pelvis_id, 2]
@@ -165,7 +167,7 @@ def main() -> None:
 
   out = {
     "checkpoint": str(args.checkpoint),
-    "walk_checkpoint": str(args.walk_checkpoint),
+    "walk_checkpoint": None if args.no_switch else str(args.walk_checkpoint),
     "vin_v": args.vin if args.vin is not None else "aleatoria 6 a 8,4",
     "prone_fraction": args.prone_fraction,
     "start": f"estados con que acaba tumbarse: {args.lie_end_states}" if args.lie_end_states is not None else "pose de levantarse (reset_lying)",

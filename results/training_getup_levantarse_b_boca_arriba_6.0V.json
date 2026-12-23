@@ -1,0 +1,171 @@
+{
+  "checkpoint": "policies\\levantarse_b_model_5998.pt",
+  "walk_checkpoint": "policies\\marcha_nueva_y_model_24989.pt",
+  "vin_v": 6.0,
+  "prone_fraction": 0.0,
+  "start": "pose de levantarse (reset_lying)",
+  "num_envs": 256,
+  "seconds_to_get_up": 20.0,
+  "definition": "pelvis >= STOOD_PELVIS_M (0,148 m en v2), tronco <= 15 grados, dos pies apoyados, ningun eslabon (salvo pies) en el suelo, velocidad media <= 0,05 m/s, 3 s seguidos",
+  "fraction_got_up": 1.0,
+  "fraction_ever_pelvis_above_0.10m": 1.0,
+  "fraction_pelvis_0.15m_tilt_45deg_at_end": 0.8203,
+  "time_to_stand_s": {
+    "median": 4.44,
+    "p90": 4.66
+  },
+  "switch_to_walk": {
+    "robots_that_got_up_and_have_5s_after": 256,
+    "fraction_not_fallen": 0.8203,
+    "mean_xy_speed_m_s_last_3s": 0.0295,
+    "mean_pelvis_height_m_last_3s": 0.1339,
+    "note": "Cambio a la politica de marcha con orden cero en el instante en que el robot cumple 3 s de pie; cae si el tronco pasa de 70 grados."
+  },
+  "joint_with_longest_saturated_run_while_rising": {
+    "joint": "left_hip_pitch",
+    "seconds": 0.1
+  },
+  "joint_with_most_saturation_while_standing": {
+    "joint": "neck_yaw",
+    "fraction": 0.0
+  },
+  "saturation_threshold": "par > 0,9 x bloqueo de la tension de cada robot",
+  "by_joint": {
+    "neck_yaw": {
+      "rising_peak_torque_over_stall": 1.031,
+      "rising_saturated_fraction_mean": 0.0417,
+      "rising_saturated_fraction_max": 0.1159,
+      "rising_longest_saturated_run_s_max": 0.04,
+      "rising_longest_saturated_run_s_p95": 0.04,
+      "standing_saturated_fraction_max": 0.0
+    },
+    "left_hip_yaw": {
+      "rising_peak_torque_over_stall": 1.031,
+      "rising_saturated_fraction_mean": 0.0234,
+      "rising_saturated_fraction_max": 0.1029,
+      "rising_longest_saturated_run_s_max": 0.06,
+      "rising_longest_saturated_run_s_p95": 0.04,
+      "standing_saturated_fraction_max": 0.0
+    },
+    "left_hip_roll": {
+      "rising_peak_torque_over_stall": 1.031,
+      "rising_saturated_fraction_mean": 0.0286,
+      "rising_saturated_fraction_max": 0.0959,
+      "rising_longest_saturated_run_s_max": 0.04,
+      "rising_longest_saturated_run_s_p95": 0.04,
+      "standing_saturated_fraction_max": 0.0
+    },
+    "left_hip_pitch": {
+      "rising_peak_torque_over_stall": 1.031,
+      "rising_saturated_fraction_mean": 0.0699,
+      "rising_saturated_fraction_max": 0.1781,
+      "rising_longest_saturated_run_s_max": 0.1,
+      "rising_longest_saturated_run_s_p95": 0.06,
+      "standing_saturated_fraction_max": 0.0
+    },
+    "left_knee": {
+      "rising_peak_torque_over_stall": 1.031,
+      "rising_saturated_fraction_mean": 0.0001,
+      "rising_saturated_fraction_max": 0.0139,
+      "rising_longest_saturated_run_s_max": 0.02,
+      "rising_longest_saturated_run_s_p95": 0.0,
+      "standing_saturated_fraction_max": 0.0
+    },
+    "left_ankle_pitch": {
+      "rising_peak_torque_over_stall": 1.031,
+      "rising_saturated_fraction_mean": 0.0319,
+      "rising_saturated_fraction_max": 0.1127,
+      "rising_longest_saturated_run_s_max": 0.04,
+      "rising_longest_saturated_run_s_p95": 0.04,
+      "standing_saturated_fraction_max": 0.0
+    },
+    "left_ankle_roll": {
+      "rising_peak_torque_over_stall": 1.031,
+      "rising_saturated_fraction_mean": 0.0168,
+      "rising_saturated_fraction_max": 0.0758,
+      "rising_longest_saturated_run_s_max": 0.04,
+      "rising_longest_saturated_run_s_p95": 0.04,
+      "standing_saturated_fraction_max": 0.0
+    },
+    "left_shoulder_pitch": {
+      "rising_peak_torque_over_stall": 1.031,
+      "rising_saturated_fraction_mean": 0.0395,
+      "rising_saturated_fraction_max": 0.1333,
+      "rising_longest_saturated_run_s_max": 0.04,
+      "rising_longest_saturated_run_s_p95": 0.04,
+      "standing_saturated_fraction_max": 0.0
+    },
+    "left_shoulder_roll": {
+      "rising_peak_torque_over_stall": 1.031,
+      "rising_saturated_fraction_mean": 0.0661,
+      "rising_saturated_fraction_max": 0.1493,
+      "rising_longest_saturated_run_s_max": 0.04,
+      "rising_longest_saturated_run_s_p95": 0.04,
+      "standing_saturated_fraction_max": 0.0
+    },
+    "right_hip_yaw": {
+      "rising_peak_torque_over_stall": 1.031,
+      "rising_saturated_fraction_mean": 0.0405,
+      "rising_saturated_fraction_max": 0.1385,
+      "rising_longest_saturated_run_s_max": 0.08,
+      "rising_longest_saturated_run_s_p95": 0.04,
+      "standing_saturated_fraction_max": 0.0
+    },
+    "right_hip_roll": {
+      "rising_peak_torque_over_stall": 1.031,
+      "rising_saturated_fraction_mean": 0.0407,
+      "rising_saturated_fraction_max": 0.1364,
+      "rising_longest_saturated_run_s_max": 0.06,
+      "rising_longest_saturated_run_s_p95": 0.04,
+      "standing_saturated_fraction_max": 0.0
+    },
+    "right_hip_pitch": {
+      "rising_peak_torque_over_stall": 1.031,
+      "rising_saturated_fraction_mean": 0.0291,
+      "rising_saturated_fraction_max": 0.1268,
+      "rising_longest_saturated_run_s_max": 0.06,
+      "rising_longest_saturated_run_s_p95": 0.04,
+      "standing_saturated_fraction_max": 0.0
+    },
+    "right_knee": {
+      "rising_peak_torque_over_stall": 1.031,
+      "rising_saturated_fraction_mean": 0.0007,
+      "rising_saturated_fraction_max": 0.0278,
+      "rising_longest_saturated_run_s_max": 0.04,
+      "rising_longest_saturated_run_s_p95": 0.0,
+      "standing_saturated_fraction_max": 0.0
+    },
+    "right_ankle_pitch": {
+      "rising_peak_torque_over_stall": 1.031,
+      "rising_saturated_fraction_mean": 0.0439,
+      "rising_saturated_fraction_max": 0.1143,
+      "rising_longest_saturated_run_s_max": 0.04,
+      "rising_longest_saturated_run_s_p95": 0.04,
+      "standing_saturated_fraction_max": 0.0
+    },
+    "right_ankle_roll": {
+      "rising_peak_torque_over_stall": 1.031,
+      "rising_saturated_fraction_mean": 0.0213,
+      "rising_saturated_fraction_max": 0.0923,
+      "rising_longest_saturated_run_s_max": 0.04,
+      "rising_longest_saturated_run_s_p95": 0.04,
+      "standing_saturated_fraction_max": 0.0
+    },
+    "right_shoulder_pitch": {
+      "rising_peak_torque_over_stall": 1.031,
+      "rising_saturated_fraction_mean": 0.0311,
+      "rising_saturated_fraction_max": 0.1486,
+      "rising_longest_saturated_run_s_max": 0.1,
+      "rising_longest_saturated_run_s_p95": 0.04,
+      "standing_saturated_fraction_max": 0.0
+    },
+    "right_shoulder_roll": {
+      "rising_peak_torque_over_stall": 1.031,
+      "rising_saturated_fraction_mean": 0.0314,
+      "rising_saturated_fraction_max": 0.1231,
+      "rising_longest_saturated_run_s_max": 0.06,
+      "rising_longest_saturated_run_s_p95": 0.04,
+      "standing_saturated_fraction_max": 0.0
+    }
+  }
+}

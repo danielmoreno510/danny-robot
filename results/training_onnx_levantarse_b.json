@@ -1,0 +1,11 @@
+{
+  "checkpoint": "policies\\levantarse_b_model_5998.pt",
+  "onnx": "levantarse_b.onnx",
+  "observation_size": 60,
+  "action_size": 17,
+  "steps": 500,
+  "num_envs": 16,
+  "max_abs_action_difference": 3.337860107421875e-06,
+  "max_allowed": 0.0001,
+  "passes": true
+}

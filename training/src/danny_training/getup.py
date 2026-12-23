@@ -31,6 +31,8 @@ START_PITCH_RAD = 1.5  # boca abajo +1,5; boca arriba -1,5 (igual que la búsque
 START_JOINT_NOISE_RAD = 0.05
 # Ayuda vertical del entrenamiento (corrida 2): fuerza hacia arriba en la pelvis, como fracción del peso, que se mantiene y se quita. Solo
 # con DANNY_GETUP_ASSIST=1; las medidas y los vídeos la dejan apagada. Pasos de entorno por iteración de PPO: 24.
+# Peso de la recompensa de pose de pie (v1: 2). `levantarse_b` acababa más agachado (pelvis a 0,135-0,146 m, de pie 0,169) y la política de marcha se caía al tomar el relevo.
+POSE_STAND_WEIGHT = float(os.environ.get("DANNY_GETUP_POSE_WEIGHT", "2.0"))
 ASSIST = os.environ.get("DANNY_GETUP_ASSIST", "0") == "1"
 ASSIST_FRACTION = 0.8
 ASSIST_HOLD_ITERATIONS = 500
@@ -282,7 +284,7 @@ def danny_getup_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
       func=feet_down_when_up, weight=1.0, params={"sensor_name": "feet_ground_contact", "asset_cfg": pelvis}
     ),
     "stand_still": RewardTermCfg(func=stand_still, weight=2.0, params={"std": 0.3, "asset_cfg": pelvis}),
-    "pose_stand": RewardTermCfg(func=pose_stand, weight=2.0, params={"std": 2.0, "asset_cfg": pelvis}),
+    "pose_stand": RewardTermCfg(func=pose_stand, weight=POSE_STAND_WEIGHT, params={"std": 2.0, "asset_cfg": pelvis}),
     "action_out_of_range": RewardTermCfg(func=action_out_of_range_l1, weight=-0.035),
     "dof_pos_limits": RewardTermCfg(func=velocity_mdp.joint_pos_limits, weight=-1.0),
     "action_rate_l2": RewardTermCfg(func=velocity_mdp.action_rate_l2, weight=-0.1),
