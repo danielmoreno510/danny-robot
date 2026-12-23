@@ -1,0 +1,91 @@
+{
+  "checkpoint": "logs\\rsl_rl\\danny_walk\\2026-12-23_09-28-53_marcha_nueva_z\\model_27987.pt",
+  "vin_v": 7.4,
+  "movements": {
+    "lateral_izquierda": {
+      "steps_counted": 7176,
+      "fraction_steps_legs_interpenetrating": 0.0032,
+      "fraction_steps_penetration_over_5mm": 0.0,
+      "fraction_steps_penetration_over_10mm": 0.0,
+      "min_distance_between_legs_m": -0.0026,
+      "most_frequent_interpenetrating_pairs": [
+        {
+          "geom_left": "robot/choque left_planta",
+          "geom_right": "robot/choque right_planta",
+          "fraction_steps": 0.0032,
+          "worst_penetration_m": -0.0026
+        }
+      ],
+      "left_geoms": 21,
+      "right_geoms": 21
+    },
+    "lateral_derecha": {
+      "steps_counted": 7176,
+      "fraction_steps_legs_interpenetrating": 0.1448,
+      "fraction_steps_penetration_over_5mm": 0.0,
+      "fraction_steps_penetration_over_10mm": 0.0,
+      "min_distance_between_legs_m": -0.0006,
+      "most_frequent_interpenetrating_pairs": [
+        {
+          "geom_left": "robot/choque left_planta",
+          "geom_right": "robot/choque right_planta",
+          "fraction_steps": 0.1448,
+          "worst_penetration_m": -0.0006
+        }
+      ],
+      "left_geoms": 21,
+      "right_geoms": 21
+    },
+    "adelante": {
+      "steps_counted": 7176,
+      "fraction_steps_legs_interpenetrating": 0.1065,
+      "fraction_steps_penetration_over_5mm": 0.0,
+      "fraction_steps_penetration_over_10mm": 0.0,
+      "min_distance_between_legs_m": -0.0021,
+      "most_frequent_interpenetrating_pairs": [
+        {
+          "geom_left": "robot/choque left_planta",
+          "geom_right": "robot/choque right_planta",
+          "fraction_steps": 0.1065,
+          "worst_penetration_m": -0.0021
+        }
+      ],
+      "left_geoms": 21,
+      "right_geoms": 21
+    },
+    "atras": {
+      "steps_counted": 7176,
+      "fraction_steps_legs_interpenetrating": 0.1734,
+      "fraction_steps_penetration_over_5mm": 0.0,
+      "fraction_steps_penetration_over_10mm": 0.0,
+      "min_distance_between_legs_m": -0.0042,
+      "most_frequent_interpenetrating_pairs": [
+        {
+          "geom_left": "robot/choque left_planta",
+          "geom_right": "robot/choque right_planta",
+          "fraction_steps": 0.1734,
+          "worst_penetration_m": -0.0042
+        }
+      ],
+      "left_geoms": 21,
+      "right_geoms": 21
+    },
+    "giro_izquierda": {
+      "steps_counted": 7176,
+      "fraction_steps_legs_interpenetrating": 0.0003,
+      "fraction_steps_penetration_over_5mm": 0.0,
+      "fraction_steps_penetration_over_10mm": 0.0,
+      "min_distance_between_legs_m": -0.0004,
+      "most_frequent_interpenetrating_pairs": [
+        {
+          "geom_left": "robot/choque left_planta",
+          "geom_right": "robot/choque right_planta",
+          "fraction_steps": 0.0003,
+          "worst_penetration_m": -0.0004
+        }
+      ],
+      "left_geoms": 21,
+      "right_geoms": 21
+    }
+  }
+}

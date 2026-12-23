@@ -20,7 +20,7 @@ estabilidad ni viabilidad de motores, y no inviertas en animaciones a mano que s
 4. **Nombres descriptivos.** Sin versiones como `_v2`. Scripts verbo + objeto. El código compartido va en
    módulos: un script de análisis nunca importa de otro.
 5. **Python 3.12**, siempre con el `.venv` del proyecto.
-6. **Commit y push solo cuando el usuario lo pida.**
+6. **Commit y push solo cuando el usuario lo pida, salvo al cerrar cada política candidata del entrenamiento (23 dic 2026):** entonces se sube sola a la rama `entrenamiento` (política, ONNX, vídeos, medidas y documentación). Nunca a `main` ni a `cad-piezas-y-modelo`.
 7. **Avisar al terminar cada fase**, con implementación, validación reproducible y documentación.
 8. **Dejar el relevo escrito** en `PROJECT_HANDOFF.md`: debe poder seguirse desde otro chat u otra
    computadora.

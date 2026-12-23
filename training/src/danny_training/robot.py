@@ -27,6 +27,7 @@ assert HD1910_JSON.exists(), f"No existen los parámetros del HD-1910: {HD1910_J
 
 TRUNK_BODY = "torso"
 IMU_SITE = "imu"
+PELVIS_SITE = "pelvis"  # a la altura de las caderas (yaw), en el eje del tronco: referencia de altura para levantarse
 FOOT_BODIES = r"^(left|right)_foot$"
 FOOT_SITES = ("left_sole", "right_sole")
 SIDES = ("left", "right")
@@ -60,6 +61,7 @@ def get_danny_spec() -> mujoco.MjSpec:
 
     torso = spec.body(TRUNK_BODY)
     torso.add_site(name=IMU_SITE, pos=(0.0, 0.0, 0.0), size=(0.003, 0.003, 0.003))
+    torso.add_site(name=PELVIS_SITE, pos=(0.0, 0.0, float(spec.body("left_hip_yaw").pos[2])), size=(0.003, 0.003, 0.003))
 
     # Una suela por pie, en el centro de la cara inferior de la caja de choque de la planta.
     for side in SIDES:
