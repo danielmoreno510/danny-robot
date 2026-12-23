@@ -59,7 +59,8 @@ iteraciones desde la 5997 terminan en la 7496). 4 096 entornos, semilla 7, etapa
 | `u` | `s` + 2 000 its con el peso de pies cruzados en 0,1 (`DANNY_FEET_CLEARANCE_WEIGHT=0.1`). Cruce 0 % pero no mejora: adelante 0,110, atrás 0,0621, lateral 0,0104 y 0,0142, giro 0,405 y −0,406; las suelas se solapan de lado el 10–30 % del tiempo. No se guarda |
 | `v` | `s` + 2 000 its con el 90 % de órdenes extremas (`DANNY_CMD_EXTREME_PROB=0.9`). Cruce 0 %, no mejora: adelante 0,1093, atrás 0,0629, lateral 0,0128 y 0,0137, giro 0,413 y −0,422. No se guarda. **Con `p`, `q`, `t`, `u` y `v` son cinco tandas en el mismo techo: se deja de variar la recompensa** |
 | `w` | `s` + 2 000 its con otra semilla (11) y los mismos ajustes que `s`, para medir el ruido. Cruce 0 %, sin caídas: adelante 0,1085, atrás 0,0664, lateral 0,0099 y 0,012, giro 0,414 y −0,427; dentro del ruido de `s` y `t`. No se guarda |
-| `x` | `s` + 3 000 its con el choque entre las dos piernas activo en la simulación (`DANNY_LEG_COLLISION=1`, `robot.py`) y la penalización `mdp.leg_leg_penetration` (`DANNY_LEG_CONTACT_WEIGHT=1`). **En curso** a 22 dic 2026: sin medidas todavía; el choque entre piernas bajó del 78 % de los robots (con `s`) al 12 % tras 450 its. Al terminar, `marcha_nueva_x.sh` mide movimientos, pies cruzados y choque entre piernas |
+| `x` | `s` + 3 000 its con el choque entre las dos piernas activo en la simulación (`DANNY_LEG_COLLISION=1`, `robot.py`) y la penalización `mdp.leg_leg_penetration` (`DANNY_LEG_CONTACT_WEIGHT=1`); `training/policies/marcha_nueva_x_model_21989.pt`. **Realizable pero casi no se mueve de lado:** las piernas se atraviesan más de 5 mm el 0 % de los pasos en los cinco movimientos, sin cruce (0 %) y sin caídas; a 7,4 V adelante 0,1123 m/s (mejor que `s`), atrás 0,0572 (`s` 0,0661), **lateral 0,0016 y 0,0009 (`s` 0,0122 y 0,0144)**, giro 0,253 y −0,262 rad/s (`s` 0,4365 y −0,4297); quieto cumple. Con el choque, las piernas ya no pueden pasar una junto a la otra y la lateral y el giro se hunden. La recompensa media bajó de 53,3 a 47,5 y el choque seguía en el 12 % de los robots durante el entrenamiento (cualquier roce). |
+| `y` | `x` + 3 000 its con los mismos ajustes (`training/policies/marcha_nueva_y_model_24989.pt`). **No recupera la lateral ni el giro:** choque entre piernas >5 mm el 0 % de los pasos, cruce 0 %, sin caídas; a 7,4 V adelante 0,1101 m/s, atrás 0,0568, lateral 0,0023 y 0,0024, giro 0,192 y −0,193 rad/s; quieto cumple. La recompensa media bajó a 46 y se recuperó a 52,6, pero las velocidades no mejoran respecto a `x`. **Con 6 000 its de entrenamiento con choque, adelante se mantiene (0,110–0,112) y atrás baja al 82 %, pero la lateral (0,002) y el giro (0,19–0,26) quedan muy por debajo de M1.** Se deja de variar la recompensa. |
 
 **Ruido entre semillas.** `s`, `t` y `w` tienen los mismos ajustes y distinta semilla (`t` y `s` con la 7, `w` con la 11): dan adelante 0,108–0,109 m/s, atrás 0,066–0,067, lateral de 0,0085 a 0,0154 y giro de 0,40 a 0,44 rad/s. **Las diferencias entre `n`, `o`, `p`, `q`, `u` y `v` caen dentro de ese ruido (salvo el salto de `r` por los empujones de 0,25 m/s, que sí se vio en el aguante), así que no hay mejora real entre ellas.** Solo `s`, `t` y `w` se midieron en las mismas condiciones; la mejora de `s` sobre `r` en velocidad es del mismo orden que el ruido y no se debe tomar como concluyente. Una sola semilla del aguante (`r`, `s`) tampoco es concluyente.
 
@@ -182,12 +183,25 @@ Aguante con empujones, fracción sin caer (criterio 95 %):
    `tiempo_accion_saturada` de `diagnose_joint_limits.py` mide |acción| > 0,95 y no es una saturación: solo dice que la acción es mayor que 1.
 4. **Giros de `k` al 83 % a 7,4 V, y velocidad por debajo del 90 % a 6 V.** Es el precio de las etapas 2 y 3.
 5. **Sin medir:** la marcha lateral con empujones a 300 s, los 5 minutos de la política en el robot real, el periodo del reloj de marcha (0,6 s, estimado) y la escala de acción (0,3)
-   para este robot, y el paso a ONNX (no hecho).
+   para este robot, y el paso a ONNX (hecho solo para `y`, ver «Entrega de cada etapa»).
 6. **Sin repetir con otra semilla:** las diferencias de unos pocos puntos entre `h`, `i`, `j` y `k` en velocidad no son concluyentes.
+
+## Entrega de cada etapa (igual que en la v1)
+
+Cada política que se da por candidata de una etapa se entrega con lo mismo que en la v1: punto de control en `training/policies/`, ONNX verificado, vídeos, medidas en `results/` y esta documentación. Comandos desde `training/`, con las mismas variables `DANNY_*` que el entrenamiento (para `marcha_nueva_y`: `DANNY_DR_STAGE=3`, `DANNY_LEG_COLLISION=1`, etc., ver `D:\Claude\marcha_nueva_y.sh`):
+
+```
+.venv/Scripts/python.exe scripts/export_policy_onnx.py --checkpoint policies/<modelo>.pt --output ../policies/<nombre>.onnx
+.venv/Scripts/python.exe scripts/verify_policy_onnx.py --checkpoint policies/<modelo>.pt --onnx ../policies/<nombre>.onnx --name <nombre>
+.venv/Scripts/python.exe scripts/record_walk_video.py --checkpoint policies/<modelo>.pt --name <nombre> --vin 7.4
+```
+
+- `marcha_nueva_y` (24 dic 2026): `policies/marcha_nueva_y.onnx` (62 observaciones, 17 acciones; el ONNX saca la acción cruda y hay que multiplicarla por la escala 0,3), error máximo frente a PyTorch 5,7e-6 (`results/training_onnx_marcha_nueva_y.json`, cumple 1e-4); vídeos de 8 s a 7,4 V, sin empujones, en `results/videos/marcha_nueva_y_{adelante,atras,lateral_izquierda,giro_izquierda,quieto}.mp4` (0,07 a 0,17 MB cada uno). No se ha mirado el vídeo entero, solo un fotograma de `adelante` (el robot se ve de pie y en marcha). La política `y` no es la candidata final: lateral y giro no cumplen M1.
+- Los scripts son los de la v1 portados, con las órdenes de M1 en el vídeo (0,117; −0,078; 0,03 m/s; 0,5 rad/s). Falta portar los de las demás etapas (agacharse, levantarse, sentarse, gestos) cuando se entrenen (pasos 7.3 y 7.4).
 
 ## Qué sigue
 
 - Decidir si M1 admite una lateral de 0,01 m/s o hay que rediseñar la orden o la marcha. Lo decide el dueño. Con y sin cruzar los pies el techo de la lateral es el mismo (0,01 m/s).
-- Hecho (22 dic): el cruce de `h` y `k` es imposible en el robot (las piernas se atraviesan hasta 28 mm), así que `k` queda descartada. La candidata es `s`, pero sus cajas de planta se atraviesan más de 5 mm en atrás, lateral izquierda y derecha (3,9–32,5 % de los pasos). Para que sea realizable hay que entrenar con el choque entre piernas incluido (conectar `mdp.link_pair_contacts` con `<pair>` en el modelo, o activar el choque entre las cajas de las dos piernas) y volver a medir; decisión pendiente de aprobar el cambio de recompensa/modelo con el dueño.
+- Hecho (22 dic; con choque entrenado en `x` e `y`, 23 dic, la lateral y el giro quedan en 0,002 m/s y 0,19–0,26 rad/s, ver sus filas): el cruce de `h` y `k` es imposible en el robot (las piernas se atraviesan hasta 28 mm), así que `k` queda descartada. La candidata es `s`, pero sus cajas de planta se atraviesan más de 5 mm en atrás, lateral izquierda y derecha (3,9–32,5 % de los pasos). Para que sea realizable hay que entrenar con el choque entre piernas incluido (conectar `mdp.link_pair_contacts` con `<pair>` en el modelo, o activar el choque entre las cajas de las dos piernas) y volver a medir; decisión pendiente de aprobar el cambio de recompensa/modelo con el dueño.
 - Probar `p` (o `k`) en el robot real, con el robot sujeto, cuando las piernas estén montadas (fase 6). Antes, exportar a ONNX.
 - Entrenar M2 (levantarse) y M3 a M5 desde el mismo código (pasos 7.3 y 7.4).

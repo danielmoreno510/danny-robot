@@ -87,7 +87,7 @@ masas medidas.
 | Paso | Trabajo | Estado |
 |---|---|---|
 | 7.1 | Preparar la RTX 3080 Ti con mjlab ([training-setup.md](documentation/training-setup.md)) | Hecho: entrena en una RTX 3080 Ti con mjlab y RSL-RL |
-| 7.2 | Caminar en todas direcciones (M1) | En curso, solo en simulación ([walking-training.md](documentation/walking-training.md)): `k` cumple adelante, atrás, quieto, el par y el aguante, **pero cruza los pies al andar (imposible en el robot real, sin confirmar)**; `s`, que no los cruza, cumple adelante (a 7,4 V), quieto, el par y el aguante con empujones de 0,12 m/s a 7,4 y 6 V, y se queda en el 85 % de atrás, 86 % de giro y lateral 0,012–0,014 de 0,03 m/s |
+| 7.2 | Caminar en todas direcciones (M1) | En curso, solo en simulación ([walking-training.md](documentation/walking-training.md)): `k` cumple adelante, atrás, quieto, el par y el aguante, **pero cruza los pies al andar (imposible en el robot real, sin confirmar)**; `s`, que no los cruza, cumple adelante (a 7,4 V), quieto, el par y el aguante con empujones de 0,12 m/s a 7,4 y 6 V, y se queda en el 85 % de atrás, 86 % de giro y lateral 0,012–0,014 de 0,03 m/s. **Comprobado el 22 dic: `k` no es realizable (las piernas se atraviesan hasta 28 mm) y `s` se atraviesa más de 5 mm en atrás y lateral.** Entrenada con el choque entre piernas (`x`, `y`) sí es realizable (0 % de pasos con más de 5 mm), pero con lateral 0,002 m/s y giro 0,19–0,26 rad/s: pendiente de decisión del dueño |
 | 7.3 | Levantarse (M2) | Pendiente |
 | 7.4 | Sentarse, agacharse, patada, empujones, señalar y mirar (M3 a M5) | Pendiente |
 | 7.5 | Afinar con las masas y medidas del robot montado | Pendiente |

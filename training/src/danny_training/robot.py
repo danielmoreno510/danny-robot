@@ -8,6 +8,7 @@ torso y una suela en cada pie, y se dejan los choques solo contra el suelo.
 from __future__ import annotations
 
 import os
+import re
 from pathlib import Path
 
 import mujoco
@@ -29,6 +30,11 @@ IMU_SITE = "imu"
 FOOT_BODIES = r"^(left|right)_foot$"
 FOOT_SITES = ("left_sole", "right_sole")
 SIDES = ("left", "right")
+
+# Margen en metros con el que se encogen las cajas de choque de las piernas (0 = cajas del CAD). Las cajas del CAD son las piezas reales
+# envueltas en cajas; el margen permite el roce que el criterio de documentation/walking-training.md tolera (2,5 mm por lado = 5 mm de solape).
+_NOT_LEG = r"(?!shoulder|barra|hip_yaw caja)"  # el hombro, la barra del brazo y la caja del servo de cadera yaw son del tronco/brazo
+LEG_BOX_SHRINK_M = float(os.environ.get("DANNY_LEG_BOX_SHRINK_M", "0"))
 
 # Altura de los pies sobre el suelo al empezar, en metros.
 SOLE_CLEARANCE = 0.001
@@ -61,6 +67,17 @@ def get_danny_spec() -> mujoco.MjSpec:
         foot = spec.body(f"{side}_foot")
         pos = np.array(planta.pos) + np.array([0.0, 0.0, -planta.size[2]])
         foot.add_site(name=f"{side}_sole", pos=tuple(pos), size=(0.003, 0.003, 0.003))
+
+    # Con DANNY_LEG_BOX_SHRINK_M > 0 las cajas de las piernas se encogen ese margen por cada lado (como mucho a la mitad de su tamaño; la altura de la
+    # planta no cambia para no mover el suelo): dos cajas se pueden solapar hasta el doble del margen antes de chocar en la simulación.
+    if LEG_BOX_SHRINK_M > 0:
+        for geom in spec.geoms:
+            if re.match(rf"^choque (left|right)_{_NOT_LEG}", geom.name):
+                size = np.array(geom.size, dtype=float)
+                shrunk = np.maximum(size - LEG_BOX_SHRINK_M, size * 0.5)
+                if geom.name.endswith("_planta"):
+                    shrunk[2] = size[2]
+                geom.size = shrunk
 
     for name, objtype, objname in (
         ("imu_lin_vel", mujoco.mjtSensor.mjSENS_VELOCIMETER, IMU_SITE),
@@ -118,7 +135,6 @@ DANNY_STAND_FRAME = EntityCfg.InitialStateCfg(
 # Bits: 1 = suelo, 2 = pierna izquierda, 4 = pierna derecha. Pierna izquierda: contype 1|2, conaffinity 4; derecha: contype 1|4, conaffinity 2
 # (choca con la contraria porque su contype comparte bit con el conaffinity de la otra; no con sí misma).
 LEG_COLLISION = os.environ.get("DANNY_LEG_COLLISION", "0") == "1"
-_NOT_LEG = r"(?!shoulder|barra|hip_yaw caja)"  # el hombro, la barra del brazo y la caja del servo de cadera yaw son del tronco/brazo
 _LEFT_LEG = rf"^choque left_{_NOT_LEG}"
 _RIGHT_LEG = rf"^choque right_{_NOT_LEG}"
 _FRICTION = {r"^choque (left|right)_planta$": (1.0,)}
