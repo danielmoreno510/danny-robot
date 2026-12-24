@@ -69,6 +69,8 @@ DR_STAGES = {
     3: {"armature": 0.30, "backlash_deg": 0.50, "push": 0.20, "strength_min": 0.70},
 }
 DR_STAGE = int(os.environ.get("DANNY_DR_STAGE", "3"))
+GETUP_END_STATES = os.environ.get("DANNY_GETUP_END_STATES", "")  # ruta de los estados finales de levantarse; vacío = no se usan
+GETUP_END_FRACTION = float(os.environ.get("DANNY_GETUP_END_FRACTION", "0.5"))
 assert DR_STAGE in DR_STAGES, f"DANNY_DR_STAGE debe ser 1, 2 o 3, no {DR_STAGE}"
 # DANNY_PUSH_M_S fija la fuerza de los empujones al entrenar, sea cual sea la etapa (la guía usa 0,12).
 PUSH_OVERRIDE_M_S = float(os.environ["DANNY_PUSH_M_S"]) if "DANNY_PUSH_M_S" in os.environ else None
@@ -275,6 +277,11 @@ def danny_flat_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
         func=danny_mdp.gait_contact_phase, weight=1.5, params={"sensor_name": "feet_ground_contact"}
     )
 
+    # Parte de los reinicios empieza en un estado con que acaba la política de levantarse, para que el relevo a la marcha no la pille en una postura nueva.
+    if GETUP_END_STATES:
+        cfg.events["reset_from_getup_end"] = EventTermCfg(
+            func=danny_mdp.reset_from_getup_end, mode="reset", params={"states_path": GETUP_END_STATES, "fraction": GETUP_END_FRACTION}
+        )
     if play:
         cfg.episode_length_s = int(1e9)
         cfg.observations["actor"].enable_corruption = False

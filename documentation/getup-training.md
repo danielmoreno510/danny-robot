@@ -78,9 +78,21 @@ Subir el peso de la pose de pie **no arregla las caídas tras el relevo y las em
 Salvedades de la candidata:
 - **Es muy rápida y poco creíble sin más comprobación:** en el vídeo boca abajo está de pie a los 0,8 s (la mediana medida hasta cumplir 3 s de pie es 3,9 s). Sospecho un impulso brusco; el modelo de servo BAM limita el par, pero **la simulación no hace chocar brazos, piernas y tronco** y puede haber apoyos que atraviesan piezas. No lo he comprobado.
 - Acaba con las piernas muy abiertas y flexionadas (se ve en los vídeos); no sé si el robot real aguanta esa postura.
-- **El relevo a la marcha `y` falla** (6–18 % de caídas a 7,4 V; hasta el 18 % a 6 V y 6,6 V para `b`, y más para `c`).
+- **(Arreglado el 24 dic con la marcha `relevo`, ver abajo.) El relevo a la marcha `y` falla** (6–18 % de caídas a 7,4 V; hasta el 18 % a 6 V y 6,6 V para `b`, y más para `c`).
 - Aguante medido solo 5 s.
 - Nada probado en el robot real; M2 pide 8 de 10 intentos allí.
+
+### `levantarse_b` con la marcha `relevo` (24 dic 2026, 256 robots; `results/training_getup_levantarse_b_relevo_*.json`, `..._relevo2_*.json`)
+
+El relevo fallaba por la marcha `y`, no por `levantarse_b`. Con la marcha entrenada desde los estados finales de `levantarse_b` (`marcha_nueva_relevo`, ver [walking-training.md](walking-training.md)), **el criterio original (con relevo) sí se cumple**:
+
+| Tensión | Inicio | Se levantan | No caen tras el relevo con `relevo` | con `relevo2` |
+|---|---|---|---|---|
+| 6,0 V | boca abajo / arriba | 99,6 % / 99,2 % | 96,1 % / 95,7 % | 99,2 % / 99,2 % |
+| 6,6 V | boca abajo / arriba | 100 % / 100 % | 97,3 % / 96,5 % | 100 % / 100 % |
+| 7,4 V | boca abajo / arriba | 100 % / 100 % | 98,1 % / 99,2 % | 100 % / 100 % |
+
+Comando: `scripts/measure_getup.py --checkpoint policies/levantarse_b_model_5998.pt --walk-checkpoint policies/marcha_nueva_relevo_model_27987.pt --name <nombre> --vin 6.0 [--prone-fraction 0.0]`. Los estados de partida se obtienen con `scripts/export_getup_end_states.py --checkpoint policies/levantarse_b_model_5998.pt --output policies/estados_finales_levantarse_b.pt`. El 95,7 % de `relevo` a 6 V es el mínimo y queda cerca del límite (95 %). La marcha `relevo` tiene salvedades de M1 (par y aguante a 6 V): ver walking-training.md. Siguen sin comprobarse: la subida muy rápida (0,8 s), el choque brazos–piernas y todo en el robot real.
 
 ## Cómo repetirlo (desde `training/`)
 

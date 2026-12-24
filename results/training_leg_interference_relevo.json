@@ -1,0 +1,70 @@
+{
+  "checkpoint": "policies\\marcha_nueva_relevo_model_27987.pt",
+  "vin_v": 7.4,
+  "movements": {
+    "lateral_izquierda": {
+      "steps_counted": 7176,
+      "fraction_steps_legs_interpenetrating": 0.0,
+      "fraction_steps_penetration_over_5mm": 0.0,
+      "fraction_steps_penetration_over_10mm": 0.0,
+      "min_distance_between_legs_m": 0.0009,
+      "most_frequent_interpenetrating_pairs": [],
+      "left_geoms": 21,
+      "right_geoms": 21
+    },
+    "lateral_derecha": {
+      "steps_counted": 7176,
+      "fraction_steps_legs_interpenetrating": 0.0,
+      "fraction_steps_penetration_over_5mm": 0.0,
+      "fraction_steps_penetration_over_10mm": 0.0,
+      "min_distance_between_legs_m": 0.0025,
+      "most_frequent_interpenetrating_pairs": [],
+      "left_geoms": 21,
+      "right_geoms": 21
+    },
+    "adelante": {
+      "steps_counted": 7176,
+      "fraction_steps_legs_interpenetrating": 0.0025,
+      "fraction_steps_penetration_over_5mm": 0.0,
+      "fraction_steps_penetration_over_10mm": 0.0,
+      "min_distance_between_legs_m": -0.0005,
+      "most_frequent_interpenetrating_pairs": [
+        {
+          "geom_left": "robot/choque left_planta",
+          "geom_right": "robot/choque right_planta",
+          "fraction_steps": 0.0025,
+          "worst_penetration_m": -0.0005
+        }
+      ],
+      "left_geoms": 21,
+      "right_geoms": 21
+    },
+    "atras": {
+      "steps_counted": 7176,
+      "fraction_steps_legs_interpenetrating": 0.0001,
+      "fraction_steps_penetration_over_5mm": 0.0,
+      "fraction_steps_penetration_over_10mm": 0.0,
+      "min_distance_between_legs_m": -0.0001,
+      "most_frequent_interpenetrating_pairs": [
+        {
+          "geom_left": "robot/choque left_planta",
+          "geom_right": "robot/choque right_planta",
+          "fraction_steps": 0.0001,
+          "worst_penetration_m": -0.0001
+        }
+      ],
+      "left_geoms": 21,
+      "right_geoms": 21
+    },
+    "giro_izquierda": {
+      "steps_counted": 7176,
+      "fraction_steps_legs_interpenetrating": 0.0,
+      "fraction_steps_penetration_over_5mm": 0.0,
+      "fraction_steps_penetration_over_10mm": 0.0,
+      "min_distance_between_legs_m": 0.0035,
+      "most_frequent_interpenetrating_pairs": [],
+      "left_geoms": 21,
+      "right_geoms": 21
+    }
+  }
+}

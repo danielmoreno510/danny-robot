@@ -1,0 +1,11 @@
+{
+  "checkpoint": "policies\\marcha_nueva_relevo_model_27987.pt",
+  "onnx": "marcha_nueva_relevo.onnx",
+  "observation_size": 62,
+  "action_size": 17,
+  "steps": 500,
+  "num_envs": 16,
+  "max_abs_action_difference": 4.291534423828125e-06,
+  "max_allowed": 0.0001,
+  "passes": true
+}

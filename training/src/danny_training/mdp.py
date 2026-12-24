@@ -222,3 +222,37 @@ def feet_slip_in_contact(env: ManagerBasedRlEnv, sensor_name: str, asset_cfg: Sc
   in_contact = (contact_sensor.data.found > 0).float()
   vel_xy = asset.data.site_lin_vel_w[:, asset_cfg.site_ids, :2]
   return torch.sum(torch.square(torch.norm(vel_xy, dim=-1)) * in_contact, dim=1)
+
+
+def reset_from_getup_end(env: ManagerBasedRlEnv, env_ids: torch.Tensor | None, states_path: str, fraction: float) -> None:
+  """Con probabilidad `fraction` recoloca al robot en uno de los estados con que acaba la política de levantarse (`scripts/export_getup_end_states.py`), con guiñada aleatoria.
+
+  Se aplica después de los reinicios normales de la marcha: lo que no se elige conserva la pose de pie normal. Sirve para que la marcha aprenda
+  a recibir el relevo desde levantarse. Sin velocidad de la raíz (el relevo se hace con velocidad media menor de 0,05 m/s).
+  """
+  import math
+
+  from mjlab.utils.lab_api.math import quat_from_euler_xyz, quat_mul, sample_uniform
+
+  if env_ids is None:
+    env_ids = torch.arange(env.num_envs, device=env.device, dtype=torch.int)
+  cache = env.extras.setdefault("_getup_end_states", {})
+  if "joint_pos" not in cache:
+    saved = torch.load(states_path)
+    assert saved["joint_names"] == list(env.scene["robot"].joint_names), "el orden de articulaciones de los estados guardados no coincide con el robot"
+    cache.update({k: saved[k].to(env.device) for k in ("joint_pos", "joint_vel", "root_z", "tilt_quat_wxyz")})
+  chosen = env_ids[torch.rand(len(env_ids), device=env.device) < fraction]
+  n = len(chosen)
+  if n == 0:
+    return
+  asset: Entity = env.scene["robot"]
+  pick = torch.randint(0, cache["joint_pos"].shape[0], (n,), device=env.device)
+  yaw = sample_uniform(-math.pi, math.pi, (n,), env.device)
+  zero = torch.zeros_like(yaw)
+  quat = quat_mul(quat_from_euler_xyz(zero, zero, yaw), cache["tilt_quat_wxyz"][pick])
+  pos = torch.zeros(n, 3, device=env.device)
+  pos[:, 2] = cache["root_z"][pick] + 0.002
+  pos += env.scene.env_origins[chosen]
+  asset.write_root_link_pose_to_sim(torch.cat([pos, quat], dim=-1), env_ids=chosen)
+  asset.write_root_link_velocity_to_sim(torch.zeros(n, 6, device=env.device), env_ids=chosen)
+  asset.write_joint_state_to_sim(cache["joint_pos"][pick], cache["joint_vel"][pick], env_ids=chosen)
