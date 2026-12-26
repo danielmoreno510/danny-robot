@@ -149,9 +149,14 @@ SELF_COLLISION = os.environ.get("DANNY_SELF_COLLISION", "0") == "1"
 _LEFT_ARM = r"^choque left_(shoulder_pitch placa|shoulder_roll|barra)"
 _RIGHT_ARM = r"^choque right_(shoulder_pitch placa|shoulder_roll|barra)"
 _TRUNK = r"^choque (carcasa|cabeza|neck_yaw|(left|right)_(hip_yaw|shoulder_pitch) caja)"
+# Dentro de una misma pierna chocan la cadera (servos roll y pitch) con la espinilla, el tobillo y el pie: con la rodilla doblada más de unos 1,9 rad y la
+# cadera hacia atrás, el servo de la cadera golpea al del tobillo (levantarse_g lo atravesaba 13 mm). Bits 64 = pierna izquierda, 128 = derecha.
+# Los patrones de una pierna van antes que el general: vale el primero que encaja.
+_LEFT_HIP, _RIGHT_HIP = (rf"^choque {side}_hip_(roll|pitch caja)" for side in SIDES)
+_LEFT_LOWER, _RIGHT_LOWER = (rf"^choque {side}_(knee brazo|lomo|ankle|planta)" for side in SIDES)
 if SELF_COLLISION:
-    _CONTYPE = {_LEFT_LEG: 1 | 2, _RIGHT_LEG: 1 | 4, _LEFT_ARM: 1 | 8, _RIGHT_ARM: 1 | 32, _TRUNK: 1 | 16}
-    _CONAFFINITY = {_LEFT_LEG: 4, _RIGHT_LEG: 2, _LEFT_ARM: 2 | 4 | 16, _RIGHT_ARM: 2 | 4 | 8 | 16, _TRUNK: 2 | 4}
+    _CONTYPE = {_LEFT_LOWER: 1 | 2 | 64, _RIGHT_LOWER: 1 | 4 | 128, _LEFT_LEG: 1 | 2, _RIGHT_LEG: 1 | 4, _LEFT_ARM: 1 | 8, _RIGHT_ARM: 1 | 32, _TRUNK: 1 | 16}
+    _CONAFFINITY = {_LEFT_HIP: 4 | 64, _RIGHT_HIP: 2 | 128, _LEFT_LEG: 4, _RIGHT_LEG: 2, _LEFT_ARM: 2 | 4 | 16, _RIGHT_ARM: 2 | 4 | 8 | 16, _TRUNK: 2 | 4}
 elif LEG_COLLISION:
     _CONTYPE = {_LEFT_LEG: 3, _RIGHT_LEG: 5, r"^choque .*": 1}
     _CONAFFINITY = {_LEFT_LEG: 4, _RIGHT_LEG: 2, r"^choque .*": 0}

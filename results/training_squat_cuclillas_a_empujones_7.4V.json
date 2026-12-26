@@ -1,0 +1,73 @@
+{
+  "checkpoint": "policies\\cuclillas_a_model_2999.pt",
+  "vin_v": 7.4,
+  "robots": 256,
+  "push_m_s": 0.12,
+  "self_collision": true,
+  "criteria": {
+    "fraction_min": 0.95,
+    "knee_error_max_rad": 0.1,
+    "tilt_max_rad": 0.2,
+    "torque_over_stall_max": 0.66
+  },
+  "fraction_whole_sequence_ok": 0.9453,
+  "passes": false,
+  "phases": {
+    "de_pie": {
+      "depth": 0.0,
+      "fraction_ok": 1.0,
+      "fraction_not_fallen": 1.0,
+      "knee_error_p95_rad": 0.0347,
+      "tilt_p95_rad": 0.0162,
+      "pelvis_height_mean_m": 0.1676,
+      "fraction_both_feet_down": 1.0,
+      "fraction_other_part_on_floor": 0.0,
+      "worst_leg_joint_mean_torque_over_stall_p95": [
+        "right_knee",
+        0.2196
+      ]
+    },
+    "media": {
+      "depth": 0.5,
+      "fraction_ok": 0.9844,
+      "fraction_not_fallen": 1.0,
+      "knee_error_p95_rad": 0.0461,
+      "tilt_p95_rad": 0.0177,
+      "pelvis_height_mean_m": 0.1498,
+      "fraction_both_feet_down": 0.9844,
+      "fraction_other_part_on_floor": 0.0,
+      "worst_leg_joint_mean_torque_over_stall_p95": [
+        "left_hip_roll",
+        0.328
+      ]
+    },
+    "cuclillas": {
+      "depth": 1.0,
+      "fraction_ok": 0.9883,
+      "fraction_not_fallen": 1.0,
+      "knee_error_p95_rad": 0.0263,
+      "tilt_p95_rad": 0.1887,
+      "pelvis_height_mean_m": 0.1311,
+      "fraction_both_feet_down": 0.9883,
+      "fraction_other_part_on_floor": 0.0,
+      "worst_leg_joint_mean_torque_over_stall_p95": [
+        "left_knee",
+        0.2017
+      ]
+    },
+    "de_pie_otra_vez": {
+      "depth": 0.0,
+      "fraction_ok": 0.9648,
+      "fraction_not_fallen": 1.0,
+      "knee_error_p95_rad": 0.016,
+      "tilt_p95_rad": 0.0168,
+      "pelvis_height_mean_m": 0.1679,
+      "fraction_both_feet_down": 0.9648,
+      "fraction_other_part_on_floor": 0.0,
+      "worst_leg_joint_mean_torque_over_stall_p95": [
+        "right_knee",
+        0.1313
+      ]
+    }
+  }
+}

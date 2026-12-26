@@ -27,8 +27,18 @@ completo del cuerpo, la aleatorización de la etapa 3 y 256 robots por caso (`re
 
 Lo que hay que saber antes de probarla en el robot:
 
-- **La simulación no hace chocar las piezas de una misma pierna.** Al subir, la cadera y el tobillo de la pierna izquierda llegan a solaparse 13 mm un instante. Son
-  cajas de choque, mayores que las piezas, pero hay que comprobarlo en el CAD o a mano antes de usarla.
+- **La cadera y el tobillo de una misma pierna se tocan al subir.** La primera medida no hacía chocar entre sí las piezas de una pierna, y el servo de la cadera
+  atravesaba 13 mm el del tobillo. Las cajas de choque de los servos tienen su medida real, así que es un choque de verdad. Pasa con la cadera hacia atrás y la rodilla a
+  más de unos 1,9 rad (con la cadera a 0,8, desde 1,3), dentro de los topes de las articulaciones. Desde el 26 dic `DANNY_SELF_COLLISION=1` también lo hace chocar, y
+  **la política sigue cumpliendo** (`training_getup_levantarse_g_choque_pierna_*.json`; el máximo que se atraviesa cualquier par baja a 7 mm):
+
+  | Tensión | Se levantan, boca abajo / arriba | No caen tras el relevo |
+  |---|---|---|
+  | 6,0 V | 98,4 % / 98,8 % | 99,6 % / 100 % |
+  | 6,6 V | 100 % / 100 % | 99,6 % / 99,6 % |
+  | 7,4 V | 100 % / 100 % | 100 % / 100 % |
+
+  Queda por mirar si ese golpe daña los servos o los cables. Las posturas de referencia de agacharse y de la patada no lo tienen: les sobran 7,7 mm o más.
 - **Sigue siendo rápida:** está de pie en unos 0,9 s (mediana) y casi todas las articulaciones llegan a 10–12 rad/s, la velocidad máxima del servo sin carga (11,5 a
   7,4 V). No venía de atravesarse. La primera prueba real, sujeta y con protección.
 - **La acción es relativa a la postura de pie:** ángulo = postura de pie + 0,3 × acción. Los ONNX anteriores al 26 dic son relativos a cero.
