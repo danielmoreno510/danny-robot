@@ -33,7 +33,7 @@ from mjlab.utils.noise import UniformNoiseCfg as Unoise
 from danny_training import mdp as danny_mdp
 from danny_training.commands import BiasedVelocityCommandCfg
 from danny_training.gait_clock import GaitClockCommandCfg
-from danny_training.robot import DANNY_ROBOT_CFG, FOOT_BODIES, FOOT_SITES, LEG_COLLISION, TRUNK_BODY
+from danny_training.robot import DANNY_ROBOT_CFG, FOOT_BODIES, FOOT_SITES, LEG_COLLISION, SELF_COLLISION, TRUNK_BODY
 
 FOOT_GEOMS = (r"^choque (left|right)_planta$",)
 
@@ -80,10 +80,11 @@ def danny_flat_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
     """Marcha de Danny sobre suelo plano, con aleatorización de la guía de entrenamiento."""
     cfg = make_velocity_env_cfg()
 
-    cfg.sim.njmax = 300
+    cfg.sim.njmax = 600 if SELF_COLLISION else 300
     cfg.sim.mujoco.ccd_iterations = 50
     cfg.sim.contact_sensor_maxmatch = 64
-    cfg.sim.nconmax = None
+    # Contactos por robot. Con el valor automático las medidas con pocos robots se quedaban cortas («narrowphase overflow») y perdían contactos.
+    cfg.sim.nconmax = 120
 
     cfg.scene.entities = {"robot": deepcopy(DANNY_ROBOT_CFG)}
     # mjlab suelta al robot desde 1 a 5 cm (pensado para un humanoide de 1,3 m); con 30 cm de altura eso es una caída de verdad. De 0 a 5 mm.

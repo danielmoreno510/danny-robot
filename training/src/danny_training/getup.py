@@ -34,6 +34,8 @@ START_JOINT_NOISE_RAD = 0.05
 # Peso de la recompensa de pose de pie (v1: 2). `levantarse_b` acababa más agachado (pelvis a 0,135-0,146 m, de pie 0,169) y la política de marcha se caía al tomar el relevo.
 POSE_STAND_WEIGHT = float(os.environ.get("DANNY_GETUP_POSE_WEIGHT", "2.0"))
 ASSIST = os.environ.get("DANNY_GETUP_ASSIST", "0") == "1"
+# Para reanudar una corrida cortada sin que la ayuda vuelva a empezar: se cuenta desde la iteración 0 del punto de control.
+ASSIST_FROM_ZERO = os.environ.get("DANNY_GETUP_ASSIST_FROM_ZERO", "0") == "1"
 ASSIST_FRACTION = 0.8
 ASSIST_HOLD_ITERATIONS = 500
 ASSIST_END_ITERATIONS = 2500
@@ -138,7 +140,7 @@ def reset_from_lie_end(env: ManagerBasedRlEnv, env_ids: torch.Tensor | None, sta
 def assist_lift(env: ManagerBasedRlEnv, env_ids: torch.Tensor | None, asset_cfg: SceneEntityCfg) -> None:
   """Empuja la pelvis hacia arriba con una fracción del peso: constante hasta ASSIST_HOLD_ITERATIONS y lineal hasta 0 en ASSIST_END_ITERATIONS."""
   # Al reanudar un entrenamiento el contador de pasos continúa desde el punto de control: la ayuda se cuenta desde el primer paso de esta corrida.
-  start = env.extras.setdefault("_assist_start_step", env.common_step_counter)
+  start = env.extras.setdefault("_assist_start_step", 0 if ASSIST_FROM_ZERO else env.common_step_counter)
   iteration = (env.common_step_counter - start) / STEPS_PER_ITERATION
   fade = min(1.0, max(0.0, (ASSIST_END_ITERATIONS - iteration) / (ASSIST_END_ITERATIONS - ASSIST_HOLD_ITERATIONS)))
   forces = torch.zeros(env.num_envs, len(asset_cfg.body_ids), 3, device=env.device)
@@ -202,7 +204,7 @@ def pose_stand(env: ManagerBasedRlEnv, std: float, asset_cfg: SceneEntityCfg) ->
 
 
 def action_out_of_range_l1(env: ManagerBasedRlEnv) -> torch.Tensor:
-  """Suma, en rad, de lo que el objetivo sin recortar (defecto + acción cruda) sale del rango recortado de cada articulación (L1).
+  """Suma, en rad, de lo que el objetivo sin recortar (defecto + escala × acción cruda) sale del rango recortado de cada articulación (L1).
 
   El recorte de `soft_limit_clip` deja a la política sin señal en las articulaciones cuya acción media queda fuera del rango (corridas 1 a 6: la
   recompensa de pose no podía moverlas). Este castigo crece con la distancia, así que da pendiente aunque toda la muestra caiga recortada.
@@ -213,13 +215,18 @@ def action_out_of_range_l1(env: ManagerBasedRlEnv) -> torch.Tensor:
     clip = soft_limit_clip()
     cache["low"] = torch.tensor([clip[name][0] for name in robot.joint_names], device=env.device)
     cache["high"] = torch.tensor([clip[name][1] for name in robot.joint_names], device=env.device)
-  target = robot.data.default_joint_pos + env.action_manager.action
+  target = robot.data.default_joint_pos + env.cfg.actions["joint_pos"].scale * env.action_manager.action
   return ((target - cache["high"]).clamp(min=0.0) + (cache["low"] - target).clamp(min=0.0)).sum(dim=1)
 
 
 def servo_torque_excess_when_up(env: ManagerBasedRlEnv, threshold: float, asset_cfg: SceneEntityCfg, pelvis_cfg: SceneEntityCfg) -> torch.Tensor:
   """Como `servo_torque_excess` en todas las articulaciones, pero solo con la pelvis sobre 0,20 m: levantarse puede exigir picos, quedarse de pie no."""
   return danny_mdp.servo_torque_excess(env, threshold, asset_cfg) * (_pelvis_z(env, pelvis_cfg) > STOOD_PELVIS_M).float()
+
+
+def leg_torque_when_up(env: ManagerBasedRlEnv, limit_nm: float, asset_cfg: SceneEntityCfg, pelvis_cfg: SceneEntityCfg) -> torch.Tensor:
+  """Par de las piernas sobre `limit_nm`, al cuadrado, solo de pie. Sin él, levantarse_d se quedaba con una cadera yaw empujando 0,55 N·m sin parar."""
+  return danny_mdp.leg_torque_excess(env, limit_nm, asset_cfg) * (_pelvis_z(env, pelvis_cfg) > STOOD_PELVIS_M).float()
 
 
 class getup_progress:
@@ -285,6 +292,13 @@ def danny_getup_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
     ),
     "stand_still": RewardTermCfg(func=stand_still, weight=2.0, params={"std": 0.3, "asset_cfg": pelvis}),
     "pose_stand": RewardTermCfg(func=pose_stand, weight=POSE_STAND_WEIGHT, params={"std": 2.0, "asset_cfg": pelvis}),
+    # La anterior orienta de lejos; esta distingue entre posturas ya cercanas a la de pie.
+    "pose_stand_fine": RewardTermCfg(func=pose_stand, weight=2.0, params={"std": 0.7, "asset_cfg": pelvis}),
+    "leg_torque_when_up": RewardTermCfg(
+      func=leg_torque_when_up,
+      weight=-40.0,
+      params={"limit_nm": 0.35, "asset_cfg": SceneEntityCfg("robot", joint_names=(r".*hip.*", r".*knee.*", r".*ankle.*")), "pelvis_cfg": pelvis},
+    ),
     "action_out_of_range": RewardTermCfg(func=action_out_of_range_l1, weight=-0.035),
     "dof_pos_limits": RewardTermCfg(func=velocity_mdp.joint_pos_limits, weight=-1.0),
     "action_rate_l2": RewardTermCfg(func=velocity_mdp.action_rate_l2, weight=-0.1),

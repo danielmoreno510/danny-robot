@@ -1,0 +1,48 @@
+{
+  "checkpoint": "policies\\marcha_nueva_relevo_model_27987.pt",
+  "vin_v": 6.0,
+  "forward_m_s": 0.117,
+  "robots_per_case": 128,
+  "mass_kg": 0.8109,
+  "self_collision": true,
+  "fallen_before_push": 0,
+  "criteria": {
+    "impulse_n_s": 0.32,
+    "fraction_min": 0.95
+  },
+  "fraction_recovered_by_impulse_n_s": {
+    "adelante": {
+      "0.0": 1.0,
+      "0.11": 1.0,
+      "0.22": 0.9531,
+      "0.32": 0.4141,
+      "0.45": 0.0156,
+      "0.6": 0.0078
+    },
+    "izquierda": {
+      "0.0": 1.0,
+      "0.11": 1.0,
+      "0.22": 1.0,
+      "0.32": 0.6562,
+      "0.45": 0.0,
+      "0.6": 0.0
+    },
+    "atras": {
+      "0.0": 1.0,
+      "0.11": 1.0,
+      "0.22": 1.0,
+      "0.32": 1.0,
+      "0.45": 0.5938,
+      "0.6": 0.0078
+    },
+    "derecha": {
+      "0.0": 1.0,
+      "0.11": 1.0,
+      "0.22": 0.8125,
+      "0.32": 0.2344,
+      "0.45": 0.0,
+      "0.6": 0.0
+    }
+  },
+  "passes": false
+}

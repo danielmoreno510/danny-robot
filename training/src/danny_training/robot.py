@@ -127,7 +127,8 @@ def _stand_height() -> float:
 
 DANNY_STAND_FRAME = EntityCfg.InitialStateCfg(
     pos=(0.0, 0.0, _stand_height()),
-    joint_pos={".*": 0.0, **STAND_JOINTS},
+    # mjlab usa el primer patrón que encaja: el general va el último. Hasta el 26 dic 2026 iba el primero y la postura de pie quedaba a cero.
+    joint_pos={**STAND_JOINTS, ".*": 0.0},
     joint_vel={".*": 0.0},
 )
 
@@ -141,10 +142,26 @@ _LEFT_LEG = rf"^choque left_{_NOT_LEG}"
 _RIGHT_LEG = rf"^choque right_{_NOT_LEG}"
 _FRICTION = {r"^choque (left|right)_planta$": (1.0,)}
 
+# Con DANNY_SELF_COLLISION=1 chocan además los brazos con las piernas, el tronco, la cabeza y el otro brazo, y las piernas con el tronco y la cabeza
+# (incluye el choque entre piernas). Sin eso `levantarse_b` se quedaba de pie con el brazo izquierdo dentro del muslo (documentation/getup-training.md).
+# MuJoCo ya descarta los eslabones vecinos. Bits añadidos: 8 = brazo izquierdo, 16 = tronco y cabeza, 32 = brazo derecho.
+SELF_COLLISION = os.environ.get("DANNY_SELF_COLLISION", "0") == "1"
+_LEFT_ARM = r"^choque left_(shoulder_pitch placa|shoulder_roll|barra)"
+_RIGHT_ARM = r"^choque right_(shoulder_pitch placa|shoulder_roll|barra)"
+_TRUNK = r"^choque (carcasa|cabeza|neck_yaw|(left|right)_(hip_yaw|shoulder_pitch) caja)"
+if SELF_COLLISION:
+    _CONTYPE = {_LEFT_LEG: 1 | 2, _RIGHT_LEG: 1 | 4, _LEFT_ARM: 1 | 8, _RIGHT_ARM: 1 | 32, _TRUNK: 1 | 16}
+    _CONAFFINITY = {_LEFT_LEG: 4, _RIGHT_LEG: 2, _LEFT_ARM: 2 | 4 | 16, _RIGHT_ARM: 2 | 4 | 8 | 16, _TRUNK: 2 | 4}
+elif LEG_COLLISION:
+    _CONTYPE = {_LEFT_LEG: 3, _RIGHT_LEG: 5, r"^choque .*": 1}
+    _CONAFFINITY = {_LEFT_LEG: 4, _RIGHT_LEG: 2, r"^choque .*": 0}
+else:
+    _CONTYPE, _CONAFFINITY = 1, 0
+
 DANNY_COLLISION = CollisionCfg(
     geom_names_expr=(r"^choque .*",),
-    contype={_LEFT_LEG: 3, _RIGHT_LEG: 5, r"^choque .*": 1} if LEG_COLLISION else 1,
-    conaffinity={_LEFT_LEG: 4, _RIGHT_LEG: 2, r"^choque .*": 0} if LEG_COLLISION else 0,
+    contype=_CONTYPE,
+    conaffinity=_CONAFFINITY,
     condim=3,
     priority=1,
     friction=_FRICTION,

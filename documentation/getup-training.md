@@ -8,6 +8,77 @@ Solo en simulación; nada se ha probado en el robot real. Tarea `Mjlab-GetUp-Dan
 - Adaptado al modelo de v2: sitio `pelvis` a la altura de las caderas (`robot.py`), pelvis de pie a 0,169 m (en la v1, 0,228 m), umbrales de altura de la v1 reescalados con ese cociente (de pie 0,148 m, avance 0,111 m, levantado 0,074 m), alturas de partida tumbado calculadas con las cajas de choque, masa 0,811 kg. Se quitó la penalización de pares de eslabones (en v2 el modelo no los define): **no hay choque entre brazos, piernas y tronco en la simulación**, así que la política puede apoyarse atravesando piezas; no se ha comprobado.
 - `training/scripts/measure_getup.py` (mide), `record_getup_video.py` (vídeos), `export_policy_onnx.py` y `verify_policy_onnx.py` con `--task Mjlab-GetUp-Danny`.
 
+## Candidata de M2: `levantarse_g` (26 dic 2026)
+
+`training/policies/levantarse_g_model_4998.pt`, ONNX en `policies/levantarse_g.onnx` (60 observaciones, 17 acciones; error máximo frente a PyTorch 3.3e-06,
+`results/training_onnx_levantarse_g.json`), vídeos en `results/videos/levantarse_g_boca_{abajo,arriba}.mp4`. **Cumple todo el criterio en simulación**, con el choque
+completo del cuerpo, la aleatorización de la etapa 3 y 256 robots por caso (`results/training_getup_levantarse_g_*.json`), pasando a la marcha
+`marcha_nueva_relevo_postura`:
+
+| Tensión | Se levantan, boca abajo / arriba | No caen en los 5 s tras el relevo |
+|---|---|---|
+| 6,0 V | 98,0 % / 98,4 % | 99,2 % / 100 % |
+| 6,6 V | 100 % / 100 % | 100 % / 99,6 % |
+| 7,4 V | 100 % / 100 % | 100 % / 100 % |
+
+- **Postura** (mediana de 32 robots, 7,4 V): rodillas a 1,16 y 1,19 rad (de pie, 1,15), todas las articulaciones de las piernas a 0,1 rad o menos de la postura de pie
+  y par de 0,16 N·m como mucho.
+- **Atravesar piezas:** más de 5 mm en el 0,3 % de los pasos, ninguno de pie (`training_getup_interference_levantarse_g_7.4V.json`, 16 robots, 5 s).
+
+Lo que hay que saber antes de probarla en el robot:
+
+- **La simulación no hace chocar las piezas de una misma pierna.** Al subir, la cadera y el tobillo de la pierna izquierda llegan a solaparse 13 mm un instante. Son
+  cajas de choque, mayores que las piezas, pero hay que comprobarlo en el CAD o a mano antes de usarla.
+- **Sigue siendo rápida:** está de pie en unos 0,9 s (mediana) y casi todas las articulaciones llegan a 10–12 rad/s, la velocidad máxima del servo sin carga (11,5 a
+  7,4 V). No venía de atravesarse. La primera prueba real, sujeta y con protección.
+- **La acción es relativa a la postura de pie:** ángulo = postura de pie + 0,3 × acción. Los ONNX anteriores al 26 dic son relativos a cero.
+- Aguante medido solo 5 s y nada probado en el robot real, donde M2 pide 8 de 10 intentos.
+
+Cómo se entrenó: `levantarse_f` y `levantarse_g` en la tabla de corridas y los comandos al final.
+
+## `levantarse_b` queda retirada: atraviesa sus propias piezas (26 dic 2026)
+
+La simulación solo hacía chocar al robot con el suelo. `scripts/measure_getup_interference.py` calcula después la distancia entre todas las cajas de choque de
+eslabones no vecinos, y sale que `levantarse_b` (16 robots, 7,4 V, 5 s; `results/training_getup_interference_levantarse_b_7.4V.json`):
+
+- **De pie**, tiene el brazo izquierdo metido de 5 a 10 mm en el muslo: algún par pasa de 5 mm en el 89 % de los pasos.
+- **Al subir**, las piernas se atraviesan hasta 23 mm (22 % de los pasos con más de 5 mm).
+- Ningún par se solapa por diseño (articulaciones a cero ni de pie), así que lo hace la política. Los servos van a su velocidad máxima (unos 11 rad/s).
+
+Con el choque completo del cuerpo (`DANNY_SELF_COLLISION=1`, brazos, piernas, tronco y cabeza; 128 robots, 7,4 V;
+`results/training_getup_levantarse_b_con_choque_*.json`) **solo se levanta el 46 % boca abajo y el 12 % boca arriba**, no el 100 %. Todas las cifras de
+`levantarse_a`, `_b` y `_c` de este documento son sin ese choque y **no valen para el robot real**, y los estados finales con que se entrenó la marcha `relevo`
+salen de `levantarse_b`: hay que repetirlos con la política nueva. La marcha no depende de esto: con el choque completo, `relevo` va a 0,1117 m/s adelante y `y`
+a 0,1102 (`results/training_movements_marcha_nueva_{relevo,y}_con_choque_7.4V.json`). Desde ahora levantarse se entrena y se mide siempre con el choque completo.
+
+Además, `nconmax` se fija en 120: con el valor automático las medidas con pocos robots avisaban de «narrowphase overflow» y perdían contactos. Los
+entrenamientos no daban ese aviso. **No se han repetido las medidas de aguante anteriores**, que podrían cambiar.
+
+## `levantarse_d` no atraviesa piezas, pero acaba en mala postura (26 dic 2026)
+
+Con el choque completo, a 6, 6,6 y 7,4 V, 256 robots por caso (`results/training_getup_levantarse_d_*.json`):
+
+| Tensión | Se levantan, boca abajo / arriba | No caen tras el relevo a `relevo` |
+|---|---|---|
+| 6,0 V | 99,2 % / 99,2 % | **94,1 % / 93,3 %** (no llega al 95 %) |
+| 6,6 V | 100 % / 100 % | 96,1 % / 98,0 % |
+| 7,4 V | 100 % / 100 % | 98,4 % / 98,0 % |
+
+- **Atravesar piezas:** más de 5 mm en el 0,15 % de los pasos, 6 mm como máximo (`training_getup_interference_levantarse_d_7.4V.json`). Sigue subiendo en
+  cerca de 1 s, así que la rapidez no venía solo de atravesarse.
+- **El fallo a 6 V es del relevo:** sin cambiar a la marcha no cae ninguno (`training_getup_levantarse_d_sin_relevo_*`).
+- **Postura:** acaba con las rodillas casi rectas (0,1 rad), las caderas roll a 0,5–0,6 rad (tope 0,6) y la cadera yaw izquierda empujando 0,55 N·m sin parar
+  (mediana de 32 robots a 7,4 V). En el robot real calentaría ese servo. **Por eso y por el relevo no es candidata.**
+
+**Causa, y afecta a todas las políticas de la v2:** la postura de pie nunca se aplicaba. `robot.py` pedía rodillas a 1,15 rad, pero mjlab usa el primer patrón que encaja y el general (`.*`: 0) iba
+delante: la postura de partida, el centro de las acciones y la postura premiada eran con las **piernas rectas**.
+Corregido el 26 dic. Además, el castigo `action_out_of_range` no aplicaba la escala de acción (0,3) y también se ha corregido. Las políticas anteriores se
+convierten con `training/scripts/convert_policy_stand_pose.py`, que solo desplaza las posiciones observadas y las acciones: dan lo mismo dentro del ruido. **Los
+puntos de control y ONNX anteriores sin convertir (los de nombre sin `_postura`) no valen con el código actual.**
+
+**Criterio añadido el 26 dic, antes de medir ninguna política con la postura corregida:** además de lo anterior, de pie a 7,4 V la mediana de cada articulación de las piernas queda a 0,3 rad o
+menos de la postura de pie y su par a 0,40 N·m o menos (el límite que ya usa la marcha).
+
 ## Criterio cambiado después de medir (23 dic 2026)
 
 El criterio de abajo incluía el relevo a la marcha `y`. Con él, `levantarse_a`, `_b` y `_c` no cumplen (a 6 V solo el 73–84 % no cae). Con `--no-switch` (la propia política de levantarse sola 5 s) las tres aguantan el 100 % de pie, así que lo que cae es el relevo a `y`. **Criterio sin relevo, fijado después de ver esas cifras** (puede estar sesgado a favor de `levantarse_b`): al menos el 95 % se levantan y al menos el 95 % aguantan de pie 5 s solas, a 6, 6,6 y 7,4 V y en ambos inicios. `levantarse_b` cumple (tabla de abajo). El relevo a la marcha queda como problema abierto.
@@ -21,8 +92,12 @@ Con la aleatorización completa y sin ayuda: al menos el 95 % de los robots se l
 | Corrida | Qué es | Resultado |
 |---|---|---|
 | `levantarse_a` | Desde cero, solo boca abajo, con ayuda vertical, etapa 1 de aleatorización, 3 000 its (`training/policies/levantarse_a_model_2999.pt`, `levantarse_a.onnx` verificado, error 5,7e-6) | **Cumple a 6,6 y 7,4 V, no a 6 V.** Ver abajo. |
-| `levantarse_b` | Desde `levantarse_a`, sin ayuda, mitad y mitad, etapa 3 (fuerza del servo del 70 al 100 %), 3 000 its (`training/policies/levantarse_b_model_5998.pt`) | **Candidata de M2 (23 dic 2026)** con el criterio sin relevo: se levanta el 100 % y aguanta de pie el 100 % en las seis condiciones. Con el relevo a la marcha `y` solo el 82–94 % no cae (ver abajo). `training/policies/levantarse_b_model_5998.pt`, `policies/levantarse_b.onnx` (60 observaciones, 17 acciones; error frente a PyTorch 3,3e-6), vídeos `results/videos/levantarse_b_boca_{abajo,arriba}.mp4`. |
+| `levantarse_b` (ficheros solo en el historial de Git, como los de `_a` y `_c`) | Desde `levantarse_a`, sin ayuda, mitad y mitad, etapa 3 (fuerza del servo del 70 al 100 %), 3 000 its (`training/policies/levantarse_b_model_5998.pt`) | **Retirada el 26 dic (atraviesa piezas, ver arriba).** Fue candidata de M2 (23 dic 2026) con el criterio sin relevo: se levanta el 100 % y aguanta de pie el 100 % en las seis condiciones. Con el relevo a la marcha `y` solo el 82–94 % no cae (ver abajo). `training/policies/levantarse_b_model_5998.pt`, `policies/levantarse_b.onnx` (60 observaciones, 17 acciones; error frente a PyTorch 3,3e-6), vídeos `results/videos/levantarse_b_boca_{abajo,arriba}.mp4`. |
 | `levantarse_c` | Desde `levantarse_b`, pose de pie con peso 6 en vez de 2 (`DANNY_GETUP_POSE_WEIGHT=6`), 2 000 its (`training/policies/levantarse_c_model_7997.pt`) | **Peor que `b` tras el relevo** (73–96 % sin caer; se levanta el 98–100 %). No es candidata. Ver abajo. |
+| `levantarse_d` | Desde `levantarse_b`, con el choque completo del cuerpo (`DANNY_SELF_COLLISION=1`), etapa 3, mitad y mitad, 3 000 its | No cumple: relevo a 6 V y mala postura (ver arriba) |
+| `levantarse_e` | `levantarse_d` convertida, con la postura de pie corregida y su peso a 4 (`DANNY_GETUP_POSE_WEIGHT=4`), 2 000 its | Parada en la 1 300: seguía en la mala postura (rodillas a 0,11 rad, cadera yaw a 0,54 N·m). Partir de la política vieja la deja atascada |
+| `levantarse_f` | Desde cero con la postura corregida: ayuda vertical (cae a 0 en 2 500 its), mitad y mitad, etapa 1, 3 000 its; premio de postura más fino y castigo del par de las piernas de pie sobre 0,35 N·m | Acaba en la postura de pie (rodillas a 1,11 y 1,14 rad). No se midió con el criterio |
+| `levantarse_g` | `levantarse_f` sin ayuda, etapa 3, 2 000 its | **Candidata de M2: cumple todo** (ver arriba) |
 
 ### `levantarse_a` (23 dic 2026, 256 robots, etapa 3 al medir; `results/training_getup_levantarse_a_*.json`)
 
@@ -97,7 +172,10 @@ Comando: `scripts/measure_getup.py --checkpoint policies/levantarse_b_model_5998
 ## Cómo repetirlo (desde `training/`)
 
 ```
-DANNY_DR_STAGE=1 DANNY_PRONE_FRACTION=1.0 DANNY_GETUP_ASSIST=1 .venv/Scripts/train.exe Mjlab-GetUp-Danny --env.scene.num-envs 4096 --agent.max-iterations 3000 --agent.run-name levantarse_a
-.venv/Scripts/python.exe scripts/measure_getup.py --checkpoint policies/levantarse_a_model_2999.pt --name levantarse_a_boca_abajo_7.4V --vin 7.4 [--prone-fraction 0.0]
-.venv/Scripts/python.exe scripts/record_getup_video.py --checkpoint policies/levantarse_a_model_2999.pt --name levantarse_a --vin 7.4
+export PYTHONUTF8=1 DANNY_SELF_COLLISION=1
+DANNY_DR_STAGE=1 DANNY_PRONE_FRACTION=0.5 DANNY_GETUP_POSE_WEIGHT=4 DANNY_GETUP_ASSIST=1 .venv/Scripts/train.exe Mjlab-GetUp-Danny --env.scene.num-envs 4096 --agent.max-iterations 3000 --agent.run-name levantarse_f
+DANNY_DR_STAGE=3 DANNY_PRONE_FRACTION=0.5 DANNY_GETUP_POSE_WEIGHT=4 .venv/Scripts/train.exe Mjlab-GetUp-Danny --env.scene.num-envs 4096 --agent.max-iterations 2000 --agent.resume True --agent.load-run <carpeta de levantarse_f> --agent.load-checkpoint model_2999.pt --agent.run-name levantarse_g
+.venv/Scripts/python.exe scripts/measure_getup.py --checkpoint policies/levantarse_g_model_4998.pt --walk-checkpoint policies/marcha_nueva_relevo_postura.pt --name levantarse_g_boca_abajo_7.4V --vin 7.4 [--prone-fraction 0]
+.venv/Scripts/python.exe scripts/measure_getup_interference.py --checkpoint policies/levantarse_g_model_4998.pt --name levantarse_g --vin 7.4 --num-envs 16 --seconds 5
+.venv/Scripts/python.exe scripts/record_getup_video.py --checkpoint policies/levantarse_g_model_4998.pt --name levantarse_g --vin 7.4
 ```

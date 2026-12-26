@@ -3,6 +3,11 @@
 Estado del paso 7.2 del [ROADMAP](../ROADMAP.md), a 21 de diciembre de 2026. Todo se entrenó y se midió en simulación, en una RTX 3080 Ti con
 mjlab y RSL-RL (PPO), con el modelo `model/danny.xml` y el servo con el modelo BAM. **Nada se ha probado en el robot real y M1 no está cerrado.**
 
+**Aviso (26 dic 2026):** en todas las corridas de este documento la postura de pie nunca se aplicaba. `robot.py` pedía rodillas a 1,15 rad, pero mjlab usa el primer patrón que encaja y el general (`.*`: 0) iba
+delante: la postura de partida, el centro de las acciones y la postura premiada eran con las **piernas rectas**
+(corregido; detalle en [getup-training.md](getup-training.md)). Puede ser la causa de que la marcha no aprenda la lateral ni el giro, **sin comprobar**: lo
+dirá `marcha_postura_a`, desde cero con la postura corregida, en cola.
+
 ## Dónde está el código
 
 Todo en `training/`. Los puntos de control de `training/logs/` no se versionan; las políticas que importan, `h` (modelo 5997), `k` (modelo 8995, mejor velocidad y aguante pero **cruza los pies**) y `p` (modelo 14992), `r` (modelo 16991) y `s` (modelo 18990, el candidato sin cruce), están en `training/policies/` (5 MB cada una). No hay vídeos: no se ha grabado ninguno.
@@ -217,6 +222,7 @@ Cada política que se da por candidata de una etapa se entrega con lo mismo que 
 ```
 
 - `marcha_nueva_y` (24 dic 2026): `policies/marcha_nueva_y.onnx` (62 observaciones, 17 acciones; el ONNX saca la acción cruda y hay que multiplicarla por la escala 0,3), error máximo frente a PyTorch 5,7e-6 (`results/training_onnx_marcha_nueva_y.json`, cumple 1e-4); vídeos de 8 s a 7,4 V, sin empujones, en `results/videos/marcha_nueva_y_{adelante,atras,lateral_izquierda,giro_izquierda,quieto}.mp4` (0,07 a 0,17 MB cada uno). No se ha mirado el vídeo entero, solo un fotograma de `adelante` (el robot se ve de pie y en marcha). La política `y` no es la candidata final: lateral y giro no cumplen M1.
+- **`marcha_nueva_relevo`, ONNX rehecho el 26 dic** desde `training/policies/marcha_nueva_relevo_postura.pt`, la misma política convertida a la postura de pie corregida (error 5.2e-06). Ángulo = postura de pie + 0,3 × acción. Los demás ONNX de marcha siguen siendo relativos a cero.
 - `marcha_nueva_relevo` (24 dic 2026): `policies/marcha_nueva_relevo.onnx` (62 observaciones, 17 acciones; sale la acción cruda, multiplicar por 0,3), error máximo frente a PyTorch 4,3e-6 (`results/training_onnx_marcha_nueva_relevo.json`); vídeos de 8 s a 7,4 V en `results/videos/marcha_nueva_relevo_{adelante,atras,lateral_izquierda,giro_izquierda,quieto}.mp4`, sin mirar el vídeo entero. Comandos con las mismas variables `DANNY_*` que `y` más `DANNY_GETUP_END_STATES=D:/.../training/policies/estados_finales_levantarse_b.pt DANNY_GETUP_END_FRACTION=0.5` al entrenar (script `D:\Claude\marcha_nueva_r.sh`, fuera del repo).
 - Los scripts son los de la v1 portados, con las órdenes de M1 en el vídeo (0,117; −0,078; 0,03 m/s; 0,5 rad/s). Falta portar los de las demás etapas (agacharse, levantarse, sentarse, gestos) cuando se entrenen (pasos 7.3 y 7.4).
 

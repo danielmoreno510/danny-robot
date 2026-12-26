@@ -1,0 +1,283 @@
+{
+  "checkpoint": "policies\\levantarse_b_model_5998.pt",
+  "vin_v": 7.4,
+  "robots": 16,
+  "seconds": 5.0,
+  "pairs_checked": 1593,
+  "definition": "penetración = distancia negativa entre cajas de choque de eslabones no vecinos (mm); sin tocar los pies con el suelo",
+  "fraction_robot_steps_any_pair_over_5mm": 0.7685,
+  "fraction_rising_steps_over_5mm": 0.21544715447154472,
+  "fraction_standing_steps_over_5mm": 0.8936235438381361,
+  "max_penetration_rising_m": 0.023228822498914073,
+  "max_penetration_standing_m": 0.009648797359563803,
+  "structural_pairs_excluded": [],
+  "fraction_robots_with_any_over_5mm": 1.0,
+  "max_penetration_m": 0.023228822498914073,
+  "seconds_to_first_stood_median": 0.9500000000000001,
+  "seconds_to_first_stood_min": 0.62,
+  "seconds_to_first_stood_max": 1.28,
+  "pelvis_z_at_1s_median_m": 0.14523205906152725,
+  "top_pairs": [
+    {
+      "pair": [
+        "choque left_knee caja",
+        "choque right_knee caja"
+      ],
+      "max_penetration_m": 0.0232,
+      "fraction_robot_steps_over_5mm": 0.009
+    },
+    {
+      "pair": [
+        "choque left_planta",
+        "choque right_ankle_roll caja"
+      ],
+      "max_penetration_m": 0.0195,
+      "fraction_robot_steps_over_5mm": 0.004
+    },
+    {
+      "pair": [
+        "choque left_ankle_roll caja",
+        "choque right_ankle_roll caja"
+      ],
+      "max_penetration_m": 0.0195,
+      "fraction_robot_steps_over_5mm": 0.002
+    },
+    {
+      "pair": [
+        "choque left_ankle_roll travesaño",
+        "choque right_ankle_roll caja"
+      ],
+      "max_penetration_m": 0.0191,
+      "fraction_robot_steps_over_5mm": 0.002
+    },
+    {
+      "pair": [
+        "choque left_ankle_pitch caja",
+        "choque right_planta"
+      ],
+      "max_penetration_m": 0.0187,
+      "fraction_robot_steps_over_5mm": 0.0035
+    },
+    {
+      "pair": [
+        "choque left_planta",
+        "choque right_planta"
+      ],
+      "max_penetration_m": 0.0185,
+      "fraction_robot_steps_over_5mm": 0.005
+    },
+    {
+      "pair": [
+        "choque left_hip_roll caja",
+        "choque right_hip_roll caja"
+      ],
+      "max_penetration_m": 0.018,
+      "fraction_robot_steps_over_5mm": 0.0135
+    },
+    {
+      "pair": [
+        "choque left_ankle_pitch caja",
+        "choque right_ankle_pitch brazo+"
+      ],
+      "max_penetration_m": 0.0168,
+      "fraction_robot_steps_over_5mm": 0.003
+    },
+    {
+      "pair": [
+        "choque left_ankle_roll caja",
+        "choque right_ankle_pitch caja"
+      ],
+      "max_penetration_m": 0.0158,
+      "fraction_robot_steps_over_5mm": 0.002
+    },
+    {
+      "pair": [
+        "choque left_knee caja",
+        "choque right_knee brazo+"
+      ],
+      "max_penetration_m": 0.0157,
+      "fraction_robot_steps_over_5mm": 0.0045
+    },
+    {
+      "pair": [
+        "choque left_ankle_pitch brazo-",
+        "choque right_ankle_pitch caja"
+      ],
+      "max_penetration_m": 0.0157,
+      "fraction_robot_steps_over_5mm": 0.0035
+    },
+    {
+      "pair": [
+        "choque left_knee brazo-",
+        "choque right_knee caja"
+      ],
+      "max_penetration_m": 0.0154,
+      "fraction_robot_steps_over_5mm": 0.005
+    },
+    {
+      "pair": [
+        "choque left_ankle_pitch caja",
+        "choque right_ankle_roll travesaño"
+      ],
+      "max_penetration_m": 0.0154,
+      "fraction_robot_steps_over_5mm": 0.001
+    },
+    {
+      "pair": [
+        "choque left_ankle_pitch caja",
+        "choque right_ankle_pitch caja"
+      ],
+      "max_penetration_m": 0.0152,
+      "fraction_robot_steps_over_5mm": 0.004
+    },
+    {
+      "pair": [
+        "choque left_ankle_roll brazo+",
+        "choque right_ankle_roll caja"
+      ],
+      "max_penetration_m": 0.0146,
+      "fraction_robot_steps_over_5mm": 0.001
+    }
+  ],
+  "most_frequent_pairs": [
+    {
+      "pair": [
+        "choque left_hip_pitch brazo+",
+        "choque left_barra del brazo"
+      ],
+      "max_penetration_m": 0.0096,
+      "fraction_robot_steps_over_5mm": 0.718
+    },
+    {
+      "pair": [
+        "choque left_hip_pitch travesaño",
+        "choque left_barra del brazo"
+      ],
+      "max_penetration_m": 0.0096,
+      "fraction_robot_steps_over_5mm": 0.7015
+    },
+    {
+      "pair": [
+        "choque left_knee caja",
+        "choque left_barra del brazo"
+      ],
+      "max_penetration_m": 0.0091,
+      "fraction_robot_steps_over_5mm": 0.4285
+    },
+    {
+      "pair": [
+        "choque right_knee caja",
+        "choque right_barra del brazo"
+      ],
+      "max_penetration_m": 0.0114,
+      "fraction_robot_steps_over_5mm": 0.097
+    },
+    {
+      "pair": [
+        "choque right_hip_pitch brazo-",
+        "choque right_barra del brazo"
+      ],
+      "max_penetration_m": 0.009,
+      "fraction_robot_steps_over_5mm": 0.0295
+    },
+    {
+      "pair": [
+        "choque right_hip_pitch travesaño",
+        "choque right_barra del brazo"
+      ],
+      "max_penetration_m": 0.009,
+      "fraction_robot_steps_over_5mm": 0.024
+    },
+    {
+      "pair": [
+        "choque left_hip_roll caja",
+        "choque right_hip_roll caja"
+      ],
+      "max_penetration_m": 0.018,
+      "fraction_robot_steps_over_5mm": 0.0135
+    },
+    {
+      "pair": [
+        "choque left_knee caja",
+        "choque right_knee caja"
+      ],
+      "max_penetration_m": 0.0232,
+      "fraction_robot_steps_over_5mm": 0.009
+    },
+    {
+      "pair": [
+        "choque left_planta",
+        "choque right_planta"
+      ],
+      "max_penetration_m": 0.0185,
+      "fraction_robot_steps_over_5mm": 0.005
+    },
+    {
+      "pair": [
+        "choque left_knee brazo-",
+        "choque right_knee caja"
+      ],
+      "max_penetration_m": 0.0154,
+      "fraction_robot_steps_over_5mm": 0.005
+    },
+    {
+      "pair": [
+        "choque left_knee caja",
+        "choque right_knee brazo+"
+      ],
+      "max_penetration_m": 0.0157,
+      "fraction_robot_steps_over_5mm": 0.0045
+    },
+    {
+      "pair": [
+        "choque left_knee caja",
+        "choque right_knee brazo-"
+      ],
+      "max_penetration_m": 0.0109,
+      "fraction_robot_steps_over_5mm": 0.0045
+    },
+    {
+      "pair": [
+        "choque left_planta",
+        "choque right_ankle_roll caja"
+      ],
+      "max_penetration_m": 0.0195,
+      "fraction_robot_steps_over_5mm": 0.004
+    },
+    {
+      "pair": [
+        "choque left_ankle_pitch caja",
+        "choque right_ankle_pitch caja"
+      ],
+      "max_penetration_m": 0.0152,
+      "fraction_robot_steps_over_5mm": 0.004
+    },
+    {
+      "pair": [
+        "choque left_ankle_pitch caja",
+        "choque right_planta"
+      ],
+      "max_penetration_m": 0.0187,
+      "fraction_robot_steps_over_5mm": 0.0035
+    }
+  ],
+  "peak_joint_speed_rad_s": {
+    "neck_yaw": 10.89,
+    "left_hip_yaw": 10.48,
+    "left_hip_roll": 12.1,
+    "left_hip_pitch": 12.59,
+    "left_knee": 3.22,
+    "left_ankle_pitch": 10.82,
+    "left_ankle_roll": 10.62,
+    "left_shoulder_pitch": 10.81,
+    "left_shoulder_roll": 10.96,
+    "right_hip_yaw": 11.68,
+    "right_hip_roll": 10.73,
+    "right_hip_pitch": 11.88,
+    "right_knee": 3.85,
+    "right_ankle_pitch": 11.14,
+    "right_ankle_roll": 10.67,
+    "right_shoulder_pitch": 11.22,
+    "right_shoulder_roll": 10.49
+  }
+}

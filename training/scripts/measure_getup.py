@@ -10,7 +10,7 @@ Saturación por articulación (par sobre el 90 % del bloqueo de la tensión de c
 3 s), fracción del tiempo, máximo del par respecto al bloqueo y tiempo seguido más largo; y durante la ventana de 3 s de pie.
 
 Uso (desde training/):
-    .venv/Scripts/python.exe scripts/measure_getup.py --checkpoint policies/levantarse_a_model_2999.pt --name levantarse_a_boca_abajo_7.4V --vin 7.4
+    .venv/Scripts/python.exe scripts/measure_getup.py --checkpoint policies/levantarse_g_model_4998.pt --name levantarse_g_boca_abajo_7.4V --vin 7.4
 
 Sin las variables DANNY_* de la marcha (la política de levantarse se entrena sin ellas); la de marcha solo aporta sus observaciones y acciones.
 """
@@ -30,7 +30,7 @@ from danny_training import getup
 from danny_training.actuator import FrictionDRBamActuator, stall_torque_nm
 
 GETUP_TASK = "Mjlab-GetUp-Danny"
-WALK_CHECKPOINT = Path("policies/marcha_nueva_y_model_24989.pt")
+WALK_CHECKPOINT = Path("policies/marcha_nueva_relevo_postura.pt")
 WINDOW_S, AFTER_S, SPEED_MAX, SATURATED = 3.0, 5.0, 0.05, 0.9
 FALL_TILT_RAD = math.radians(70.0)
 

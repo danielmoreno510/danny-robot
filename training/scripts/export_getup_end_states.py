@@ -6,7 +6,7 @@ instante se guardan articulaciones, velocidades de articulación, altura de la r
 en parte de esos estados (`DANNY_GETUP_END_STATES`), para que el relevo no la pille en una postura que no ha visto.
 
 Uso (desde training/, sin variables DANNY_* de marcha):
-    .venv/Scripts/python.exe scripts/export_getup_end_states.py --checkpoint policies/levantarse_b_model_5998.pt --output policies/estados_finales_levantarse_b.pt
+    .venv/Scripts/python.exe scripts/export_getup_end_states.py --checkpoint policies/levantarse_g_model_4998.pt --output policies/estados_finales_levantarse_g.pt
 """
 
 from __future__ import annotations

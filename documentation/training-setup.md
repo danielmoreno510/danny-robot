@@ -45,6 +45,11 @@ nvidia-smi
   secuencias fijas que lo hacen en el modelo ([robot-model.md](robot-model.md#levantarse-m2)); sirven de referencia o de postura de
   partida, no de política.
 
+**La GPU no se comparte con otro programa pesado.** El 26 dic 2026 un servidor de IA local se cargó en la GPU (7,8 GB) a mitad de un entrenamiento de 4 096
+robots (unos 3,5 GB): los dos se quedaron bloqueados, con la GPU al 100 % y sin avanzar ni dar error, hasta parar el entrenamiento. Si el registro deja de crecer,
+mira la memoria con `nvidia-smi`, corta el entrenamiento y reanúdalo con `--agent.resume True --agent.load-run <carpeta> --agent.load-checkpoint <modelo>`. Al
+reanudar levantarse con ayuda, añade `DANNY_GETUP_ASSIST_FROM_ZERO=1` para que la ayuda siga donde iba.
+
 **Terminado cuando:** un entrenamiento corto de `xgoduck_rl` con su propio robot corre sin errores en la GPU y se ve con `play`.
 Después se registra `model/danny.xml`.
 

@@ -3,7 +3,7 @@
 Un MP4 por inicio en `results/videos/`, de `--seconds` s (12 por defecto), a la tensión fija `--vin`.
 
 Uso (desde training/):
-  .venv/Scripts/python.exe scripts/record_getup_video.py --checkpoint policies/levantarse_a_model_2999.pt --name levantarse_a --vin 7.4
+  .venv/Scripts/python.exe scripts/record_getup_video.py --checkpoint policies/levantarse_g_model_4998.pt --name levantarse_g --vin 7.4
 """
 
 from __future__ import annotations
