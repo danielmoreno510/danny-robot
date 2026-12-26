@@ -63,7 +63,8 @@ def main() -> None:
       active = (torch.arange(geom.shape[0], device=device) < u.sim.data.nacon[0]) & (contact.dist < 0.0)
       first, second = torch.isin(geom[:, 0], floor), torch.isin(geom[:, 1], floor)
       other = torch.where(first, geom[:, 1], geom[:, 0])
-      other_floor[contact.worldid[active & (first | second) & ~torch.isin(other, soles)].long()] = True
+      if step >= int(WAIT_S / u.step_dt):  # antes, la caída de 1 mm al colocar el robot hace rozar la montura del pie.
+        other_floor[contact.worldid[active & (first | second) & ~torch.isin(other, soles)].long()] = True
       found = u.scene["feet_ground_contact"].data.found.reshape(n, -1)[:, :2] > 0
       heading = robot.data.heading_w
       offset = robot.data.site_pos_w[:, right] - robot.data.site_pos_w[:, left]

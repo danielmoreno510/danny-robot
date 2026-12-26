@@ -1,0 +1,26 @@
+{
+  "checkpoint": "policies\\patada_a_model_2999.pt",
+  "vin_v": 7.4,
+  "robots": 256,
+  "self_collision": true,
+  "criteria": {
+    "fraction_min": 0.95,
+    "reach_min_m": 0.06,
+    "tilt_max_rad": 0.2
+  },
+  "fraction_ok": 0.9805,
+  "passes": true,
+  "fraction_not_fallen": 1.0,
+  "fraction_kicking_foot_in_air": 1.0,
+  "fraction_only_soles_on_floor": 0.9805,
+  "fraction_both_feet_down_at_end": 1.0,
+  "reach_p5_median_m": [
+    0.1021,
+    0.1048
+  ],
+  "foot_speed_p5_median_m_s": [
+    0.6649,
+    0.7349
+  ],
+  "final_tilt_p95_rad": 0.0219
+}
