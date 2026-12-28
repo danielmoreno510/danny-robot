@@ -42,5 +42,5 @@ estabilidad ni viabilidad de motores, y no inviertas en animaciones a mano que s
 
 Arquitectura aprobada el 6 de diciembre de 2026 y servos colocados sin choques ([architecture.md](documentation/architecture.md)); fase
 4 de 8, CAD: piezas de la pierna, el tronco y el brazo hechas, con el recorrido de sus cables ([printed-parts.md](documentation/printed-parts.md)), y modelo de MuJoCo exportado, en el que M2 a M5 son posibles (paso 5.2, [robot-model.md](documentation/robot-model.md)). Es montable en el CAD, con su guía ([assembly.md](documentation/assembly.md), pasos 4.5 a 4.7); lo siguiente es imprimir la pieza de prueba (un muslo, paso 6.1) y después las piernas y el tronco. El entrenamiento, fase 7, lo hace un
-amigo del dueño en su computadora mientras el dueño monta (`documentation/training-setup.md`); en simulación ya cumplen caminar (M1), levantarse (M2), agacharse y la patada, y en los empujones falla un caso a 6 V; el estado está en `PROJECT_HANDOFF.md`. Pautas de diseño en
+amigo del dueño en su computadora mientras el dueño monta (`documentation/training-setup.md`); en simulación ya cumplen M1 a M5, sin probar en el robot real; el estado está en `PROJECT_HANDOFF.md`. Pautas de diseño en
 `documentation/design-guidelines.md`.

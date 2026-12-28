@@ -124,6 +124,18 @@ def leg_torque_excess(
   return absolute_torque_excess_penalty(asset.data.actuator_force[:, asset_cfg.joint_ids], limit_nm)
 
 
+def raised_arms_when_still(env: ManagerBasedRlEnv, command_name: str, asset_cfg: SceneEntityCfg = _DEFAULT_ASSET_CFG) -> torch.Tensor:
+  """Con orden cero, suma por entorno de lo que se apartan las articulaciones de `asset_cfg` de la postura de pie, en rad; andando vale 0.
+
+  El premio de postura de mjlab es una exponencial con 0,05 rad de tolerancia: con los brazos levantados ya vale 0 y no empuja a bajarlos, así que
+  `marcha_ciclo_c` se queda con ellos arriba (2,2 rad) al parar después de andar.
+  """
+  asset: Entity = env.scene[asset_cfg.name]
+  still = env.command_manager.get_command(command_name).abs().sum(dim=1) < 0.01
+  offset = asset.data.joint_pos[:, asset_cfg.joint_ids] - asset.data.default_joint_pos[:, asset_cfg.joint_ids]
+  return offset.abs().sum(dim=1) * still
+
+
 def knee_straight_penalty(
   env: ManagerBasedRlEnv,
   min_bend_rad: float,

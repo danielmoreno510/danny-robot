@@ -53,7 +53,7 @@ Fracción de robots que no cae, 128 por caso (`results/training_push_recovery_ma
   **87 % a la derecha**: sigue sin cumplir.
 - **La política es asimétrica.** Con la medida corregida, `marcha_lateral_d` aguanta andando 0,22 N·s el 97 % a la derecha y el 41 % a la izquierda; `marcha_empujones_a` (it 6950),
   98 y 62 %. El robot es simétrico, así que se entrena con una pérdida que pide lo mismo en espejo (`DANNY_MIRROR_LOSS=0.5`, `symmetry.py`).
-- **Siguiente:** arreglar el golpe hacia delante andando a 6 V, el único que falla en la candidata `marcha_ciclo_c` (ver abajo).
+- **Siguiente:** probarlo en el robot real; en simulación `marcha_brazos_b` cumple todos (ver al final).
 
 ## Resultado de `marcha_simetrica_a` (27 dic 2026): cumple de pie a 6 V; lo demás, no
 
@@ -163,7 +163,10 @@ Ciclo de paso de 0,40 s. 128 robots por caso, 0,22 N·s (0,15 hacia atrás)
 | Andando, 7,4 V | 100 % | 97 % | 100 % | 100 % | Sí |
 | Andando, 6 V | 100 % | **94 %** | 100 % | 98 % | No, por poco |
 
-## Resultado de `marcha_ciclo_c` con la orden corregida (28 dic 2026): solo falla un golpe, andando a 6 V
+## Resultado de `marcha_ciclo_c` con la orden corregida (28 dic 2026): falla andando a 6 V
+
+**Corrección del mismo día:** la tabla de abajo, con 128 robots, dice que solo falla un golpe. Con 256 fallan tres andando a 6 V; valen las cifras de la
+sección de `marcha_brazos_a`, al final.
 
 128 robots por caso, 0,22 N·s (0,15 hacia atrás). De pie la corrección no actúa, porque la orden es cero; andando, sí
 (`results/training_push_recovery_marcha_ciclo_c_quieto_{7.4,6.0}V.json` y `results/training_push_recovery_marcha_ciclo_c_corregida_andando_{7.4,6.0}V.json`).
@@ -175,3 +178,44 @@ La corrección está explicada en [walking-training.md](walking-training.md).
 | De pie, 6 V | 95,3 % | 100,0 % | 99,2 % | 100,0 % | Sí |
 | Andando, 7,4 V | 100,0 % | 100,0 % | 100,0 % | 99,2 % | Sí |
 | Andando, 6 V | **91,4 %** | 95,3 % | 100,0 % | 95,3 % | No |
+
+## `marcha_ciclo_d`: más empujón hacia delante al entrenar no lo arregla (28 dic 2026)
+
+1 500 its más desde `marcha_ciclo_c`, con empujones de avance de hasta ±0,33 m/s (antes ±0,27) y la orden corregida puesta. **Descartada**: 128 robots por caso, mismos golpes.
+
+| Caso | Adelante | Izquierda | Atrás | Derecha | Cumple |
+|---|---|---|---|---|---|
+| De pie, 7,4 V | 98,4 % | 100,0 % | 100,0 % | 100,0 % | Sí |
+| De pie, 6 V | **85,2 %** | 100,0 % | 100,0 % | 100,0 % | No |
+| Andando, 7,4 V | 100,0 % | 100,0 % | 100,0 % | 100,0 % | Sí |
+| Andando, 6 V | **93,8 %** | **93,0 %** | 100,0 % | 98,4 % | No |
+
+Además anda más despacio (ver [walking-training.md](walking-training.md)). Datos: `results/training_push_recovery_marcha_ciclo_d_{quieto,andando}_{7.4,6.0}V.json`.
+
+## `marcha_brazos_a` y `marcha_ciclo_c` a 6 V con 256 robots por caso (28 dic 2026)
+
+`marcha_brazos_a` son 1 500 its más desde `marcha_ciclo_c` para que no levante los brazos al parar. Con 128 robots las dos se parecían demasiado para decidir, así que se repitió con 256:
+
+| Caso, 6 V | Adelante | Izquierda | Atrás | Derecha | Cumple |
+|---|---|---|---|---|---|
+| `marcha_ciclo_c`, de pie | 98,4 % | 100,0 % | 100,0 % | 100,0 % | Sí |
+| `marcha_ciclo_c`, andando | **83,6 %** | **93,3 %** | 100,0 % | **92,2 %** | No |
+| `marcha_brazos_a`, de pie | **91,4 %** | 100,0 % | 98,4 % | 99,2 % | No |
+| `marcha_brazos_a`, andando | **89,1 %** | 97,3 % | 100,0 % | 97,3 % | No |
+
+Los brazos abajo mejoran los golpes andando y empeoran el de delante estando de pie. A 7,4 V, con 128 robots, `marcha_brazos_a` cumple todos (98,4 % el peor).
+Datos: `results/training_push_recovery_{marcha_ciclo_c_corregida,marcha_brazos_a}_{quieto,andando}_256_6.0V.json`.
+
+## `marcha_brazos_b` cumple todos los golpes a 7,4 y 6 V (28 dic 2026)
+
+1 500 its más desde `marcha_brazos_a`, entrenando entre 6 y 7 V (`DANNY_VIN_MAX=7.0`) en vez de entre 6 y 8,4 V. 256 robots por caso, con la orden corregida de avance por 1,05:
+
+| Caso | Adelante | Izquierda | Atrás | Derecha | Cumple |
+|---|---|---|---|---|---|
+| De pie, 7,4 V | 100,0 % | 100,0 % | 100,0 % | 100,0 % | Sí |
+| De pie, 6 V | 96,9 % | 100,0 % | 100,0 % | 100,0 % | Sí |
+| Andando, 7,4 V | 100,0 % | 100,0 % | 100,0 % | 99,6 % | Sí |
+| Andando, 6 V | 99,6 % | 98,8 % | 100,0 % | 96,9 % | Sí |
+
+Hacia atrás el criterio es 0,15 N·s; con 0,22 aguanta también, del 99,2 % al 100 %. Antes del golpe caen de 0 a 2 robots de 5 120; no se ha mirado por qué.
+Datos: `results/training_push_recovery_marcha_brazos_b_{quieto,andando}_256_{7.4,6.0}V.json`. A partir de aquí los golpes se miden con 256 robots por caso.

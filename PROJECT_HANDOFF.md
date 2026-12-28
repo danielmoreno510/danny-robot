@@ -40,14 +40,16 @@ Todo en simulación, en la rama `entrenamiento` (PR 2); nada se ha probado en el
 
 | Movimiento | Candidata | Estado |
 |---|---|---|
-| M1, caminar | `marcha_ciclo_c` | Cumple a 7,4 y 6 V ([walking-training.md](documentation/walking-training.md)). El robot debe corregir la orden y usar un ciclo de 0,40 s |
+| M1, caminar | `marcha_brazos_b` | Cumple a 7,4 y 6 V ([walking-training.md](documentation/walking-training.md)). El robot debe corregir la orden y usar un ciclo de 0,40 s |
 | M2, levantarse | `levantarse_g` | Cumple ([getup-training.md](documentation/getup-training.md)) |
 | M3, agacharse y sentarse en cuclillas | `cuclillas_a` | Cumple ([squat-training.md](documentation/squat-training.md)) |
 | M3, patada | `patada_a` | Cumple ([kick-training.md](documentation/kick-training.md)) |
-| M3, empujones | `marcha_ciclo_c` | Falla un caso: hacia delante, andando a 6 V, 91 % de 95 ([push-recovery.md](documentation/push-recovery.md)) |
-| M4, señalar, y M5, mirar | | Sin empezar |
+| M3, empujones | `marcha_brazos_b` | Cumple de pie y andando, a 7,4 y 6 V ([push-recovery.md](documentation/push-recovery.md)) |
+| Encadenar andar, cuclillas y patada | las tres | Cumple si el robot mezcla las dos políticas medio segundo al cambiar ([transitions.md](documentation/transitions.md)) |
+| M4, señalar, y M5, mirar | `marcha_brazos_b` parada, con brazo o cuello mandados aparte | Cumplen sin entrenar otra política ([point-and-look.md](documentation/point-and-look.md)) |
 
-**Lo siguiente:** arreglar ese empujón, comprobar los pasos entre marcha, cuclillas y patada, y después M4 y M5. Al entrenar en la computadora del amigo, usar 2 048 robots: con 4 096 no cabe en la tarjeta junto a su IA local.
+**Lo siguiente:** M1 a M5 cumplen en simulación; falta llevar las políticas al robot real. Lo que debe hacer su programa (corregir la orden, reloj de paso, mezclar políticas, esconder brazos y cuello) está en `training/src/danny_training/skills.py`
+y en los documentos de la tabla. Punto débil: la rodilla, con poco margen de par a 7,4 V. Al entrenar en la computadora del amigo, usar 2 048 robots: con 4 096 no cabe en la tarjeta junto a su IA local.
 
 ## Pendiente de decisión del dueño
 

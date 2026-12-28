@@ -37,7 +37,7 @@ from danny_training.robot import DANNY_ROBOT_CFG, FOOT_BODIES, FOOT_SITES, SELF_
 
 FOOT_GEOMS = (r"^choque (left|right)_planta$",)
 
-# Valores de `marcha_ciclo_c` (documentation/walking-training.md). Los que siguen en variables DANNY_* son los que se cambian de un entrenamiento a otro.
+# Valores de `marcha_brazos_b` (documentation/walking-training.md). Los que siguen en variables DANNY_* son los que se cambian de un entrenamiento a otro.
 FOOT_TARGET_HEIGHT_M = 0.01  # altura objetivo de la suela en el paso
 # Premio de velocidad: compara la orden con la velocidad media de un ciclo de paso (mdp.track_mean_linear_velocity y track_mean_yaw_rate).
 TRACK_LINEAR_STD = 0.02  # tolerancia estrecha, m/s
@@ -47,8 +47,8 @@ TRACK_YAW_WOBBLE_FACTOR = 0.1
 CMD_EXTREME_PROB = 0.8  # fracción de reinicios con un eje (avance, lateral o giro) a la orden máxima
 # Corrección de la orden que ve la política (avance, lateral, giro): anda algo más despacio de lo que se le pide, sobre todo de lado y con la batería baja.
 # Los premios y las medidas comparan siempre con la orden sin corregir. El robot debe aplicar la misma a la entrada "command". Las políticas de
-# marcha anteriores a `marcha_ciclo_c` no la llevan: se miden con DANNY_COMMAND_GAIN=1,1,1.
-COMMAND_GAIN = tuple(float(x) for x in os.environ.get("DANNY_COMMAND_GAIN", "1.1,1.3,1.15").split(","))
+# marcha anteriores a `marcha_ciclo_c` no la llevan: se miden con DANNY_COMMAND_GAIN=1,1,1; `marcha_ciclo_c`, con 1.1,1.3,1.15. Para entrenar, siempre 1,1,1: si no, la política aprende a deshacerla.
+COMMAND_GAIN = tuple(float(x) for x in os.environ.get("DANNY_COMMAND_GAIN", "1.05,1.3,1.15").split(","))
 # Duración del ciclo de paso (s). Hay que poner la misma al entrenar y al medir, porque la política ve el reloj: 0,6 en las anteriores a `marcha_ciclo_a`.
 GAIT_PERIOD_S = float(os.environ.get("DANNY_GAIT_PERIOD_S", "0.4"))
 SWING_FRACTION = 0.4  # fracción del ciclo que el reloj pide a cada pie en el aire; 0,5 = sin doble apoyo
@@ -58,6 +58,8 @@ LEG_TORQUE_WEIGHT = 40.0
 # Castigo de rodilla casi recta (ver mdp.knee_straight_penalty): flexión mínima en rad y peso. Estimaciones (E).
 KNEE_MIN_BEND_RAD = 0.5
 KNEE_STRAIGHT_WEIGHT = 5.0
+# Castigo por quedarse parado con brazos o cuello fuera de la postura de pie; 0 = sin él, como hasta `marcha_ciclo_d`.
+STILL_ARMS_WEIGHT = float(os.environ.get("DANNY_STILL_ARMS_WEIGHT", "0.5"))
 JOINT_LIMITS_WEIGHT = 5.0  # castigo por pasar del tope blando de recorrido (mjlab: 1)
 # Pies cruzados: k cruzaba las suelas en todos los movimientos (results/training_lateral_diagnosis_k_todos.json).
 FEET_CLEARANCE_WEIGHT = 0.2
@@ -270,6 +272,12 @@ def danny_flat_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
         weight=-KNEE_STRAIGHT_WEIGHT,
         params={"min_bend_rad": KNEE_MIN_BEND_RAD, "asset_cfg": SceneEntityCfg("robot", joint_names=(r".*knee.*",))},
     )
+    if STILL_ARMS_WEIGHT > 0:
+        cfg.rewards["raised_arms_when_still"] = RewardTermCfg(
+            func=danny_mdp.raised_arms_when_still,
+            weight=-STILL_ARMS_WEIGHT,
+            params={"command_name": "twist", "asset_cfg": SceneEntityCfg("robot", joint_names=(r".*shoulder.*", "neck_yaw"))},
+        )
     cfg.rewards["dof_pos_limits"].weight = -JOINT_LIMITS_WEIGHT
     # Caja de choque de la planta en model/danny.xml: 0,068 m de largo y 0,036 m de ancho.
     cfg.rewards["feet_lateral_clearance"] = RewardTermCfg(

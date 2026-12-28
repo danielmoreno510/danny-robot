@@ -3,45 +3,50 @@
 Estado del paso 7.2 del [ROADMAP](../ROADMAP.md), a 28 de diciembre de 2026. Todo se entrenó y se midió en simulación, en una RTX 3080 Ti con
 mjlab y RSL-RL (PPO), con el modelo `model/danny.xml` y el servo con el modelo BAM. **Nada se ha probado en el robot real y M1 no está cerrado.**
 
-## Candidata vigente: `marcha_ciclo_c` (28 dic 2026)
+## Candidata vigente: `marcha_brazos_b` (28 dic 2026)
 
-`training/policies/marcha_ciclo_c_model_16891.pt` y `policies/marcha_ciclo_c.onnx`. Sustituye a `marcha_nueva_relevo`. En simulación cumple **todos los movimientos de M1 a 7,4 y a 6 V**,
-con aleatorización completa y choque de todo el cuerpo. Órdenes: 0,117 / 0,078 / 0,03 m/s y 0,5 rad/s; 256 robots, 20 s, ninguna caída.
+`training/policies/marcha_brazos_b_model_19889.pt` y `policies/marcha_brazos_b.onnx`. Sustituye a `marcha_ciclo_c`, que al parar se quedaba con los brazos levantados y a 6 V no aguantaba tres de los golpes andando.
+En simulación cumple **todos los movimientos de M1 y todos los empujones, a 7,4 y a 6 V**, con aleatorización completa y choque de todo el cuerpo. Órdenes: 0,117 / 0,078 / 0,03 m/s y 0,5 rad/s; 256 robots, 20 s.
 
 | Movimiento | 7,4 V | 6 V | Cumple desde |
 |---|---|---|---|
-| Adelante | 0,1188 m/s | 0,1086 m/s | 0,1053 |
-| Atrás | 0,0797 m/s | 0,0742 m/s | 0,0702 |
-| Lateral izquierda / derecha | 0,0372 / 0,0330 m/s | 0,0298 / 0,0277 m/s | 0,027 |
-| Giro izquierda / derecha | 0,538 / 0,560 rad/s | 0,485 / 0,511 rad/s | 0,45 |
+| Adelante | 0,1257 m/s | 0,1137 m/s | 0,1053 |
+| Atrás | 0,0824 m/s | 0,0770 m/s | 0,0702 |
+| Lateral izquierda / derecha | 0,0363 / 0,0350 m/s | 0,0331 / 0,0320 m/s | 0,027 |
+| Giro izquierda / derecha | 0,564 / 0,553 rad/s | 0,527 / 0,516 rad/s | 0,45 |
+| Quieto, sin caer | 99,6 % | 100 % | 95 % |
 
 | Comprobación | 7,4 V | 6 V | Límite |
 |---|---|---|---|
-| Par de pierna, p99 del peor servo (adelante, rodilla izquierda) | **65 % del bloqueo, con 1 punto de margen** | 70 % | 66 % / 90 % |
-| Piernas que se atraviesan | 0 % de los pasos; lo más cerca, 2,2 mm (lateral derecha) | sin medir | menos del 1 % de pasos con más de 5 mm |
-| 60 s con empujones de 0,20 m/s, peor movimiento (adelante) | 99,2 % sin caer | 97,7 % | 95 % |
-| 300 s con empujones de 0,12 m/s | 100 % sin caer en los cinco movimientos | 100 % sin caer en los cinco movimientos | 95 % |
-| Se levanta con `levantarse_g` / no cae al pasar a la marcha | 100 / 100 % | 98,4 / 100 % | 95 % |
+| Par de pierna, p99 del peor servo (adelante, rodilla) | **64,7 % del bloqueo, con poco margen** | 67,5 % | 66 % / 90 % |
+| Empujones de 0,22 N·s (0,15 atrás), el peor de pie / andando | 100 / 99,6 % | 96,9 / 96,9 % | 95 % |
+| Brazos y cuello al parar después de andar, percentil 95 | 0,07 rad | 0,08 rad | 0,3 rad |
+| Piernas que se atraviesan más de 5 mm | 0 % de los pasos; en la lateral izquierda se rozan en el 1,5 %, 1,5 mm como mucho | sin medir | 1 % |
+| 60 s con empujones de 0,20 m/s, peor movimiento | 100 % sin caer | 99,2 % | 95 % |
+| 300 s con empujones de 0,12 m/s, peor movimiento | 100 % sin caer en los cinco | 100 % sin caer en los cinco | 95 % |
+| Se levanta con `levantarse_g` / no cae al pasar a la marcha | 100 / 100 % | 97,3 / 100 % | 95 % |
 
-**Empujones:** cumple todos de pie, y andando a 7,4 V. **Andando a 6 V falla el golpe hacia delante (91,4 %)**; ver [push-recovery.md](push-recovery.md).
+Detalle de los empujones en [push-recovery.md](push-recovery.md); señalar y mirar, en [point-and-look.md](point-and-look.md); encadenar con cuclillas y patada, en [transitions.md](transitions.md).
 
-**Lo que tiene que hacer el robot:** la política necesita la **orden corregida**: avance por 1,1, lateral por 1,3 y giro por 1,15 en la entrada `command` (`COMMAND_GAIN` en `env_cfgs.py`; el ONNX no la
+**Lo que tiene que hacer el robot:** la política necesita la **orden corregida**: avance por 1,05, lateral por 1,3 y giro por 1,15 en la entrada `command` (`COMMAND_GAIN` en `env_cfgs.py`; el ONNX no la
 aplica), y el reloj de marcha con un **ciclo de 0,40 s**. Ángulo de cada servo = postura de pie + 0,3 × acción. La corrección compensa que anda más despacio de lo que se le pide; está ajustada en
-simulación y habrá que volver a ajustarla con el robot real. A 7,4 V la lateral se pasa de la orden, a cambio de llegar con la batería baja.
+simulación y habrá que volver a ajustarla con el robot real. A 7,4 V anda más rápido de la orden (7 % adelante, hasta 21 % de lado) a cambio de llegar con la batería baja. Con el avance por 1,1 la rodilla subía al 65,5 %.
 
-Resultados: `results/training_{movements,torque,endurance,leg_interference}_marcha_ciclo_c_corregida*.json` y `results/training_getup_relevo_marcha_ciclo_c_{7.4,6.0}V.json`. Para repetirlos, desde `training/`:
+Resultados: `results/training_{movements,torque,stop,endurance,leg_interference,onnx}_marcha_brazos_b*.json` y `results/training_getup_relevo_marcha_brazos_b_{7.4,6.0}V.json`. Para repetirlos, desde `training/`:
 
 ```
-.venv/Scripts/python.exe scripts/measure_movements.py --checkpoint policies/marcha_ciclo_c_model_16891.pt --name marcha_ciclo_c_corregida_7.4V --vin 7.4
+.venv/Scripts/python.exe scripts/measure_movements.py --checkpoint policies/marcha_brazos_b_model_19889.pt --name marcha_brazos_b_7.4V --vin 7.4
+.venv/Scripts/python.exe scripts/measure_stop.py --checkpoint policies/marcha_brazos_b_model_19889.pt --name marcha_brazos_b --vin 7.4
 ```
 
-Para verla: `results/videos/marcha_ciclo_c_{adelante,atras,lateral_izquierda,giro_izquierda,quieto}.mp4`.
+Para verla: `results/videos/marcha_brazos_b_{adelante,atras,lateral_izquierda,giro_izquierda,quieto}.mp4`.
 
 **Lo que hizo falta para llegar aquí** (cada paso, en la tabla de la cadena): premiar la velocidad media de un ciclo de paso y no la instantánea; entrenar con simetría izquierda-derecha; empujones más frecuentes
-y más fuertes de lado; un ciclo de paso de 0,40 s en vez de 0,60, que es lo que más ayudó con los golpes laterales; y corregir la orden.
+y más fuertes de lado; un ciclo de paso de 0,40 s en vez de 0,60, que es lo que más ayudó con los golpes laterales; corregir la orden; castigar los brazos levantados estando parado; y entrenar con
+la batería baja, que es lo que arregló los golpes a 6 V.
 
 **Las políticas anteriores al 26 dic** se entrenaron con las piernas rectas por un error en `robot.py` (corregido; detalle en [getup-training.md](getup-training.md)). Para medir las marchas anteriores a `marcha_ciclo_a` hay que poner
-`DANNY_GAIT_PERIOD_S=0.6 DANNY_COMMAND_GAIN=1,1,1`; `marcha_ciclo_a` lleva 0,5 y `marcha_ciclo_b`, 0,4, las dos sin corrección. Las marchas intermedias, de `marcha_postura_a` a `marcha_ciclo_b`, no están versionadas: solo están en la
+`DANNY_GAIT_PERIOD_S=0.6 DANNY_COMMAND_GAIN=1,1,1`; `marcha_ciclo_a` lleva 0,5 y `marcha_ciclo_b`, 0,4, las dos sin corrección. `marcha_ciclo_c` se mide con `DANNY_COMMAND_GAIN=1.1,1.3,1.15`. Las marchas intermedias, de `marcha_postura_a` a `marcha_ciclo_b`, `marcha_ciclo_d` y `marcha_brazos_a`, no están versionadas: solo están en la
 computadora de entrenamiento.
 
 ## Dónde está el código
@@ -127,6 +132,9 @@ iteraciones desde la 5997 terminan en la 7496). 4 096 entornos, semilla 7, etapa
 | `marcha_ciclo_b` | Es `prueba_ciclo40` (28 dic 2026, 256 robots, `results/training_movements_marcha_ciclo_b_{7.4,6.0}V.json`). **La mejor hasta ahora: a 7,4 V solo falla la lateral derecha, por poco, y cumple todos los empujones.** Ningún robot cae al moverse. A 7,4 V: adelante 0,1085, atrás 0,0724, lateral izquierda 0,0279, giro 0,501 y −0,494 y quieto cumplen; lateral derecha 0,0262 no. A 6 V: adelante 0,0971, atrás 0,0645, lateral 0,0225 y 0,0214 y giro derecha −0,440 no; giro izquierda 0,451 y quieto sí. Se mide con `DANNY_GAIT_PERIOD_S=0.4`. Empujones en [push-recovery.md](push-recovery.md) |
 | `marcha_ciclo_c` | Desde `marcha_ciclo_b`, con lo mismo, 3 000 its más. (`training/policies/marcha_ciclo_c_model_16891.pt`, 28 dic 2026, 256 robots, `results/training_movements_marcha_ciclo_c_{7.4,6.0}V.json`.) Sin corregir la orden, a 7,4 V solo falla la lateral derecha: adelante 0,1099, atrás 0,0739, lateral 0,0292 / 0,0250, giro 0,4541 / −0,4778. A 6 V solo cumple quieto: adelante 0,1012, atrás 0,0673, lateral 0,0228 / 0,0203, giro 0,4000 / −0,4385. Con la media de la política y su reflejo la lateral se reparte (0,0272 / 0,0268), así que falta velocidad de lado en conjunto, no solo a la derecha |
 | `marcha_ciclo_c_corregida` y `marcha_ciclo_b_corregida` | Las mismas políticas, sin entrenar más, con la orden corregida (`DANNY_COMMAND_GAIN=1.1,1.3,1.15`): la política ve la orden de avance por 1,1, la lateral por 1,3 y el giro por 1,15, y **se mide contra la orden sin corregir**. Se eligió tras ver que `marcha_ciclo_c`, pidiéndole un 20 % más, llega a las seis velocidades a 7,4 V y a cinco a 6 V. **`marcha_ciclo_c` corregida cumple todos los movimientos a 7,4 y 6 V, sin caídas.** 7,4 V: adelante 0,1188, atrás 0,0797, lateral 0,0372 / 0,0330, giro 0,5379 / −0,5600. 6 V: adelante 0,1086, atrás 0,0742, lateral 0,0298 / 0,0277, giro 0,4847 / −0,5109. `marcha_ciclo_b` corregida cumple a 7,4 V y a 6 V falla atrás (adelante 0,1063, atrás 0,0681, lateral 0,0305 / 0,0285, giro 0,5267 / −0,5174). El robot tiene que aplicar la misma corrección a la entrada `command`; con el robot real habrá que volver a ajustarla. A 7,4 V la lateral se pasa de la orden (0,03 m/s) |
+| `marcha_ciclo_d` | Desde `marcha_ciclo_c`, 1 500 its, empujones de avance hasta ±0,33 m/s y la orden corregida puesta al entrenar | **Descartada.** La lateral no cumple a 7,4 V (0,026 y 0,025 m/s) y a 6 V no cumple ningún movimiento (adelante 0,097, atrás 0,069, giro 0,43). Explicación probable: al ver la orden ya corregida mientras entrena, la política aprende a deshacerla; **la corrección se pone después de entrenar, no al entrenar**. Tampoco arregla el golpe a 6 V |
+| `marcha_brazos_a` | Desde `marcha_ciclo_c`, 1 500 its, sin corregir la orden al entrenar y con castigo por quedarse parado con los brazos fuera de sitio (`DANNY_STILL_ARMS_WEIGHT=0.5`) | **Arregla los brazos: 0,06 rad al parar** (`marcha_ciclo_c`, 2,4), y mirar cumple al 100 %. Cumple todas las velocidades a 7,4 y 6 V y el par (63 % a 7,4 V). **No es candidata:** a 6 V de pie baja el golpe hacia delante a 91,4 %; andando es mejor que `marcha_ciclo_c` ([push-recovery.md](push-recovery.md)) |
+| `marcha_brazos_b` | Desde `marcha_brazos_a`, 1 500 its, entrenando entre 6 y 7 V (`DANNY_VIN_MAX=7.0`) en vez de hasta 8,4 V. (`training/policies/marcha_brazos_b_model_19889.pt`) | **Candidata: cumple todo**, incluidos los ocho golpes a 6 V |
 | `relevo2` | `relevo` + 2 000 its con la penalización de par de las piernas doble (`DANNY_LEG_TORQUE_WEIGHT=80`) y el 35 % de reinicios en estados finales (`training/policies/marcha_nueva_relevo2_model_29986.pt`). Par cumple, pero adelante cae a 0,0875 m/s. No candidata |
 | `relevo3` | `relevo2` + 2 000 its con peso de par 55: no queda a medio camino, sino peor en las dos cosas (adelante 0,0845, par atrás 0,714). Descartada, sin vídeos ni aguante |
 
@@ -281,14 +289,14 @@ La marcha `y` se caía el 6–27 % de las veces al recibir el relevo de `levanta
 
 ## Entrenar la marcha vigente
 
-Los valores adoptados son los que trae el código. `marcha_ciclo_c` se entrenó desde `marcha_ciclo_b` con (desde `training/`; con 2 048 robots, unas 2 h y 3,3 GB de tarjeta):
+Los valores adoptados son los que trae el código. `marcha_brazos_b` se entrenó desde `marcha_brazos_a` con esto (desde `training/`; 1 500 its con 2 048 robots, una hora y unos 3,3 GB de tarjeta). `marcha_brazos_a`, igual pero sin `DANNY_VIN_MAX`:
 
 ```
 export PYTHONUTF8=1 DANNY_MIRROR_LOSS=1 DANNY_ENTROPY_COEF=0.002 DANNY_PUSH_M_S=0.27 DANNY_PUSH_LATERAL_M_S=0.36 DANNY_PUSH_INTERVAL_S=1.5
-export DANNY_GETUP_END_STATES=policies/estados_finales_levantarse_g.pt DANNY_GETUP_END_FRACTION=0.3 DANNY_COMMAND_GAIN=1,1,1
+export DANNY_GETUP_END_STATES=policies/estados_finales_levantarse_g.pt DANNY_GETUP_END_FRACTION=0.3 DANNY_COMMAND_GAIN=1,1,1 DANNY_VIN_MAX=7.0
 ```
 
-La corrección de la orden se puso después de entrenar.
+La corrección de la orden se pone después de entrenar: si está puesta al entrenar, la política aprende a deshacerla (`marcha_ciclo_d`).
 
 ## Entrega de cada etapa (igual que en la v1)
 
@@ -300,6 +308,7 @@ Cada política que se da por candidata de una etapa se entrega con lo mismo que 
 .venv/Scripts/python.exe scripts/record_walk_video.py --checkpoint policies/<modelo>.pt --name <nombre> --vin 7.4
 ```
 
+- **`marcha_brazos_b` (28 dic 2026), la vigente:** `policies/marcha_brazos_b.onnx` (62 observaciones, 17 acciones), error máximo frente a PyTorch 1,7e-6 (`results/training_onnx_marcha_brazos_b.json`); cinco vídeos de 8 s a 7,4 V y el de la secuencia, mirados por fotogramas.
 - **`marcha_ciclo_c` (28 dic 2026):** `policies/marcha_ciclo_c.onnx` (62 observaciones, 17 acciones), error máximo frente a PyTorch 5,7e-6 (`results/training_onnx_marcha_ciclo_c.json`); cinco vídeos de 8 s a 7,4 V, mirados por fotogramas (cuatro de los cinco).
 - `marcha_nueva_y` (24 dic 2026): `policies/marcha_nueva_y.onnx` (62 observaciones, 17 acciones; el ONNX saca la acción cruda y hay que multiplicarla por la escala 0,3), error máximo frente a PyTorch 5,7e-6 (`results/training_onnx_marcha_nueva_y.json`, cumple 1e-4); vídeos de 8 s a 7,4 V, sin empujones, en `results/videos/marcha_nueva_y_{adelante,atras,lateral_izquierda,giro_izquierda,quieto}.mp4` (0,07 a 0,17 MB cada uno). No se ha mirado el vídeo entero, solo un fotograma de `adelante` (el robot se ve de pie y en marcha). La política `y` no es la candidata final: lateral y giro no cumplen M1.
 - **`marcha_nueva_relevo`, ONNX rehecho el 26 dic** desde `training/policies/marcha_nueva_relevo_postura.pt`, la misma política convertida a la postura de pie corregida (error 5.2e-06). Ángulo = postura de pie + 0,3 × acción. Los demás ONNX de marcha siguen siendo relativos a cero.
@@ -308,7 +317,7 @@ Cada política que se da por candidata de una etapa se entrega con lo mismo que 
 
 ## Qué sigue
 
-- **28 dic 2026: `marcha_ciclo_c` es la candidata y sustituye a `y` y a `marcha_nueva_relevo`; la lateral y el giro ya cumplen.** Falta el golpe hacia delante andando a 6 V, dar más margen al par de la rodilla y probarla en el robot real.
+- **28 dic 2026: `marcha_brazos_b` es la candidata y sustituye a `marcha_ciclo_c`.** Cumple todo en simulación. Falta dar más margen al par de la rodilla y probarla en el robot real.
 - **Decisión del 23 dic 2026 (del usuario): se aceptan la lateral (0,002 m/s) y el giro (0,19 rad/s) bajos, no se rediseña la marcha por ahora y se sigue con levantarse (M2).** La candidata de M1 es `y` (sin caídas, 0 % de piernas atravesadas, ONNX y vídeos hechos); `z` y `z2` (cajas más pequeñas) no mejoran. Queda por confirmar con Daniel (dueño del diseño) que M1 se quede sin lateral ni giro, y la opción de ensanchar el robot o rediseñar la marcha sigue abierta. Medidas de `y` hechas (ver su fila): a 6 V pierde aguante y velocidad.
 - Hecho (22 dic; con choque entrenado en `x` e `y`, 23 dic, la lateral y el giro quedan en 0,002 m/s y 0,19–0,26 rad/s, ver sus filas): el cruce de `h` y `k` es imposible en el robot (las piernas se atraviesan hasta 28 mm), así que `k` queda descartada. La candidata es `s`, pero sus cajas de planta se atraviesan más de 5 mm en atrás, lateral izquierda y derecha (3,9–32,5 % de los pasos). Para que sea realizable hay que entrenar con el choque entre piernas incluido (conectar `mdp.link_pair_contacts` con `<pair>` en el modelo, o activar el choque entre las cajas de las dos piernas) y volver a medir; decisión pendiente de aprobar el cambio de recompensa/modelo con el dueño.
 - Probar `p` (o `k`) en el robot real, con el robot sujeto, cuando las piernas estén montadas (fase 6). Antes, exportar a ONNX.

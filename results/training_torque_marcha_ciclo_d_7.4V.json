@@ -1,0 +1,369 @@
+{
+  "checkpoint": "policies\\marcha_ciclo_d_model_18390.pt",
+  "vin_v": 7.4,
+  "stall_torque_nm": 0.7487,
+  "limit_fraction": 0.66,
+  "limit_nm": 0.4942,
+  "movements": {
+    "adelante": {
+      "robots_not_fallen": 1.0,
+      "joints": {
+        "neck_yaw": {
+          "max_frac_of_stall": 0.217,
+          "p99_frac_of_stall": 0.117,
+          "time_above_limit": 0.0
+        },
+        "left_hip_yaw": {
+          "max_frac_of_stall": 0.201,
+          "p99_frac_of_stall": 0.121,
+          "time_above_limit": 0.0
+        },
+        "left_hip_roll": {
+          "max_frac_of_stall": 0.789,
+          "p99_frac_of_stall": 0.469,
+          "time_above_limit": 0.0001
+        },
+        "left_hip_pitch": {
+          "max_frac_of_stall": 0.994,
+          "p99_frac_of_stall": 0.434,
+          "time_above_limit": 0.0011
+        },
+        "left_knee": {
+          "max_frac_of_stall": 0.994,
+          "p99_frac_of_stall": 0.604,
+          "time_above_limit": 0.0043
+        },
+        "left_ankle_pitch": {
+          "max_frac_of_stall": 0.994,
+          "p99_frac_of_stall": 0.441,
+          "time_above_limit": 0.0011
+        },
+        "left_ankle_roll": {
+          "max_frac_of_stall": 0.516,
+          "p99_frac_of_stall": 0.304,
+          "time_above_limit": 0.0
+        },
+        "left_shoulder_pitch": {
+          "max_frac_of_stall": 0.524,
+          "p99_frac_of_stall": 0.218,
+          "time_above_limit": 0.0
+        },
+        "left_shoulder_roll": {
+          "max_frac_of_stall": 0.207,
+          "p99_frac_of_stall": 0.098,
+          "time_above_limit": 0.0
+        },
+        "right_hip_yaw": {
+          "max_frac_of_stall": 0.22,
+          "p99_frac_of_stall": 0.124,
+          "time_above_limit": 0.0
+        },
+        "right_hip_roll": {
+          "max_frac_of_stall": 0.55,
+          "p99_frac_of_stall": 0.382,
+          "time_above_limit": 0.0
+        },
+        "right_hip_pitch": {
+          "max_frac_of_stall": 0.994,
+          "p99_frac_of_stall": 0.484,
+          "time_above_limit": 0.0013
+        },
+        "right_knee": {
+          "max_frac_of_stall": 0.994,
+          "p99_frac_of_stall": 0.627,
+          "time_above_limit": 0.0062
+        },
+        "right_ankle_pitch": {
+          "max_frac_of_stall": 0.994,
+          "p99_frac_of_stall": 0.408,
+          "time_above_limit": 0.001
+        },
+        "right_ankle_roll": {
+          "max_frac_of_stall": 0.552,
+          "p99_frac_of_stall": 0.285,
+          "time_above_limit": 0.0
+        },
+        "right_shoulder_pitch": {
+          "max_frac_of_stall": 0.606,
+          "p99_frac_of_stall": 0.244,
+          "time_above_limit": 0.0
+        },
+        "right_shoulder_roll": {
+          "max_frac_of_stall": 0.231,
+          "p99_frac_of_stall": 0.121,
+          "time_above_limit": 0.0
+        }
+      }
+    },
+    "atras": {
+      "robots_not_fallen": 1.0,
+      "joints": {
+        "neck_yaw": {
+          "max_frac_of_stall": 0.228,
+          "p99_frac_of_stall": 0.115,
+          "time_above_limit": 0.0
+        },
+        "left_hip_yaw": {
+          "max_frac_of_stall": 0.256,
+          "p99_frac_of_stall": 0.131,
+          "time_above_limit": 0.0
+        },
+        "left_hip_roll": {
+          "max_frac_of_stall": 0.636,
+          "p99_frac_of_stall": 0.441,
+          "time_above_limit": 0.0
+        },
+        "left_hip_pitch": {
+          "max_frac_of_stall": 0.997,
+          "p99_frac_of_stall": 0.36,
+          "time_above_limit": 0.001
+        },
+        "left_knee": {
+          "max_frac_of_stall": 0.888,
+          "p99_frac_of_stall": 0.538,
+          "time_above_limit": 0.0015
+        },
+        "left_ankle_pitch": {
+          "max_frac_of_stall": 0.992,
+          "p99_frac_of_stall": 0.423,
+          "time_above_limit": 0.0008
+        },
+        "left_ankle_roll": {
+          "max_frac_of_stall": 0.508,
+          "p99_frac_of_stall": 0.267,
+          "time_above_limit": 0.0
+        },
+        "left_shoulder_pitch": {
+          "max_frac_of_stall": 0.641,
+          "p99_frac_of_stall": 0.326,
+          "time_above_limit": 0.0
+        },
+        "left_shoulder_roll": {
+          "max_frac_of_stall": 0.176,
+          "p99_frac_of_stall": 0.093,
+          "time_above_limit": 0.0
+        },
+        "right_hip_yaw": {
+          "max_frac_of_stall": 0.203,
+          "p99_frac_of_stall": 0.108,
+          "time_above_limit": 0.0
+        },
+        "right_hip_roll": {
+          "max_frac_of_stall": 0.652,
+          "p99_frac_of_stall": 0.433,
+          "time_above_limit": 0.0
+        },
+        "right_hip_pitch": {
+          "max_frac_of_stall": 0.553,
+          "p99_frac_of_stall": 0.354,
+          "time_above_limit": 0.0
+        },
+        "right_knee": {
+          "max_frac_of_stall": 0.913,
+          "p99_frac_of_stall": 0.554,
+          "time_above_limit": 0.0016
+        },
+        "right_ankle_pitch": {
+          "max_frac_of_stall": 0.997,
+          "p99_frac_of_stall": 0.455,
+          "time_above_limit": 0.0011
+        },
+        "right_ankle_roll": {
+          "max_frac_of_stall": 0.505,
+          "p99_frac_of_stall": 0.283,
+          "time_above_limit": 0.0
+        },
+        "right_shoulder_pitch": {
+          "max_frac_of_stall": 0.643,
+          "p99_frac_of_stall": 0.286,
+          "time_above_limit": 0.0
+        },
+        "right_shoulder_roll": {
+          "max_frac_of_stall": 0.214,
+          "p99_frac_of_stall": 0.118,
+          "time_above_limit": 0.0
+        }
+      }
+    },
+    "lateral": {
+      "robots_not_fallen": 1.0,
+      "joints": {
+        "neck_yaw": {
+          "max_frac_of_stall": 0.177,
+          "p99_frac_of_stall": 0.095,
+          "time_above_limit": 0.0
+        },
+        "left_hip_yaw": {
+          "max_frac_of_stall": 0.155,
+          "p99_frac_of_stall": 0.078,
+          "time_above_limit": 0.0
+        },
+        "left_hip_roll": {
+          "max_frac_of_stall": 0.62,
+          "p99_frac_of_stall": 0.416,
+          "time_above_limit": 0.0
+        },
+        "left_hip_pitch": {
+          "max_frac_of_stall": 0.999,
+          "p99_frac_of_stall": 0.218,
+          "time_above_limit": 0.0011
+        },
+        "left_knee": {
+          "max_frac_of_stall": 0.999,
+          "p99_frac_of_stall": 0.478,
+          "time_above_limit": 0.0011
+        },
+        "left_ankle_pitch": {
+          "max_frac_of_stall": 0.999,
+          "p99_frac_of_stall": 0.392,
+          "time_above_limit": 0.0011
+        },
+        "left_ankle_roll": {
+          "max_frac_of_stall": 0.461,
+          "p99_frac_of_stall": 0.299,
+          "time_above_limit": 0.0
+        },
+        "left_shoulder_pitch": {
+          "max_frac_of_stall": 0.465,
+          "p99_frac_of_stall": 0.181,
+          "time_above_limit": 0.0
+        },
+        "left_shoulder_roll": {
+          "max_frac_of_stall": 0.325,
+          "p99_frac_of_stall": 0.1,
+          "time_above_limit": 0.0
+        },
+        "right_hip_yaw": {
+          "max_frac_of_stall": 0.171,
+          "p99_frac_of_stall": 0.067,
+          "time_above_limit": 0.0
+        },
+        "right_hip_roll": {
+          "max_frac_of_stall": 0.795,
+          "p99_frac_of_stall": 0.519,
+          "time_above_limit": 0.0004
+        },
+        "right_hip_pitch": {
+          "max_frac_of_stall": 0.999,
+          "p99_frac_of_stall": 0.222,
+          "time_above_limit": 0.0011
+        },
+        "right_knee": {
+          "max_frac_of_stall": 0.999,
+          "p99_frac_of_stall": 0.456,
+          "time_above_limit": 0.0011
+        },
+        "right_ankle_pitch": {
+          "max_frac_of_stall": 0.999,
+          "p99_frac_of_stall": 0.304,
+          "time_above_limit": 0.0011
+        },
+        "right_ankle_roll": {
+          "max_frac_of_stall": 0.42,
+          "p99_frac_of_stall": 0.263,
+          "time_above_limit": 0.0
+        },
+        "right_shoulder_pitch": {
+          "max_frac_of_stall": 0.504,
+          "p99_frac_of_stall": 0.199,
+          "time_above_limit": 0.0
+        },
+        "right_shoulder_roll": {
+          "max_frac_of_stall": 0.215,
+          "p99_frac_of_stall": 0.114,
+          "time_above_limit": 0.0
+        }
+      }
+    },
+    "giro": {
+      "robots_not_fallen": 1.0,
+      "joints": {
+        "neck_yaw": {
+          "max_frac_of_stall": 0.181,
+          "p99_frac_of_stall": 0.095,
+          "time_above_limit": 0.0
+        },
+        "left_hip_yaw": {
+          "max_frac_of_stall": 0.292,
+          "p99_frac_of_stall": 0.148,
+          "time_above_limit": 0.0
+        },
+        "left_hip_roll": {
+          "max_frac_of_stall": 0.608,
+          "p99_frac_of_stall": 0.413,
+          "time_above_limit": 0.0
+        },
+        "left_hip_pitch": {
+          "max_frac_of_stall": 0.999,
+          "p99_frac_of_stall": 0.282,
+          "time_above_limit": 0.0011
+        },
+        "left_knee": {
+          "max_frac_of_stall": 0.999,
+          "p99_frac_of_stall": 0.472,
+          "time_above_limit": 0.0011
+        },
+        "left_ankle_pitch": {
+          "max_frac_of_stall": 0.999,
+          "p99_frac_of_stall": 0.385,
+          "time_above_limit": 0.0011
+        },
+        "left_ankle_roll": {
+          "max_frac_of_stall": 0.423,
+          "p99_frac_of_stall": 0.25,
+          "time_above_limit": 0.0
+        },
+        "left_shoulder_pitch": {
+          "max_frac_of_stall": 0.553,
+          "p99_frac_of_stall": 0.262,
+          "time_above_limit": 0.0
+        },
+        "left_shoulder_roll": {
+          "max_frac_of_stall": 0.199,
+          "p99_frac_of_stall": 0.093,
+          "time_above_limit": 0.0
+        },
+        "right_hip_yaw": {
+          "max_frac_of_stall": 0.27,
+          "p99_frac_of_stall": 0.159,
+          "time_above_limit": 0.0
+        },
+        "right_hip_roll": {
+          "max_frac_of_stall": 0.656,
+          "p99_frac_of_stall": 0.461,
+          "time_above_limit": 0.0
+        },
+        "right_hip_pitch": {
+          "max_frac_of_stall": 0.999,
+          "p99_frac_of_stall": 0.236,
+          "time_above_limit": 0.0011
+        },
+        "right_knee": {
+          "max_frac_of_stall": 0.999,
+          "p99_frac_of_stall": 0.483,
+          "time_above_limit": 0.0011
+        },
+        "right_ankle_pitch": {
+          "max_frac_of_stall": 0.999,
+          "p99_frac_of_stall": 0.356,
+          "time_above_limit": 0.0011
+        },
+        "right_ankle_roll": {
+          "max_frac_of_stall": 0.478,
+          "p99_frac_of_stall": 0.283,
+          "time_above_limit": 0.0
+        },
+        "right_shoulder_pitch": {
+          "max_frac_of_stall": 0.627,
+          "p99_frac_of_stall": 0.207,
+          "time_above_limit": 0.0
+        },
+        "right_shoulder_roll": {
+          "max_frac_of_stall": 0.204,
+          "p99_frac_of_stall": 0.118,
+          "time_above_limit": 0.0
+        }
+      }
+    }
+  }
+}

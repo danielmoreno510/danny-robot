@@ -1,0 +1,38 @@
+{
+  "walk": "marcha_brazos_b_model_19889.pt",
+  "squat": "cuclillas_a_model_2999.pt",
+  "kick": "patada_a_model_2999.pt",
+  "vin_v": 6.0,
+  "blend_s": 0.5,
+  "robots": 256,
+  "criteria": {
+    "fraction_min": 0.95,
+    "knee_error_max_rad": 0.1,
+    "reach_min_m": 0.06,
+    "walk_speed_min_m_s": 0.1053
+  },
+  "fraction_ok": 1.0,
+  "passes": true,
+  "fraction_not_fallen": 1.0,
+  "falls_by_stage": {
+    "andar": 0,
+    "parar_1": 0,
+    "asentar_1": 0,
+    "bajar": 0,
+    "subir": 0,
+    "quieto_1": 0,
+    "andar_tras_cuclillas": 0,
+    "parar_2": 0,
+    "asentar_2": 0,
+    "patada": 0,
+    "quieto_2": 0,
+    "andar_tras_patada": 0
+  },
+  "walk_speed_mean_m_s": {
+    "andar": 0.1142,
+    "andar_tras_cuclillas": 0.1143,
+    "andar_tras_patada": 0.1142
+  },
+  "squat_knee_error_mean_rad": 0.0152,
+  "kick_reach_mean_m": 0.103
+}

@@ -1,0 +1,58 @@
+{
+  "checkpoint": "marcha_brazos_b_model_19889.pt",
+  "vin_v": 7.4,
+  "robots_per_order": 64,
+  "criteria": {
+    "fraction_min": 0.95,
+    "upper_joint_offset_max_rad": 0.3,
+    "speed_max_m_s": 0.01
+  },
+  "passes": true,
+  "after": {
+    "adelante": {
+      "fraction_ok": 1.0,
+      "fraction_not_fallen": 1.0,
+      "upper_joint_offset_median_p95_rad": [
+        0.064,
+        0.071
+      ],
+      "speed_p95_m_s": 0.00044
+    },
+    "atras": {
+      "fraction_ok": 1.0,
+      "fraction_not_fallen": 1.0,
+      "upper_joint_offset_median_p95_rad": [
+        0.065,
+        0.073
+      ],
+      "speed_p95_m_s": 0.00049
+    },
+    "lateral_izquierda": {
+      "fraction_ok": 1.0,
+      "fraction_not_fallen": 1.0,
+      "upper_joint_offset_median_p95_rad": [
+        0.063,
+        0.069
+      ],
+      "speed_p95_m_s": 0.00055
+    },
+    "giro_izquierda": {
+      "fraction_ok": 1.0,
+      "fraction_not_fallen": 1.0,
+      "upper_joint_offset_median_p95_rad": [
+        0.063,
+        0.07
+      ],
+      "speed_p95_m_s": 0.00041
+    },
+    "quieto": {
+      "fraction_ok": 1.0,
+      "fraction_not_fallen": 1.0,
+      "upper_joint_offset_median_p95_rad": [
+        0.067,
+        0.074
+      ],
+      "speed_p95_m_s": 0.00032
+    }
+  }
+}

@@ -4,7 +4,7 @@ Un MP4 por movimiento (adelante, atrás, lateral izquierda, giro izquierda y qui
 bastante menos de 25 MB, el límite de la guía.
 
 Uso (desde training/):
-    .venv/Scripts/python.exe scripts/record_walk_video.py --checkpoint policies/marcha_ciclo_c_model_16891.pt --name marcha_ciclo_c --vin 7.4
+    .venv/Scripts/python.exe scripts/record_walk_video.py --checkpoint policies/marcha_brazos_b_model_19889.pt --name marcha_brazos_b --vin 7.4
 
 Con una política anterior a `marcha_ciclo_c` hacen falta DANNY_GAIT_PERIOD_S=0.6 y DANNY_COMMAND_GAIN=1,1,1: el entorno de vídeo es el del entrenamiento
 """

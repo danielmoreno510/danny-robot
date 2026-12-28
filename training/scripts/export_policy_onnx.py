@@ -4,7 +4,7 @@ El entrenamiento solo exporta el ONNX del último punto que guarda; este script 
 Después se comprueba con `verify_policy_onnx.py`.
 
 Uso (desde training/):
-    .venv/Scripts/python.exe scripts/export_policy_onnx.py --checkpoint policies/marcha_ciclo_c_model_16891.pt --output ../policies/marcha_ciclo_c.onnx
+    .venv/Scripts/python.exe scripts/export_policy_onnx.py --checkpoint policies/marcha_brazos_b_model_19889.pt --output ../policies/marcha_brazos_b.onnx
 """
 
 from __future__ import annotations

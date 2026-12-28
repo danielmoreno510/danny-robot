@@ -36,7 +36,7 @@ tocándolo, y par medio de cada articulación de las piernas de como mucho el 66
 - **La inclinación va cerca del límite** porque la postura de referencia ya se inclina 0,18 rad: el tobillo no da para más.
 - **Con empujones** de ±0,12 m/s cada 3 a 6 s a 7,4 V, fuera del criterio, no cae ninguno y el 94,5 % cumple todo; el resto levanta un pie para recuperarse
   (`training_squat_cuclillas_a_empujones_7.4V.json`).
-- **En el robot**, la orden de profundidad se suaviza a 0,6 por segundo y ángulo = postura de pie + 0,3 × acción. Sin probar allí, y sin medir el paso desde o hacia la marcha.
+- **En el robot**, la orden de profundidad se suaviza a 0,6 por segundo y ángulo = postura de pie + 0,3 × acción. Sin probar allí. El paso desde y hacia la marcha necesita una mezcla de medio segundo ([transitions.md](transitions.md)).
 
 ## Cómo repetirlo (desde `training/`)
 

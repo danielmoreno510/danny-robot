@@ -38,7 +38,7 @@ los robots fallaba solo porque, en la primera décima de segundo, el robot cae 1
 | Velocidad máxima del pie hacia delante, mediana | 0,73 m/s | 0,66 m/s | solo se anota |
 
 - **Los pocos que fallan** rozan el suelo con una pieza que no es la planta; no se ha mirado cuál ni cuándo.
-- **Sin comprobar:** patear un objeto (no hay pelota en la simulación), con empujones, el paso desde o hacia la marcha, y el robot real.
+- **Sin comprobar:** patear un objeto (no hay pelota en la simulación), con empujones, y el robot real. El paso desde y hacia la marcha cumple ([transitions.md](transitions.md)).
 - **Solo con el pie derecho.** Para el izquierdo hay que reflejar la política o entrenar otra.
 - **En el robot:** la orden es la fase (0 a 1 en 4,6 s) y si está en curso; ángulo = postura de pie + 0,3 × acción.
 

@@ -161,7 +161,8 @@ DANNY_ACTUATORS = FrictionDRBamActuatorCfg(
     json_path=str(HD1910_JSON),
     target_names_expr=(r".*",),
     kp_fw=KP_FW,
-    vin_range=(6.0, 8.4),
+    # DANNY_VIN_MAX baja el máximo al entrenar, para practicar más con la batería baja; las medidas fijan su propia tensión.
+    vin_range=(6.0, float(os.environ.get("DANNY_VIN_MAX", "8.4"))),
     vin_drop_gain_range=(0.0, 0.2),
     vin_min=6.0,
     delay_min_lag=2,

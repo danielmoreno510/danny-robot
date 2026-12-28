@@ -1,0 +1,11 @@
+{
+  "checkpoint": "policies\\marcha_brazos_b_model_19889.pt",
+  "onnx": "marcha_brazos_b.onnx",
+  "observation_size": 62,
+  "action_size": 17,
+  "steps": 500,
+  "num_envs": 16,
+  "max_abs_action_difference": 1.6689300537109375e-06,
+  "max_allowed": 0.0001,
+  "passes": true
+}
