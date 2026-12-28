@@ -1,6 +1,6 @@
 """Graba en results/videos/ a Danny agachándose: de pie, media profundidad, en cuclillas y otra vez de pie.
 
-Uso (desde training/, con DANNY_SELF_COLLISION=1):
+Uso (desde training/):
     .venv/Scripts/python.exe scripts/record_squat_video.py --checkpoint policies/<modelo>.pt --name <nombre> --vin 7.4
 """
 

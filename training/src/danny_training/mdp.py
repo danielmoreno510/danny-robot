@@ -42,24 +42,68 @@ def randomize_bam_friction(
       actuator.set_friction_scale(env_ids, samples)
 
 
-def track_com_linear_velocity(
-  env: ManagerBasedRlEnv,
-  std: float,
-  command_name: str,
-  asset_cfg: SceneEntityCfg = _DEFAULT_ASSET_CFG,
-) -> torch.Tensor:
-  """Igual que `track_linear_velocity` de mjlab, pero con la velocidad del centro de masas de `base_link`.
+class _MeanOverStep:
+  """Media de una magnitud por entorno durante los últimos `window_s` segundos. Tras un reinicio, la de los pasos que haya."""
 
-  El origen de `base_link` está en el suelo, a unos 23 cm del centro de masas (sale así del CAD). Medida ahí,
-  inclinarse sobre los tobillos casi no cuenta como moverse (guía 4.2). Hipótesis sin confirmar.
+  def __init__(self, cfg: RewardTermCfg, env: ManagerBasedRlEnv):
+    steps = max(1, round(cfg.params["window_s"] / env.step_dt))
+    self.history = torch.zeros(steps, env.num_envs, 2, device=env.device)
+    self.count = torch.zeros(env.num_envs, device=env.device)
+    self.index = 0
+
+  def update(self, value: torch.Tensor) -> torch.Tensor:
+    self.history[self.index] = value
+    self.index = (self.index + 1) % self.history.shape[0]
+    self.count = (self.count + 1).clamp(max=self.history.shape[0])
+    return self.history.sum(dim=0) / self.count.unsqueeze(1)
+
+  def reset(self, env_ids: torch.Tensor | slice | None = None) -> None:
+    env_ids = slice(None) if env_ids is None else env_ids
+    self.history[:, env_ids] = 0.0
+    self.count[env_ids] = 0.0
+
+
+class track_mean_linear_velocity(_MeanOverStep):
+  """Premia que la velocidad horizontal media de los últimos `window_s` segundos sea la de la orden. Usa la del centro de masas de `base_link`, no la de su
+  origen, que está en el suelo: medida ahí, inclinarse sobre los tobillos casi no cuenta como moverse.
+
+  Al andar el cuerpo se balancea de lado unos 0,02-0,03 m/s, tanto como la orden lateral: con la velocidad instantánea, andar de lado de verdad
+  apenas daba más premio que balancearse en el sitio. Con `window_s` igual al ciclo de paso, el balanceo se anula. `sway_factor` es la parte del
+  balanceo y del rebote vertical al cuadrado que sí cuenta como error: con 0 el balanceo se duplicó (marcha_lateral_a) y con 0,1 no compensaba
+  andar de lado (marcha_lateral_c). Con `wide_std` mayor que 0, la mitad del premio usa esa tolerancia más ancha: con 0,03 m/s sola, quien está casi parado con
+  orden de avanzar a 0,117 no recibe nada por acelerar un poco, y marcha_cero_a no aprendió a andar hacia delante.
   """
-  asset: Entity = env.scene[asset_cfg.name]
-  command = env.command_manager.get_command(command_name)
-  assert command is not None, f"Command '{command_name}' not found."
-  actual = asset.data.root_com_lin_vel_b
-  xy_error = torch.sum(torch.square(command[:, :2] - actual[:, :2]), dim=1)
-  z_error = torch.square(actual[:, 2])
-  return torch.exp(-(xy_error + z_error) / std**2)
+
+  def __call__(
+    self, env: ManagerBasedRlEnv, std: float, command_name: str, window_s: float, sway_factor: float = 0.0, wide_std: float = 0.0,
+    asset_cfg: SceneEntityCfg = _DEFAULT_ASSET_CFG,
+  ) -> torch.Tensor:
+    velocity = env.scene[asset_cfg.name].data.root_com_lin_vel_b
+    mean = self.update(velocity[:, :2])
+    command = env.command_manager.get_command(command_name)
+    error = torch.sum(torch.square(command[:, :2] - mean), dim=1)
+    sway = torch.sum(torch.square(velocity[:, :2] - mean), dim=1) + torch.square(velocity[:, 2])
+    total = error + sway_factor * sway
+    narrow = torch.exp(-total / std**2)
+    return narrow if wide_std <= 0 else 0.5 * (narrow + torch.exp(-total / wide_std**2))
+
+
+class track_mean_yaw_rate(_MeanOverStep):
+  """Como `track_angular_velocity` de mjlab, pero con la velocidad de giro media de los últimos `window_s` segundos.
+
+  La de mjlab suma al error el cabeceo y el balanceo del tronco, que al andar son mayores que la tolerancia y apagan el premio de girar. Aquí esa
+  parte, y la oscilación del giro, cuentan solo por `sway_factor`; `upright` y `body_ang_vel` siguen cuidando el tronco.
+  """
+
+  def __call__(
+    self, env: ManagerBasedRlEnv, std: float, command_name: str, window_s: float, sway_factor: float = 0.0, asset_cfg: SceneEntityCfg = _DEFAULT_ASSET_CFG
+  ) -> torch.Tensor:
+    rate = env.scene[asset_cfg.name].data.root_link_ang_vel_b
+    mean = self.update(rate[:, 2:3].expand(-1, 2))[:, 0]
+    command = env.command_manager.get_command(command_name)
+    wobble = torch.sum(torch.square(rate[:, :2]), dim=1) + torch.square(rate[:, 2] - mean)
+    return torch.exp(-(torch.square(command[:, 2] - mean) + sway_factor * wobble) / std**2)
+
 
 def absolute_torque_excess_penalty(torque: torch.Tensor, limit_nm: float) -> torch.Tensor:
   """Suma, por entorno, del cuadrado del par que pasa de `limit_nm` N·m. `torque` tiene forma (entornos, articulaciones)."""
@@ -120,17 +164,19 @@ def servo_torque_excess(
   return torque_excess_penalty(asset.data.actuator_force[:, asset_cfg.joint_ids], vin, threshold)
 
 
-def gait_contact_phase(env: ManagerBasedRlEnv, sensor_name: str, clock_name: str = "gait") -> torch.Tensor:
+def gait_contact_phase(env: ManagerBasedRlEnv, sensor_name: str, clock_name: str = "gait", swing_fraction: float = 0.5) -> torch.Tensor:
   """Premia el contacto de los pies que marca el reloj de marcha (`gait_clock`). Vale de 0 a 1.
 
   Con orden de movimiento: en la primera mitad del ciclo apoya el izquierdo y el derecho va en el aire, y en la segunda al
-  revés. Cada pie que cumple suma 0,5. Con orden cero la fase está congelada y se premia que apoyen los dos pies.
+  revés. Con `swing_fraction` menor que 0,5 el pie solo vuela esa fracción del ciclo, centrada en su mitad, y el resto apoyan los dos: con 0,5
+  no hay doble apoyo. Cada pie que cumple suma 0,5. Con orden cero la fase está congelada y se premia que apoyen los dos pies.
   El primer pie del sensor es el izquierdo.
   """
   clock = env.command_manager.get_term(clock_name)
   found = env.scene[sensor_name].data.found.reshape(env.num_envs, -1)[:, :2] > 0
-  left_stance = clock.phase < 0.5
-  in_phase = 0.5 * ((found[:, 0] == left_stance).float() + (found[:, 1] == ~left_stance).float())
+  right_stance = (clock.phase - 0.25).abs() >= swing_fraction / 2
+  left_stance = (clock.phase - 0.75).abs() >= swing_fraction / 2
+  in_phase = 0.5 * ((found[:, 0] == left_stance).float() + (found[:, 1] == right_stance).float())
   both_down = found.float().mean(dim=1)
   return torch.where(clock.moving, in_phase, both_down)
 
@@ -187,24 +233,26 @@ class link_pair_contacts:
 
 
 class leg_leg_penetration:
-  """Penaliza que las cajas de choque de las dos piernas se atraviesen (hace falta `DANNY_LEG_COLLISION=1`, que las hace chocar).
+  """Penaliza que las cajas de choque de las dos piernas se atraviesen (hace falta el choque del cuerpo, `robot.SELF_COLLISION`).
 
   Suma, por entorno, la penetración de cada contacto entre una caja de la pierna izquierda y una de la derecha, en unidades de 1 cm y con
-  cada contacto limitado a 3 cm. Las cajas de pierna son las de `contype` 3 (izquierda) y 5 (derecha) que pone `robot.DANNY_COLLISION`.
+  cada contacto limitado a 3 cm. Las cajas de pierna son las que llevan en `contype` el bit 2 (izquierda) o el 4 (derecha) de `robot.DANNY_COLLISION`.
   Registra `Metrics/leg_contact_fraction`, la fracción de entornos con algún choque entre piernas.
   """
 
   def __init__(self, cfg: RewardTermCfg, env: ManagerBasedRlEnv):
     model = env.sim.mj_model
     contype = torch.as_tensor(model.geom_contype, dtype=torch.long)
-    conaffinity = torch.as_tensor(model.geom_conaffinity, dtype=torch.long)
-    self.is_leg = (((contype == 3) & (conaffinity == 4)) | ((contype == 5) & (conaffinity == 2))).to(env.device)
+    self.is_left = ((contype & 2) != 0).to(env.device)
+    self.is_right = ((contype & 4) != 0).to(env.device)
 
   def __call__(self, env: ManagerBasedRlEnv) -> torch.Tensor:
     data = env.sim.data
     geom = data.contact.geom.long()
     active = torch.arange(geom.shape[0], device=geom.device) < data.nacon[0]
-    hit = active & (data.contact.dist < 0.0) & self.is_leg[geom[:, 0]] & self.is_leg[geom[:, 1]]
+    first, second = geom[:, 0], geom[:, 1]
+    opposite = (self.is_left[first] & self.is_right[second]) | (self.is_right[first] & self.is_left[second])
+    hit = active & (data.contact.dist < 0.0) & opposite
     depth = (-data.contact.dist[hit] / 0.01).clamp(max=3.0)
     total = torch.zeros(env.num_envs, device=geom.device).index_add_(0, data.contact.worldid[hit].long(), depth)
     env.extras["log"]["Metrics/leg_contact_fraction"] = (total > 0).float().mean()

@@ -2,7 +2,7 @@
 
 Cada robot está de pie 1 s, da una patada y sigue de pie 2 s, con la aleatorización completa y sin empujones.
 
-Uso (desde training/, con DANNY_SELF_COLLISION=1):
+Uso (desde training/):
     .venv/Scripts/python.exe scripts/measure_kick.py --checkpoint policies/<modelo>.pt --name <nombre> --vin 7.4
 """
 

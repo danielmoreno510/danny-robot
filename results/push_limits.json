@@ -1,0 +1,99 @@
+{
+  "mass_kg": 0.8109,
+  "com_height_m": 0.1525,
+  "omega_1_s": 8.021,
+  "directions": {
+    "adelante": {
+      "sole_margin_m": 0.0446,
+      "max_impulse_without_step_n_s": 0.29,
+      "capture_point_when_foot_lands_m": {
+        "0.11": {
+          "0.15": 0.0,
+          "0.2": 0.0,
+          "0.3": 0.0
+        },
+        "0.22": {
+          "0.15": 0.0,
+          "0.2": 0.0,
+          "0.3": 0.0
+        },
+        "0.32": {
+          "0.15": 0.0598,
+          "0.2": 0.0673,
+          "0.3": 0.0952
+        }
+      }
+    },
+    "atras": {
+      "sole_margin_m": 0.0234,
+      "max_impulse_without_step_n_s": 0.152,
+      "capture_point_when_foot_lands_m": {
+        "0.11": {
+          "0.15": 0.0,
+          "0.2": 0.0,
+          "0.3": 0.0
+        },
+        "0.22": {
+          "0.15": 0.0582,
+          "0.2": 0.0754,
+          "0.3": 0.1395
+        },
+        "0.32": {
+          "0.15": 0.1094,
+          "0.2": 0.1519,
+          "0.3": 0.31
+        }
+      }
+    },
+    "izquierda": {
+      "sole_margin_m": 0.046,
+      "max_impulse_without_step_n_s": 0.299,
+      "capture_point_when_foot_lands_m": {
+        "0.11": {
+          "0.15": 0.0,
+          "0.2": 0.0,
+          "0.3": 0.0
+        },
+        "0.22": {
+          "0.15": 0.0,
+          "0.2": 0.0,
+          "0.3": 0.0
+        },
+        "0.32": {
+          "0.15": 0.0566,
+          "0.2": 0.0618,
+          "0.3": 0.0812
+        }
+      }
+    },
+    "derecha": {
+      "sole_margin_m": 0.046,
+      "max_impulse_without_step_n_s": 0.299,
+      "capture_point_when_foot_lands_m": {
+        "0.11": {
+          "0.15": 0.0,
+          "0.2": 0.0,
+          "0.3": 0.0
+        },
+        "0.22": {
+          "0.15": 0.0,
+          "0.2": 0.0,
+          "0.3": 0.0
+        },
+        "0.32": {
+          "0.15": 0.0567,
+          "0.2": 0.062,
+          "0.3": 0.0818
+        }
+      }
+    }
+  },
+  "walking_lateral": {
+    "sway_rms_m_s": 0.06,
+    "capture_point_shift_m": 0.0133,
+    "max_impulse_without_wider_step_n_s": {
+      "peor_fase": 0.213,
+      "mejor_fase": 0.386
+    }
+  }
+}

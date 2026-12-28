@@ -2,7 +2,7 @@
 
 Punto de entrada para seguir el proyecto desde otro chat u otra computadora. Solo el estado actual y lo siguiente.
 
-**Fecha:** 21 de diciembre de 2026. **Fase:** 4 de 8, CAD ([ROADMAP](ROADMAP.md)); en paralelo, el entrenamiento de la marcha (7.2) va en simulación, ver [walking-training.md](documentation/walking-training.md): arquitectura aprobada, servos colocados sin choques y piezas de la pierna, el tronco y el brazo dibujadas; modelo de MuJoCo exportado del CAD (4.9); montable, con guía de montaje (4.5 a 4.7). Paso 5.2 hecho: M2 a M5 son posibles en el modelo del CAD.
+**Fecha:** 28 de diciembre de 2026. **Fase:** 4 de 8, CAD ([ROADMAP](ROADMAP.md)); en paralelo va el entrenamiento en simulación (fase 7), ver más abajo: arquitectura aprobada, servos colocados sin choques y piezas de la pierna, el tronco y el brazo dibujadas; modelo de MuJoCo exportado del CAD (4.9); montable, con guía de montaje (4.5 a 4.7). Paso 5.2 hecho: M2 a M5 son posibles en el modelo del CAD.
 
 ## Qué es
 
@@ -34,22 +34,25 @@ patada y recuperar empujones. Además señala con los brazos, reconoce objetos y
 | Entrenamiento de la marcha (M1): cadena de entrenamientos, criterio, resultados y lo que falla | [documentation/walking-training.md](documentation/walking-training.md) y `training/` (rama `entrenamiento`) |
 | Puente con Fusion | `cad/fusion/DannyBridge` (complemento, enlazado en la carpeta de complementos de Fusion), `cad/fusion/ReportFusionState`, `cad/fusion/BuildServoLayout` (dibuja la colocación de servos), `cad/fusion/BuildPrintedParts` (dibuja las piezas) y `analysis/run_fusion_script.py` |
 
-## Entrenamiento de la marcha (M1), a 21 de diciembre de 2026
+## Entrenamiento, a 28 de diciembre de 2026
 
-**Hallazgo del 21 de diciembre: `h` y `k` cruzan los pies al andar** (el pie izquierdo pasa a la derecha del derecho, en todos los movimientos) porque la simulación no hace chocar las piernas entre sí. En el robot real probablemente chocarían, así que sus velocidades pueden estar infladas. **Comprobado el 22 de diciembre con las cajas de choque de las dos piernas** (`training/scripts/measure_leg_interference.py`): `k` no es realizable (las piernas se atraviesan hasta 28 mm en todos los pasos) y `s` (0 % de pies cruzados, `training/policies/marcha_nueva_s_model_18990.pt`) se atraviesa más de 5 mm en atrás (11,6 % de los pasos) y lateral (3,9 % y 32,5 %), con las suelas. `s` cumple a 7,4 V quieto, adelante (0,1094 de 0,117 m/s), el par y el aguante con empujones de 0,12 m/s a 7,4 y 6 V; no cumple atrás 85 %, giro 86 %, lateral 0,012–0,014 de 0,03 m/s. **Entrenando con el choque entre piernas en la simulación** (`DANNY_LEG_COLLISION=1`, `x` e `y`, 6 000 its desde `s`; `training/policies/marcha_nueva_{x,y}_model_*.pt`): es realizable (0 % de pasos con más de 5 mm, 0 % de cruce, sin caídas) y adelante se mantiene (0,110–0,112), pero **atrás 0,057 (82 %), lateral 0,002 y giro 0,19–0,26 rad/s** quedan muy por debajo de M1. Las variantes `t` a `w` de `s` están dentro del ruido entre semillas. Cifras en [walking-training.md](documentation/walking-training.md).
+Todo en simulación, en la rama `entrenamiento` (PR 2); nada se ha probado en el robot real. Cada candidata lleva su política en `training/policies/`, su ONNX en `policies/`, vídeos en `results/videos/` y medidas en `results/`.
 
-Antes de eso, la política `k` (`training/logs/rsl_rl/danny_walk/2026-12-16_21-45-39_marcha_nueva_k/model_8995.pt`). Con mi criterio provisional
-(fijado antes de medir, no sale de los requisitos), a 7,4 V cumple adelante (0,107 de 0,117 m/s), atrás (0,075 de 0,078), quieto y el par de las piernas, y aguanta
-300 s con empujones de 0,12 m/s a 7,4 y 6 V. **No cumple:** la lateral (0,008 a 0,011 de 0,03 m/s), los giros (83 % de 0,5 rad/s) ni la velocidad a 6 V (adelante y atrás
-por debajo del 90 %). `h`, la anterior a las etapas 2 y 3, camina y gira mejor pero no aguanta empujones. Detalle, cifras, cómo repetirlo y lo que se ignora (tobillo
-pitch pegado al tope, objetivos de servo muy fuera de rango, nada probado en el robot real) en [walking-training.md](documentation/walking-training.md).
+| Movimiento | Candidata | Estado |
+|---|---|---|
+| M1, caminar | `marcha_ciclo_c` | Cumple a 7,4 y 6 V ([walking-training.md](documentation/walking-training.md)). El robot debe corregir la orden y usar un ciclo de 0,40 s |
+| M2, levantarse | `levantarse_g` | Cumple ([getup-training.md](documentation/getup-training.md)) |
+| M3, agacharse y sentarse en cuclillas | `cuclillas_a` | Cumple ([squat-training.md](documentation/squat-training.md)) |
+| M3, patada | `patada_a` | Cumple ([kick-training.md](documentation/kick-training.md)) |
+| M3, empujones | `marcha_ciclo_c` | Falla un caso: hacia delante, andando a 6 V, 91 % de 95 ([push-recovery.md](documentation/push-recovery.md)) |
+| M4, señalar, y M5, mirar | | Sin empezar |
 
-**Decisión del 23 dic (usuario): se aceptan la lateral y el giro bajos de `y` (candidata de M1, medida completa: a 7,4 V cumple quieto, adelante, par y aguante de 300 s con empujones de 0,12 m/s, a 6 V no aguanta ni llega al 90 % de la velocidad; `z` y `z2`, con cajas más pequeñas, no mejoran) y se sigue con levantarse (M2); pendiente de confirmar con Daniel.** **Levantarse (M2), 26 dic ([getup-training.md](documentation/getup-training.md)): candidata `levantarse_g`, cumple todo el criterio en simulación con el choque completo del cuerpo (`DANNY_SELF_COLLISION=1`); `levantarse_b` queda retirada porque atravesaba sus piezas. Hasta el 26 dic la postura de pie nunca se aplicaba al entrenar (corregido en `robot.py`; las políticas anteriores se convierten con `convert_policy_stand_pose.py`). Entrenando: `marcha_postura_a` (marcha desde cero, por si ese error explica la lateral y el giro). M3: agacharse y sentarse en cuclillas ([squat-training.md](documentation/squat-training.md)), candidata `cuclillas_a`, cumple al 100 % en simulación; y la patada ([kick-training.md](documentation/kick-training.md)), candidata `patada_a`, cumple el 98 % a 7,4 V y el 99 % a 6 V en simulación. Empujones: `relevo` no cumple 0,32 N·s ([push-recovery.md](documentation/push-recovery.md)); hay que reentrenar la marcha con empujones mayores. Faltan señalar y mirar, y todo en el robot real.** Qué sigue en la marcha (hecho: las piernas ya chocan en la simulación, `k` y `s` descartadas, ONNX de `y`): probar la política elegida con el robot sujeto cuando las piernas estén montadas (fase 6).
-El código, los resultados y las políticas `h` y `k` están en la rama `entrenamiento` (PR 2, subido el 21 de diciembre: diagnóstico de pies cruzados, variantes `l2` a `r` y políticas `p`, `r` y `s`, esta última con sus medidas; las variantes `t` a `w` (en el mismo techo, dentro del ruido entre semillas), el diagnóstico de choque entre piernas y `scripts/measure_leg_interference.py` están solo en la computadora de entrenamiento, sin subir) (`training/`, `training/policies/` y `results/`); los demás puntos de control de `training/logs/` no se versionan.
+**Lo siguiente:** arreglar ese empujón, comprobar los pasos entre marcha, cuclillas y patada, y después M4 y M5. Al entrenar en la computadora del amigo, usar 2 048 robots: con 4 096 no cabe en la tarjeta junto a su IA local.
 
 ## Pendiente de decisión del dueño
 
-- Si M1 admite una marcha lateral de 0,01 m/s (hoy 27 a 45 % de la orden de 0,03) o hay que cambiar la orden o la marcha.
+- Si le basta el criterio de empujones: 0,22 N·s hacia delante y de lado y 0,15 hacia atrás ([push-recovery.md](documentation/push-recovery.md)).
+- Si el golpe entre los servos de cadera y tobillo al levantarse puede dañar algo ([getup-training.md](documentation/getup-training.md)).
 - Comprar los 4 servos que faltan para los 17.
 - Comprar una Orange Pi Zero 3W de 4 GB y una cámara IMX219 para la prueba de paso ([materials.md](documentation/materials.md)), antes de diseñar la cabeza.
 - Comprar o fabricar dos cables de servo de 16 cm o más (20 cm, AMP 2.0 de 3 hilos), de cadera pitch a tobillo pitch: con el de 15 sobran

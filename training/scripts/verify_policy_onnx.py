@@ -4,7 +4,7 @@ Corre 16 robots 10 s con las órdenes del entrenamiento y compara, en cada paso,
 onnxruntime. Guarda el error máximo en results/ y sale con código 1 si supera 1e-4.
 
 Uso (desde training/):
-    .venv/Scripts/python.exe scripts/verify_policy_onnx.py --checkpoint policies/marcha_nueva_y_model_24989.pt --onnx ../policies/marcha_nueva_y.onnx --name marcha_nueva_y
+    .venv/Scripts/python.exe scripts/verify_policy_onnx.py --checkpoint policies/marcha_ciclo_c_model_16891.pt --onnx ../policies/marcha_ciclo_c.onnx --name marcha_ciclo_c
 """
 
 from __future__ import annotations

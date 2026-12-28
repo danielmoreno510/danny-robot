@@ -1,0 +1,56 @@
+{
+  "checkpoint": "policies\\marcha_ciclo_c_model_16891.pt",
+  "vin_v": 7.4,
+  "movements": {
+    "lateral_izquierda": {
+      "steps_counted": 11976,
+      "fraction_steps_legs_interpenetrating": 0.0,
+      "fraction_steps_penetration_over_5mm": 0.0,
+      "fraction_steps_penetration_over_10mm": 0.0,
+      "min_distance_between_legs_m": 0.0033,
+      "most_frequent_interpenetrating_pairs": [],
+      "left_geoms": 21,
+      "right_geoms": 21
+    },
+    "lateral_derecha": {
+      "steps_counted": 11976,
+      "fraction_steps_legs_interpenetrating": 0.0,
+      "fraction_steps_penetration_over_5mm": 0.0,
+      "fraction_steps_penetration_over_10mm": 0.0,
+      "min_distance_between_legs_m": 0.0039,
+      "most_frequent_interpenetrating_pairs": [],
+      "left_geoms": 21,
+      "right_geoms": 21
+    },
+    "adelante": {
+      "steps_counted": 11976,
+      "fraction_steps_legs_interpenetrating": 0.0,
+      "fraction_steps_penetration_over_5mm": 0.0,
+      "fraction_steps_penetration_over_10mm": 0.0,
+      "min_distance_between_legs_m": 0.0048,
+      "most_frequent_interpenetrating_pairs": [],
+      "left_geoms": 21,
+      "right_geoms": 21
+    },
+    "atras": {
+      "steps_counted": 11976,
+      "fraction_steps_legs_interpenetrating": 0.0,
+      "fraction_steps_penetration_over_5mm": 0.0,
+      "fraction_steps_penetration_over_10mm": 0.0,
+      "min_distance_between_legs_m": 0.0092,
+      "most_frequent_interpenetrating_pairs": [],
+      "left_geoms": 21,
+      "right_geoms": 21
+    },
+    "giro_izquierda": {
+      "steps_counted": 11976,
+      "fraction_steps_legs_interpenetrating": 0.0,
+      "fraction_steps_penetration_over_5mm": 0.0,
+      "fraction_steps_penetration_over_10mm": 0.0,
+      "min_distance_between_legs_m": 0.0057,
+      "most_frequent_interpenetrating_pairs": [],
+      "left_geoms": 21,
+      "right_geoms": 21
+    }
+  }
+}

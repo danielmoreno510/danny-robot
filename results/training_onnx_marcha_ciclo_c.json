@@ -1,0 +1,11 @@
+{
+  "checkpoint": "policies\\marcha_ciclo_c_model_16891.pt",
+  "onnx": "marcha_ciclo_c.onnx",
+  "observation_size": 62,
+  "action_size": 17,
+  "steps": 500,
+  "num_envs": 16,
+  "max_abs_action_difference": 5.7220458984375e-06,
+  "max_allowed": 0.0001,
+  "passes": true
+}

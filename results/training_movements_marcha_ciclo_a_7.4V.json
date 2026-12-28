@@ -1,0 +1,125 @@
+{
+  "checkpoint": "policies\\marcha_ciclo_a_model_13093.pt",
+  "vin_v": 7.4,
+  "criteria": {
+    "fraction_not_fallen_min": 0.95,
+    "achieved_min_fraction_of_command": 0.9,
+    "stand_speed_max_m_s": 0.01,
+    "stand_yaw_max_rad_s": 0.05
+  },
+  "all_movements_pass": false,
+  "movements": {
+    "adelante": {
+      "fraction_envs_not_fallen": 1.0,
+      "mean_speed_along_command_m_s": 0.1112,
+      "mean_xy_velocity_error_m_s": 0.0579,
+      "mean_xy_speed_m_s": 0.1261,
+      "mean_yaw_rate_rad_s": 0.0101,
+      "mean_yaw_rate_error_rad_s": 0.0833,
+      "fraction_alternating_touchdowns": 0.9976,
+      "peak_sole_height_m": 0.0095,
+      "command": {
+        "forward_m_s": 0.117,
+        "lateral_m_s": 0.0,
+        "turn_rad_s": 0.0
+      },
+      "passes": true
+    },
+    "atras": {
+      "fraction_envs_not_fallen": 1.0,
+      "mean_speed_along_command_m_s": 0.0676,
+      "mean_xy_velocity_error_m_s": 0.0539,
+      "mean_xy_speed_m_s": 0.0875,
+      "mean_yaw_rate_rad_s": 0.0054,
+      "mean_yaw_rate_error_rad_s": 0.0897,
+      "fraction_alternating_touchdowns": 0.9989,
+      "peak_sole_height_m": 0.0088,
+      "command": {
+        "forward_m_s": -0.078,
+        "lateral_m_s": 0.0,
+        "turn_rad_s": 0.0
+      },
+      "passes": false
+    },
+    "lateral_izquierda": {
+      "fraction_envs_not_fallen": 1.0,
+      "mean_speed_along_command_m_s": 0.0282,
+      "mean_xy_velocity_error_m_s": 0.0492,
+      "mean_xy_speed_m_s": 0.0514,
+      "mean_yaw_rate_rad_s": 0.006,
+      "mean_yaw_rate_error_rad_s": 0.071,
+      "fraction_alternating_touchdowns": 0.9971,
+      "peak_sole_height_m": 0.0073,
+      "command": {
+        "forward_m_s": 0.0,
+        "lateral_m_s": 0.03,
+        "turn_rad_s": 0.0
+      },
+      "passes": true
+    },
+    "lateral_derecha": {
+      "fraction_envs_not_fallen": 1.0,
+      "mean_speed_along_command_m_s": 0.0258,
+      "mean_xy_velocity_error_m_s": 0.0517,
+      "mean_xy_speed_m_s": 0.0538,
+      "mean_yaw_rate_rad_s": 0.0057,
+      "mean_yaw_rate_error_rad_s": 0.0783,
+      "fraction_alternating_touchdowns": 0.996,
+      "peak_sole_height_m": 0.0077,
+      "command": {
+        "forward_m_s": 0.0,
+        "lateral_m_s": -0.03,
+        "turn_rad_s": 0.0
+      },
+      "passes": false
+    },
+    "giro_izquierda": {
+      "fraction_envs_not_fallen": 1.0,
+      "mean_speed_along_command_m_s": null,
+      "mean_xy_velocity_error_m_s": 0.049,
+      "mean_xy_speed_m_s": 0.049,
+      "mean_yaw_rate_rad_s": 0.494,
+      "mean_yaw_rate_error_rad_s": 0.1381,
+      "fraction_alternating_touchdowns": 0.9965,
+      "peak_sole_height_m": 0.0075,
+      "command": {
+        "forward_m_s": 0.0,
+        "lateral_m_s": 0.0,
+        "turn_rad_s": 0.5
+      },
+      "passes": true
+    },
+    "giro_derecha": {
+      "fraction_envs_not_fallen": 1.0,
+      "mean_speed_along_command_m_s": null,
+      "mean_xy_velocity_error_m_s": 0.0476,
+      "mean_xy_speed_m_s": 0.0476,
+      "mean_yaw_rate_rad_s": -0.4346,
+      "mean_yaw_rate_error_rad_s": 0.1519,
+      "fraction_alternating_touchdowns": 0.9966,
+      "peak_sole_height_m": 0.0075,
+      "command": {
+        "forward_m_s": 0.0,
+        "lateral_m_s": 0.0,
+        "turn_rad_s": -0.5
+      },
+      "passes": false
+    },
+    "quieto": {
+      "fraction_envs_not_fallen": 1.0,
+      "mean_speed_along_command_m_s": null,
+      "mean_xy_velocity_error_m_s": 0.0015,
+      "mean_xy_speed_m_s": 0.0015,
+      "mean_yaw_rate_rad_s": 0.0002,
+      "mean_yaw_rate_error_rad_s": 0.0074,
+      "fraction_alternating_touchdowns": 0.0,
+      "peak_sole_height_m": 0.0033,
+      "command": {
+        "forward_m_s": 0.0,
+        "lateral_m_s": 0.0,
+        "turn_rad_s": 0.0
+      },
+      "passes": true
+    }
+  }
+}

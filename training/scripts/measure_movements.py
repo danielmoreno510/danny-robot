@@ -10,12 +10,16 @@ apoyos alternos y la altura máxima de la suela, que informan y no deciden.
 
 Uso (desde training/):
     uv run python scripts/measure_movements.py --checkpoint logs/rsl_rl/danny_walk/<run>/model_XXXX.pt --name marcha_nueva_a_1000 [--vin 7.4]
+
+Cada movimiento se mide en su propio proceso, `--jobs` a la vez. Con `--only lateral_izquierda giro_derecha` mide solo esos y no escribe el resultado.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+from concurrent.futures import ProcessPoolExecutor
+from multiprocessing import get_context
 from pathlib import Path
 
 import torch
@@ -124,10 +128,15 @@ def main() -> None:
   parser.add_argument("--vin", type=float, default=7.4, help="Tensión fija de los servos en V")
   parser.add_argument("--num-envs", type=int, default=256)
   parser.add_argument("--seconds", type=float, default=20.0)
+  parser.add_argument("--jobs", type=int, default=3, help="Movimientos que se miden a la vez")
+  parser.add_argument("--only", nargs="+", choices=[m[0] for m in MOVEMENTS], help="Mide solo estos y no escribe el resultado")
   args = parser.parse_args()
+  movements = [m for m in MOVEMENTS if not args.only or m[0] in args.only]
+  with ProcessPoolExecutor(args.jobs, mp_context=get_context("spawn")) as pool:
+    futures = [pool.submit(measure, args.checkpoint, *m[1:], args.vin, args.num_envs, args.seconds) for m in movements]
+    measured = [f.result() for f in futures]
   results = {}
-  for name, forward, lateral, turn in MOVEMENTS:
-    r = measure(args.checkpoint, forward, lateral, turn, args.vin, args.num_envs, args.seconds)
+  for (name, forward, lateral, turn), r in zip(movements, measured):
     r["command"] = {"forward_m_s": forward, "lateral_m_s": lateral, "turn_rad_s": turn}
     r["passes"] = passes(forward, lateral, turn, r)
     results[name] = r
@@ -136,6 +145,8 @@ def main() -> None:
       f"  giro medio {r['mean_yaw_rate_rad_s']}  alterno {r['fraction_alternating_touchdowns']}  suela máx {r['peak_sole_height_m']}  -> {'CUMPLE' if r['passes'] else 'NO CUMPLE'}",
       flush=True,
     )
+  if args.only:
+    return
   summary = {
     "checkpoint": str(args.checkpoint),
     "vin_v": args.vin,

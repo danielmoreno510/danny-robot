@@ -176,6 +176,8 @@ def danny_squat_env_cfg(play: bool = False) -> ManagerBasedRlEnvCfg:
 
   keep = {name: cfg.rewards[name] for name in ("dof_pos_limits", "action_rate_l2", "leg_torque_excess", "body_ang_vel")}
   keep["dof_pos_limits"].weight = -1.0
+  keep["leg_torque_excess"].weight = -20.0
+  keep["leg_torque_excess"].params["limit_nm"] = 0.45
   cfg.rewards = keep | {
     "track_joints": RewardTermCfg(func=track_joints, weight=4.0, params={"std": 1.0}),
     "track_pelvis_height": RewardTermCfg(

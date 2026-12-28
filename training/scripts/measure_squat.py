@@ -3,7 +3,7 @@
 Secuencia, con la aleatorización completa y sin empujones: de pie 2 s, a media profundidad 4 s, en cuclillas 5 s y de pie otra vez 5 s. En el último
 segundo de cada postura se mira, por robot: rodillas, inclinación del tronco, contactos con el suelo y par medio de cada articulación de las piernas.
 
-Uso (desde training/, con DANNY_SELF_COLLISION=1):
+Uso (desde training/):
     .venv/Scripts/python.exe scripts/measure_squat.py --checkpoint policies/<modelo>.pt --name <nombre> --vin 7.4 [--push-speed 0.12]
 """
 

@@ -30,7 +30,7 @@ from danny_training import getup
 from danny_training.actuator import FrictionDRBamActuator, stall_torque_nm
 
 GETUP_TASK = "Mjlab-GetUp-Danny"
-WALK_CHECKPOINT = Path("policies/marcha_nueva_relevo_postura.pt")
+WALK_CHECKPOINT = Path("policies/marcha_ciclo_c_model_16891.pt")
 WINDOW_S, AFTER_S, SPEED_MAX, SATURATED = 3.0, 5.0, 0.05, 0.9
 FALL_TILT_RAD = math.radians(70.0)
 

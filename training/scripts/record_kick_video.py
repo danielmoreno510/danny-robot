@@ -1,6 +1,6 @@
 """Graba en results/videos/ a Danny dando dos patadas con el pie derecho.
 
-Uso (desde training/, con DANNY_SELF_COLLISION=1):
+Uso (desde training/):
     .venv/Scripts/python.exe scripts/record_kick_video.py --checkpoint policies/<modelo>.pt --name <nombre> --vin 7.4
 """
 

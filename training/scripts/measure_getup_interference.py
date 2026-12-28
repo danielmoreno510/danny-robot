@@ -1,6 +1,6 @@
 """Mide si la política de levantarse atraviesa piezas del robot y qué tan rápido mueve los servos.
 
-La simulación solo choca contra el suelo (y entre piernas con `DANNY_LEG_COLLISION`), así que una subida que atraviese brazos, tronco o cabeza no
+La simulación solo choca contra el suelo (y, si no se quita con DANNY_SELF_COLLISION=0, contra sí misma), así que una subida que atraviese brazos, tronco o cabeza no
 se nota en el entrenamiento. Aquí se corre la política de levantarse con pocos robots, y en cada paso se calcula con MuJoCo la distancia entre todos
 los pares de cajas de choque (grupo 3) de eslabones que no son vecinos en el árbol: la penetración es la distancia negativa. También se guardan el
 instante en que cada robot cumple «de pie» (pelvis, tronco, dos pies; sin los 3 s de espera) y la velocidad máxima de cada articulación.

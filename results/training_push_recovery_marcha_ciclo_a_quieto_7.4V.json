@@ -1,0 +1,49 @@
+{
+  "checkpoint": "policies\\marcha_ciclo_a_model_13093.pt",
+  "vin_v": 7.4,
+  "forward_m_s": 0.0,
+  "robots_per_case": 128,
+  "mass_kg": 0.8109,
+  "self_collision": true,
+  "fallen_before_push": 14,
+  "criteria": {
+    "impulse_n_s": {
+      "adelante": 0.22,
+      "izquierda": 0.22,
+      "atras": 0.15,
+      "derecha": 0.22
+    },
+    "fraction_min": 0.95
+  },
+  "fraction_recovered_by_impulse_n_s": {
+    "adelante": {
+      "0.0": 1.0,
+      "0.11": 1.0,
+      "0.15": 1.0,
+      "0.22": 1.0,
+      "0.32": 0.8203
+    },
+    "izquierda": {
+      "0.0": 1.0,
+      "0.11": 1.0,
+      "0.15": 1.0,
+      "0.22": 1.0,
+      "0.32": 0.5669
+    },
+    "atras": {
+      "0.0": 1.0,
+      "0.11": 0.9919,
+      "0.15": 0.9528,
+      "0.22": 0.9609,
+      "0.32": 0.8984
+    },
+    "derecha": {
+      "0.0": 1.0,
+      "0.11": 1.0,
+      "0.15": 1.0,
+      "0.22": 0.9921,
+      "0.32": 0.5118
+    }
+  },
+  "passes": true
+}

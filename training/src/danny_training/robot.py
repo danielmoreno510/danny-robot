@@ -32,10 +32,7 @@ FOOT_BODIES = r"^(left|right)_foot$"
 FOOT_SITES = ("left_sole", "right_sole")
 SIDES = ("left", "right")
 
-# Margen en metros con el que se encogen las cajas de choque de las piernas (0 = cajas del CAD). Las cajas del CAD son las piezas reales
-# envueltas en cajas; el margen permite el roce que el criterio de documentation/walking-training.md tolera (2,5 mm por lado = 5 mm de solape).
 _NOT_LEG = r"(?!shoulder|barra|hip_yaw caja)"  # el hombro, la barra del brazo y la caja del servo de cadera yaw son del tronco/brazo
-LEG_BOX_SHRINK_M = float(os.environ.get("DANNY_LEG_BOX_SHRINK_M", "0"))
 
 # Altura de los pies sobre el suelo al empezar, en metros.
 SOLE_CLEARANCE = 0.001
@@ -69,17 +66,6 @@ def get_danny_spec() -> mujoco.MjSpec:
         foot = spec.body(f"{side}_foot")
         pos = np.array(planta.pos) + np.array([0.0, 0.0, -planta.size[2]])
         foot.add_site(name=f"{side}_sole", pos=tuple(pos), size=(0.003, 0.003, 0.003))
-
-    # Con DANNY_LEG_BOX_SHRINK_M > 0 las cajas de las piernas se encogen ese margen por cada lado (como mucho a la mitad de su tamaño; la altura de la
-    # planta no cambia para no mover el suelo): dos cajas se pueden solapar hasta el doble del margen antes de chocar en la simulación.
-    if LEG_BOX_SHRINK_M > 0:
-        for geom in spec.geoms:
-            if re.match(rf"^choque (left|right)_{_NOT_LEG}", geom.name):
-                size = np.array(geom.size, dtype=float)
-                shrunk = np.maximum(size - LEG_BOX_SHRINK_M, size * 0.5)
-                if geom.name.endswith("_planta"):
-                    shrunk[2] = size[2]
-                geom.size = shrunk
 
     for name, objtype, objname in (
         ("imu_lin_vel", mujoco.mjtSensor.mjSENS_VELOCIMETER, IMU_SITE),
@@ -133,19 +119,15 @@ DANNY_STAND_FRAME = EntityCfg.InitialStateCfg(
 )
 
 # Choques: las cajas de choque del CAD (grupo 3) tocan el suelo y no chocan entre sí (conaffinity=0). Las plantas llevan la fricción
-# de la suela y las demás cajas la del modelo. Con DANNY_LEG_COLLISION=1 chocan además las cajas de la pierna izquierda con las de la derecha
-# (no con el tronco ni los brazos): sin eso la política cruza las piernas, que en el robot real se atravesarían (documentation/walking-training.md).
-# Bits: 1 = suelo, 2 = pierna izquierda, 4 = pierna derecha. Pierna izquierda: contype 1|2, conaffinity 4; derecha: contype 1|4, conaffinity 2
-# (choca con la contraria porque su contype comparte bit con el conaffinity de la otra; no con sí misma).
-LEG_COLLISION = os.environ.get("DANNY_LEG_COLLISION", "0") == "1"
+# de la suela y las demás cajas la del modelo.
 _LEFT_LEG = rf"^choque left_{_NOT_LEG}"
 _RIGHT_LEG = rf"^choque right_{_NOT_LEG}"
 _FRICTION = {r"^choque (left|right)_planta$": (1.0,)}
 
-# Con DANNY_SELF_COLLISION=1 chocan además los brazos con las piernas, el tronco, la cabeza y el otro brazo, y las piernas con el tronco y la cabeza
-# (incluye el choque entre piernas). Sin eso `levantarse_b` se quedaba de pie con el brazo izquierdo dentro del muslo (documentation/getup-training.md).
-# MuJoCo ya descarta los eslabones vecinos. Bits añadidos: 8 = brazo izquierdo, 16 = tronco y cabeza, 32 = brazo derecho.
-SELF_COLLISION = os.environ.get("DANNY_SELF_COLLISION", "0") == "1"
+# Las piezas del propio robot chocan entre sí: las dos piernas, los brazos con las piernas, el tronco, la cabeza y el otro brazo, y las piernas con el
+# tronco y la cabeza. Sin el choque entre piernas la política las cruza (documentation/walking-training.md); sin el de los brazos, `levantarse_b` se quedaba de pie con el brazo izquierdo dentro del muslo (documentation/getup-training.md).
+# MuJoCo ya descarta los eslabones vecinos. Bits: 1 = suelo, 2 = pierna izquierda, 4 = pierna derecha, 8 = brazo izquierdo, 16 = tronco y cabeza, 32 = brazo derecho.
+SELF_COLLISION = os.environ.get("DANNY_SELF_COLLISION", "1") == "1"  # 0 = solo el suelo, para repetir medidas antiguas
 _LEFT_ARM = r"^choque left_(shoulder_pitch placa|shoulder_roll|barra)"
 _RIGHT_ARM = r"^choque right_(shoulder_pitch placa|shoulder_roll|barra)"
 _TRUNK = r"^choque (carcasa|cabeza|neck_yaw|(left|right)_(hip_yaw|shoulder_pitch) caja)"
@@ -157,9 +139,6 @@ _LEFT_LOWER, _RIGHT_LOWER = (rf"^choque {side}_(knee brazo|lomo|ankle|planta)" f
 if SELF_COLLISION:
     _CONTYPE = {_LEFT_LOWER: 1 | 2 | 64, _RIGHT_LOWER: 1 | 4 | 128, _LEFT_LEG: 1 | 2, _RIGHT_LEG: 1 | 4, _LEFT_ARM: 1 | 8, _RIGHT_ARM: 1 | 32, _TRUNK: 1 | 16}
     _CONAFFINITY = {_LEFT_HIP: 4 | 64, _RIGHT_HIP: 2 | 128, _LEFT_LEG: 4, _RIGHT_LEG: 2, _LEFT_ARM: 2 | 4 | 16, _RIGHT_ARM: 2 | 4 | 8 | 16, _TRUNK: 2 | 4}
-elif LEG_COLLISION:
-    _CONTYPE = {_LEFT_LEG: 3, _RIGHT_LEG: 5, r"^choque .*": 1}
-    _CONAFFINITY = {_LEFT_LEG: 4, _RIGHT_LEG: 2, r"^choque .*": 0}
 else:
     _CONTYPE, _CONAFFINITY = 1, 0
 
